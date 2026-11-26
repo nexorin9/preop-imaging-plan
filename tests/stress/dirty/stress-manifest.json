@@ -1,0 +1,20 @@
+{
+  "generated_at_source": "scripts/gen-stress.ts",
+  "seed": 20261124,
+  "count": 600,
+  "out": "./tests/stress/dirty/dirty-records.jsonl",
+  "variant_counts": {
+    "oversized_field": 61,
+    "unit_conflict": 59,
+    "rare_char_description": 64,
+    "non_finite_point": 56,
+    "duplicate_measurement_id": 60,
+    "empty_unit": 65,
+    "missing_binding_key": 48,
+    "orphan_sop_uid": 55,
+    "missing_frame_number": 74,
+    "out_of_range_point": 58
+  },
+  "carries_truth": false,
+  "note": "压力集只用于性能与鲁棒性，结果不得计入 precision / recall"
+}

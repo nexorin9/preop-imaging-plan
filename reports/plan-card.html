@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>术前影像方案卡 TK20261124001 · 第 1 版</title>
+</head>
+<body>
+  <h1>术前影像方案卡</h1>
+  <dl class="head">
+    <dt>台次号</dt><dd>TK20261124001</dd>
+    <dt>住院号</dt><dd>ZY20261124001</dd>
+    <dt>手术部位</dt><dd>L_FEMUR_NECK</dd>
+    <dt>手术级别</dt><dd>IV</dd>
+    <dt>排台时间</dt><dd>2026-11-25T08:30:00+08:00</dd>
+    <dt>术者</dt><dd>示例术者（D0017）</dd>
+    <dt>方案版本</dt><dd>第 1 版</dd>
+    <dt>生成时间</dt><dd>2026-11-25T12:16:08.317Z</dd>
+  </dl>
+  <p class="counts">共 7 条：实例级 3 条 · 序列级 2 条 · 待补 2 条</p>
+  <table class="entries">
+    <thead>
+      <tr><th scope="col">参数</th><th scope="col">数值</th><th scope="col">证据粒度</th><th scope="col">证据引用（序列 · 层）</th><th scope="col">测量方式</th><th scope="col">依据</th><th scope="col">备注</th></tr>
+    </thead>
+    <tbody>
+      <tr data-granularity="instance">
+        <td>病灶长径</td>
+        <td class="num">88mm</td>
+        <td class="gran gran--ok">实例级</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12</td>
+        <td>length · 长 88mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="instance">
+        <td>病灶短径</td>
+        <td class="num">28mm</td>
+        <td class="gran gran--ok">实例级</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12</td>
+        <td>length · 长 28mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="instance">
+        <td>入钉角</td>
+        <td class="num">65.2°</td>
+        <td class="gran gran--ok">实例级</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 18</td>
+        <td>bidirectional · 夹角 65.2°</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="series">
+        <td>病灶 ROI长径</td>
+        <td class="num">100mm</td>
+        <td class="gran gran--warn">序列级</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010002（序列级，层号待补）</td>
+        <td>elliptical_roi · 长径 100mm · 短径 60mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>缺层号，证据粒度降为序列级（所引实例已知，层号待补）</td>
+      </tr>
+      <tr data-granularity="series">
+        <td>病灶 ROI短径</td>
+        <td class="num">60mm</td>
+        <td class="gran gran--warn">序列级</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010002（序列级，层号待补）</td>
+        <td>elliptical_roi · 长径 100mm · 短径 60mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>缺层号，证据粒度降为序列级（所引实例已知，层号待补）</td>
+      </tr>
+      <tr data-granularity="unbound">
+        <td>入钉方向</td>
+        <td class="num">—mm</td>
+        <td class="gran gran--error">待补</td>
+        <td class="ref">未绑定序列（待补）</td>
+        <td>arrow</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起</td>
+      </tr>
+      <tr data-granularity="unbound">
+        <td>病灶长径（厘米记）</td>
+        <td class="num">—cm</td>
+        <td class="gran gran--error">待补</td>
+        <td class="ref">序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12</td>
+        <td>length</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条；U1 · spec.md §2.3</td>
+        <td>单位口径冲突：基准 mm，本条 cm，需人工确认后重录</td>
+      </tr>
+    </tbody>
+  </table>
+  <section class="signatures">
+    <h2>签署</h2>
+      <div class="sig">
+        <span class="sig__role">术者</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+      </div>
+      <div class="sig">
+        <span class="sig__role">器械护士</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+      </div>
+      <div class="sig">
+        <span class="sig__role">巡回护士</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+      </div>
+  </section>
+</body>
+</html>

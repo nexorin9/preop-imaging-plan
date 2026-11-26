@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "caseId": "TK-DEMO-C01",
+      "encounterNo": "ZY-DEMO-C01",
+      "patientId": "P-DEMO-C01",
+      "deptCode": "ORTHO",
+      "operationLevel": "III",
+      "bodyPart": "femur_neck",
+      "scheduledAt": "2026-11-25T08:30:00+08:00",
+      "surgeonCode": "D-DEMO-01",
+      "surgeonName": "示例术者甲",
+      "caseStatus": "scheduled"
+    },
+    {
+      "caseId": "TK-DEMO-C02",
+      "encounterNo": "ZY-DEMO-C02",
+      "patientId": "P-DEMO-C02",
+      "deptCode": " spine ",
+      "operationLevel": "II",
+      "bodyPart": " l_tibia_plate ",
+      "scheduledAt": "2026-11-25T10:00:00+08:00",
+      "surgeonCode": "D-DEMO-02",
+      "surgeonName": "示例术者乙",
+      "caseStatus": "已取消"
+    },
+    {
+      "caseId": "TK-DEMO-C03",
+      "encounterNo": "ZY-DEMO-C03",
+      "patientId": "P-DEMO-C03",
+      "deptCode": "ORTHO",
+      "operationLevel": "III",
+      "bodyPart": "R_HUMERUS_SHAFT",
+      "scheduledAt": "2026-11-25T13:45:00+08:00",
+      "surgeonCode": "D-DEMO-01",
+      "surgeonName": "示例术者甲",
+      "caseStatus": "in_progress"
+    }
+  ],
+  "total": 3
+}

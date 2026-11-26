@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-11-26T07:26:15.506Z",
+  "day": "2026-11-25",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-26T00:00:00+08:00"
+  },
+  "carriers": [
+    {
+      "source": "his_sql_view",
+      "source_label": "HIS / 手麻只读视图",
+      "source_columns": [
+        "台次号",
+        "住院号",
+        "患者标识",
+        "手术科室",
+        "手术级别",
+        "手术部位",
+        "排台时间",
+        "术者代码",
+        "术者姓名",
+        "患者姓名",
+        "台次状态"
+      ],
+      "missing_columns": [],
+      "degraded_count": 0,
+      "source_restricted": false,
+      "case_count": 3
+    },
+    {
+      "source": "scheduling_xlsx",
+      "source_label": "排台每日导出（文件投递）",
+      "source_columns": [
+        "台次号",
+        "住院号",
+        "患者标识",
+        "手术科室",
+        "手术级别",
+        "手术部位",
+        "排台时间",
+        "术者代码",
+        "术者姓名",
+        "患者姓名",
+        "台次状态"
+      ],
+      "missing_columns": [],
+      "degraded_count": 0,
+      "source_restricted": false,
+      "case_count": 3
+    },
+    {
+      "source": "scheduling_api",
+      "source_label": "排台正式接口",
+      "source_columns": [
+        "caseId",
+        "encounterNo",
+        "patientId",
+        "deptCode",
+        "operationLevel",
+        "bodyPart",
+        "scheduledAt",
+        "surgeonCode",
+        "surgeonName",
+        "caseStatus"
+      ],
+      "missing_columns": [
+        "patient_name"
+      ],
+      "degraded_count": 0,
+      "source_restricted": false,
+      "case_count": 3
+    }
+  ],
+  "comparison": {
+    "case_count": 3,
+    "equal_case_count": 3,
+    "diffs": [],
+    "field_diff_counts": {}
+  },
+  "expected_match": {
+    "matched": true,
+    "diffs": []
+  },
+  "failures": [
+    {
+      "key": "unreachable",
+      "source": "his_sql_view",
+      "label": "只读视图连不上（服务不可达）",
+      "expected_code": "HIS_SQL_UNAVAILABLE",
+      "actual_code": "HIS_SQL_UNAVAILABLE",
+      "badge": "来源受限",
+      "action": "请信息科确认只读视图的内网连通性与账号状态（账号可能已停用或口令已改）。",
+      "retryable": true,
+      "matched": true
+    },
+    {
+      "key": "sql_column_missing",
+      "source": "his_sql_view",
+      "label": "只读视图关键列改名（表头少了台次号）",
+      "expected_code": "HIS_SQL_COLUMN_MISSING",
+      "actual_code": "HIS_SQL_COLUMN_MISSING",
+      "badge": "视图字段改动",
+      "action": "请信息科核对视图定义是否改过列名，改完后在本产品里刷新字段映射即可。",
+      "retryable": false,
+      "matched": true
+    },
+    {
+      "key": "file_column_missing",
+      "source": "scheduling_xlsx",
+      "label": "投递件缺关键列（表头少了台次号）",
+      "expected_code": "FILE_SOURCE_COLUMN_MISSING",
+      "actual_code": "FILE_SOURCE_COLUMN_MISSING",
+      "badge": "导出表头改动",
+      "action": "请排班员核对导出模板是否改过列名；改完后在本产品里刷新取数即可，不必改代码。",
+      "retryable": false,
+      "matched": true
+    },
+    {
+      "key": "file_bad_charset",
+      "source": "scheduling_xlsx",
+      "label": "投递件字符集认不出（既不是 UTF-8 也不是 GB18030）",
+      "expected_code": "FILE_SOURCE_BAD_CHARSET",
+      "actual_code": "FILE_SOURCE_BAD_CHARSET",
+      "badge": "编码认不出",
+      "action": "请排班员用 Excel 另存为「CSV UTF-8」或「Excel 工作簿(*.xlsx)」重新导出一次。",
+      "retryable": false,
+      "matched": true
+    },
+    {
+      "key": "api_timeout",
+      "source": "scheduling_api",
+      "label": "排台接口超时（服务收下请求不回）",
+      "expected_code": "SCHEDULING_API_TIMEOUT",
+      "actual_code": "SCHEDULING_API_TIMEOUT",
+      "badge": "来源超时",
+      "action": "可稍后重试；连续超时请信息科排查排台系统负载与院内网络策略。",
+      "retryable": true,
+      "matched": true
+    },
+    {
+      "key": "api_unauthorized",
+      "source": "scheduling_api",
+      "label": "排台接口令牌未通过校验（401）",
+      "expected_code": "SCHEDULING_API_UNAUTHORIZED",
+      "actual_code": "SCHEDULING_API_UNAUTHORIZED",
+      "badge": "需重新授权",
+      "action": "请信息科找排台系统厂商重新签发接口令牌，并更新 OR_SCHEDULING_TOKEN 后重启服务。",
+      "retryable": false,
+      "matched": true
+    }
+  ],
+  "failure_codes_distinct": true,
+  "passed": true
+}

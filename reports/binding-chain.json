@@ -1,0 +1,269 @@
+{
+  "generated_at": "2026-11-25T12:16:08.496Z",
+  "input_file": "./tests/samples/case-sample.json",
+  "case": {
+    "case_id": "TK20261124001",
+    "encounter_no": "ZY20261124001",
+    "patient_id": "P0001"
+  },
+  "patient_anchors": [
+    "P0001",
+    "ZY20261124001"
+  ],
+  "measurement_count": 6,
+  "chains": [
+    {
+      "measurement_id": "M001",
+      "summary": "台次级 bound → 检查级 bound → 序列级 bound → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "missing": [],
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010001（PatientID P0001 与台次一致）"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "missing": [],
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12）"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    },
+    {
+      "measurement_id": "M002",
+      "summary": "台次级 bound → 检查级 bound → 序列级 bound → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "missing": [],
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010001（PatientID P0001 与台次一致）"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "missing": [],
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12）"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    },
+    {
+      "measurement_id": "M003",
+      "summary": "台次级 bound → 检查级 bound → 序列级 bound → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "missing": [],
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010002（PatientID P0001 与台次一致）"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "missing": [],
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010002.18（序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 18）"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    },
+    {
+      "measurement_id": "M004",
+      "summary": "台次级 bound → 检查级 bound → 序列级 bound → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "missing": [],
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010002（PatientID P0001 与台次一致）"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "missing": [
+            "frame_number"
+          ],
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010002.22，但缺层号：证据粒度降为序列级"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    },
+    {
+      "measurement_id": "M005",
+      "summary": "台次级 bound → 检查级 bound → 序列级 missing → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "missing",
+          "bound_key": null,
+          "missing": [
+            "series_instance_uid"
+          ],
+          "detail": "所引序列 1.2.840.113619.2.55.3.604688435.782.1750010003 未在归档清单中找到"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": null,
+          "missing": [
+            "sop_instance_uid"
+          ],
+          "detail": "所引实例 1.2.840.113619.2.55.3.604688435.782.1750010003.05 与所引序列对不上（绑定键相互矛盾）"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    },
+    {
+      "measurement_id": "M006",
+      "summary": "台次级 bound → 检查级 bound → 序列级 bound → 实例级 bound",
+      "levels": [
+        {
+          "level": "case",
+          "label": "台次级",
+          "status": "bound",
+          "bound_key": "TK20261124001",
+          "missing": [],
+          "detail": "台次 TK20261124001 的住院号与患者标识齐备"
+        },
+        {
+          "level": "study",
+          "label": "检查级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+          "missing": [],
+          "detail": "已绑定到检查 1.2.840.113619.2.55.3.604688435.782.1750000001"
+        },
+        {
+          "level": "series",
+          "label": "序列级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "missing": [],
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010001（PatientID P0001 与台次一致）"
+        },
+        {
+          "level": "instance",
+          "label": "实例级",
+          "status": "bound",
+          "bound_key": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "missing": [],
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12）"
+        }
+      ],
+      "errors": [],
+      "candidates": [],
+      "requires_manual_assignment": false
+    }
+  ],
+  "manual_assignment_count": 0
+}

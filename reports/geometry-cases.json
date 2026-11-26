@@ -1,0 +1,434 @@
+{
+  "report": "geometry-cases",
+  "generated_at": "2026-11-24T16:20:33.467Z",
+  "total_cases": 21,
+  "passed_cases": 21,
+  "failed_cases": 0,
+  "required_categories": [
+    "点重合",
+    "零长度线段",
+    "单点输入",
+    "负坐标",
+    "三点共线",
+    "退化 ROI",
+    "坐标越界"
+  ],
+  "missing_categories": [],
+  "cases_by_category": {
+    "点重合": 2,
+    "零长度线段": 2,
+    "单点输入": 2,
+    "负坐标": 3,
+    "三点共线": 3,
+    "退化 ROI": 3,
+    "坐标越界": 4,
+    "非法坐标": 2
+  },
+  "verdict_policy": {
+    "负坐标": "合法。几何是平移不变的；只有在已知影像范围（bounds）时才判越界。",
+    "点重合 / 零长度线段": "不可测。0mm 病灶尺寸与 0 度入钉角不是有效测值，显式拒绝让术者重画。",
+    "退化 ROI": "可算但要说。数值给出，shape 标 degenerate 并带出「请重画」提示。",
+    "坐标越界": "已知影像范围时不可算，报 GEOMETRY_OUT_OF_BOUNDS 并回报越界点序号与坐标。"
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": "BC-001",
+      "category": "点重合",
+      "description": "术者拖完测量线松手时没拖动，两端点落在同一像素上",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_DEGENERATE_SEGMENT",
+        "messageIncludes": "两端点重合"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_DEGENERATE_SEGMENT",
+      "error_message": "长度测量两端点重合，长度不可判定，请重新拖动测量线",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_DEGENERATE_SEGMENT（长度测量两端点重合，长度不可判定，请重新拖动测量线）"
+    },
+    {
+      "id": "BC-002",
+      "category": "点重合",
+      "description": "入钉方向箭头标记落在同一点上，方位角无从判定",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_DEGENERATE_SEGMENT",
+        "messageIncludes": "重合"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_DEGENERATE_SEGMENT",
+      "error_message": "方向标记的两点重合，方向角不可判定",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_DEGENERATE_SEGMENT（方向标记的两点重合，方向角不可判定）"
+    },
+    {
+      "id": "BC-003",
+      "category": "零长度线段",
+      "description": "双向测量的第一条线段两端点重合（术者只点了一次就接着点第二条）",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_DEGENERATE_SEGMENT",
+        "messageIncludes": "零长度线段"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_DEGENERATE_SEGMENT",
+      "error_message": "双向测量存在零长度线段，夹角不可判定",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_DEGENERATE_SEGMENT（双向测量存在零长度线段，夹角不可判定）"
+    },
+    {
+      "id": "BC-004",
+      "category": "零长度线段",
+      "description": "双向测量的第二条线段两端点重合",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_DEGENERATE_SEGMENT",
+        "messageIncludes": "零长度线段"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_DEGENERATE_SEGMENT",
+      "error_message": "双向测量存在零长度线段，夹角不可判定",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_DEGENERATE_SEGMENT（双向测量存在零长度线段，夹角不可判定）"
+    },
+    {
+      "id": "BC-005",
+      "category": "单点输入",
+      "description": "长度测量只落了一个点就提交",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_INSUFFICIENT_POINTS",
+        "messageIncludes": "至少需要 2 个点"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_INSUFFICIENT_POINTS",
+      "error_message": "长度测量至少需要 2 个点，实际 1 个",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_INSUFFICIENT_POINTS（长度测量至少需要 2 个点，实际 1 个）"
+    },
+    {
+      "id": "BC-006",
+      "category": "单点输入",
+      "description": "双向测量只落了三个点（第二条线段少一个点）",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_INSUFFICIENT_POINTS",
+        "messageIncludes": "至少需要 4 个点"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_INSUFFICIENT_POINTS",
+      "error_message": "双向测量至少需要 4 个点，实际 3 个",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_INSUFFICIENT_POINTS（双向测量至少需要 4 个点，实际 3 个）"
+    },
+    {
+      "id": "BC-007",
+      "category": "负坐标",
+      "description": "视口坐标系原点在图像中心，坐标出现负值，长度应与平移前一致",
+      "expectation": {
+        "kind": "value",
+        "value": 88
+      },
+      "status": "computed",
+      "value": 88,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 88，与期望 88 一致"
+    },
+    {
+      "id": "BC-008",
+      "category": "负坐标",
+      "description": "全负坐标下量入钉角，夹角仍应为直角",
+      "expectation": {
+        "kind": "value",
+        "value": 90
+      },
+      "status": "computed",
+      "value": 90,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 90，与期望 90 一致"
+    },
+    {
+      "id": "BC-009",
+      "category": "负坐标",
+      "description": "全负坐标下圈 ROI，长短径应与平移前一致且形状正常",
+      "expectation": {
+        "kind": "roi",
+        "shape": "regular",
+        "longest": 60,
+        "shortest": 30
+      },
+      "status": "computed",
+      "value": null,
+      "shape": "regular",
+      "longest": 60,
+      "shortest": 30,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 长径 60 / 短径 30 / 形状 regular，与期望一致"
+    },
+    {
+      "id": "BC-010",
+      "category": "三点共线",
+      "description": "两条测量线段在同一直线上且同向（术者把入钉角量成了 0 度）",
+      "expectation": {
+        "kind": "value",
+        "value": 0
+      },
+      "status": "computed",
+      "value": 0,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 0，与期望 0 一致"
+    },
+    {
+      "id": "BC-011",
+      "category": "三点共线",
+      "description": "两条测量线段在同一直线上且反向（术者把入钉角量成了 180 度）",
+      "expectation": {
+        "kind": "value",
+        "value": 180
+      },
+      "status": "computed",
+      "value": 180,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 180，与期望 180 一致"
+    },
+    {
+      "id": "BC-012",
+      "category": "三点共线",
+      "description": "两线段共线但长度相差三倍，夹角仍应为 0 度（尺度不影响夹角）",
+      "expectation": {
+        "kind": "value",
+        "value": 0
+      },
+      "status": "computed",
+      "value": 0,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 0，与期望 0 一致"
+    },
+    {
+      "id": "BC-013",
+      "category": "退化 ROI",
+      "description": "ROI 圈画时只点了一下，包围盒退化为一个点",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_DEGENERATE_ROI",
+        "messageIncludes": "退化为一个点"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_DEGENERATE_ROI",
+      "error_message": "ROI 包围盒退化为一个点，长短径不可判定，请重新圈画",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_DEGENERATE_ROI（ROI 包围盒退化为一个点，长短径不可判定，请重新圈画）"
+    },
+    {
+      "id": "BC-014",
+      "category": "退化 ROI",
+      "description": "ROI 圈成正方形，长短径相等，形状不可信需提示重画",
+      "expectation": {
+        "kind": "roi",
+        "shape": "degenerate",
+        "longest": 60,
+        "shortest": 60,
+        "noteIncludes": "退化"
+      },
+      "status": "computed",
+      "value": null,
+      "shape": "degenerate",
+      "longest": 60,
+      "shortest": 60,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 长径 60 / 短径 60 / 形状 degenerate，与期望一致"
+    },
+    {
+      "id": "BC-015",
+      "category": "退化 ROI",
+      "description": "ROI 圈成一条线（宽为 0），短径为 0，形状同样退化",
+      "expectation": {
+        "kind": "roi",
+        "shape": "degenerate",
+        "longest": 60,
+        "shortest": 0,
+        "noteIncludes": "退化"
+      },
+      "status": "computed",
+      "value": null,
+      "shape": "degenerate",
+      "longest": 60,
+      "shortest": 0,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 长径 60 / 短径 0 / 形状 degenerate，与期望一致"
+    },
+    {
+      "id": "BC-016",
+      "category": "坐标越界",
+      "description": "测量点拖到视口影像范围之外（横向超出列数）",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_OUT_OF_BOUNDS",
+        "messageIncludes": "越出影像范围"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_OUT_OF_BOUNDS",
+      "error_message": "长度测量第 1 个点越出影像范围（x=520, y=100，影像 512×512）",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_OUT_OF_BOUNDS（长度测量第 1 个点越出影像范围（x=520, y=100，影像 512×512））"
+    },
+    {
+      "id": "BC-017",
+      "category": "坐标越界",
+      "description": "已知影像范围时负坐标判越界（无范围时负坐标合法，见 BC-007）",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_OUT_OF_BOUNDS",
+        "messageIncludes": "越出影像范围"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_OUT_OF_BOUNDS",
+      "error_message": "长度测量第 1 个点越出影像范围（x=-10, y=100，影像 512×512）",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_OUT_OF_BOUNDS（长度测量第 1 个点越出影像范围（x=-10, y=100，影像 512×512））"
+    },
+    {
+      "id": "BC-018",
+      "category": "坐标越界",
+      "description": "点恰好落在影像边界像素上（闭区间），应照常算出长度",
+      "expectation": {
+        "kind": "value",
+        "value": 512
+      },
+      "status": "computed",
+      "value": 512,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": null,
+      "error_message": null,
+      "matched": true,
+      "detail": "算出 512，与期望 512 一致"
+    },
+    {
+      "id": "BC-019",
+      "category": "坐标越界",
+      "description": "ROI 有一个角点拖到影像范围之外，整条 ROI 判越界",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_OUT_OF_BOUNDS",
+        "messageIncludes": "越出影像范围"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_OUT_OF_BOUNDS",
+      "error_message": "椭圆 ROI 测量第 2 个点越出影像范围（x=600, y=10，影像 512×512）",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_OUT_OF_BOUNDS（椭圆 ROI 测量第 2 个点越出影像范围（x=600, y=10，影像 512×512））"
+    },
+    {
+      "id": "BC-020",
+      "category": "非法坐标",
+      "description": "前端算出的坐标是 NaN（除零等），不得产出 NaN 测值",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_INVALID_POINT",
+        "messageIncludes": "非有限坐标"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_INVALID_POINT",
+      "error_message": "存在非有限坐标的点",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_INVALID_POINT（存在非有限坐标的点）"
+    },
+    {
+      "id": "BC-021",
+      "category": "非法坐标",
+      "description": "坐标为无穷大（视图变换异常），同样显式拒绝",
+      "expectation": {
+        "kind": "rejects",
+        "code": "GEOMETRY_INVALID_POINT",
+        "messageIncludes": "非有限坐标"
+      },
+      "status": "rejected",
+      "value": null,
+      "shape": null,
+      "longest": null,
+      "shortest": null,
+      "error_code": "GEOMETRY_INVALID_POINT",
+      "error_message": "存在非有限坐标的点",
+      "matched": true,
+      "detail": "按预期拒绝：GEOMETRY_INVALID_POINT（存在非有限坐标的点）"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-11-25T12:16:54.350Z",
+  "database": "./data/preop-imaging-plan.db",
+  "input_file": "./tests/samples/case-sample.json",
+  "case_id": "TK20261124001",
+  "counts": {
+    "inserted": 6,
+    "skipped": 0,
+    "active": 5,
+    "removed": 1,
+    "events": 8
+  },
+  "inserted": [
+    "M001",
+    "M002",
+    "M003",
+    "M004",
+    "M005",
+    "M006"
+  ],
+  "skipped": [],
+  "updated": {
+    "measurement_id": "M001",
+    "from": 88,
+    "to": 98,
+    "revision": 2
+  },
+  "removed": "M006",
+  "events": [
+    {
+      "event_id": 1,
+      "measurement_id": "M001",
+      "event_type": "ADDED",
+      "revision": 1,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.348Z",
+      "value": 88,
+      "unit": "mm"
+    },
+    {
+      "event_id": 2,
+      "measurement_id": "M002",
+      "event_type": "ADDED",
+      "revision": 1,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.348Z",
+      "value": 28,
+      "unit": "mm"
+    },
+    {
+      "event_id": 3,
+      "measurement_id": "M003",
+      "event_type": "ADDED",
+      "revision": 2,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.349Z",
+      "value": 65.2,
+      "unit": "°"
+    },
+    {
+      "event_id": 4,
+      "measurement_id": "M004",
+      "event_type": "ADDED",
+      "revision": 1,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.349Z",
+      "value": 100,
+      "unit": "mm"
+    },
+    {
+      "event_id": 5,
+      "measurement_id": "M005",
+      "event_type": "ADDED",
+      "revision": 1,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.349Z",
+      "value": 80.62,
+      "unit": "mm"
+    },
+    {
+      "event_id": 6,
+      "measurement_id": "M006",
+      "event_type": "ADDED",
+      "revision": 1,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.349Z",
+      "value": 88,
+      "unit": "cm"
+    },
+    {
+      "event_id": 7,
+      "measurement_id": "M001",
+      "event_type": "UPDATED",
+      "revision": 2,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.349Z",
+      "value": 98,
+      "unit": "mm"
+    },
+    {
+      "event_id": 8,
+      "measurement_id": "M006",
+      "event_type": "REMOVED",
+      "revision": 2,
+      "actor": "D0017",
+      "occurred_at": "2026-11-25T12:16:54.350Z",
+      "value": 88,
+      "unit": "cm"
+    }
+  ],
+  "jump_targets": [
+    {
+      "measurement_id": "M001",
+      "granularity": "instance",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "active": true,
+      "note": "可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010001 的第 12 层"
+    },
+    {
+      "measurement_id": "M002",
+      "granularity": "instance",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "active": true,
+      "note": "可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010001 的第 12 层"
+    },
+    {
+      "measurement_id": "M003",
+      "granularity": "instance",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+      "frame_number": 18,
+      "active": true,
+      "note": "可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010002 的第 18 层"
+    },
+    {
+      "measurement_id": "M004",
+      "granularity": "series",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "active": true,
+      "note": "该测量缺层号，只能定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010002（定位精度降为序列级）"
+    },
+    {
+      "measurement_id": "M005",
+      "granularity": "instance",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010003",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010003.05",
+      "frame_number": 5,
+      "active": true,
+      "note": "可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010003 的第 5 层"
+    },
+    {
+      "measurement_id": "M006",
+      "granularity": "instance",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "active": false,
+      "note": "该测量已撤销：可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010001 的第 12 层"
+    }
+  ]
+}

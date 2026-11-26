@@ -1,0 +1,164 @@
+<section aria-label="方案条目列" class="panel app-main__entries">
+  <div class="panel__head">
+    <span class="panel__title">方案条目</span>
+    <span class="panel__count">3 条</span>
+    <span class="panel__spacer">
+    <span class="badge badge--muted" data-role="draft-badge">
+      <span class="badge__icon">
+        <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 4.5h5v3h-5z"/><path d="M9 12h6M9 16h4"/></svg>
+      </span>
+      未保存
+    </span>
+  </div>
+  <div class="panel__toolbar panel__toolbar--entries">
+    <label class="field field--inline" for="entries-case-filter">
+      <span class="field__label">台次</span>
+      <select class="input input--select" data-filter="entries-case-filter" id="entries-case-filter">
+        <option value>全部台次</option>
+        <option selected="true" value="TK20261124001">TK20261124001 · 08:30</option>
+      </select>
+    </label>
+    <label class="field field--inline" for="entries-series-filter">
+      <span class="field__label">序列</span>
+      <select class="input input--select" data-filter="entries-series-filter" id="entries-series-filter">
+        <option selected="true" value>全部序列</option>
+        <option value="1.2.840.113619.2.55.3.604688435.782.1750010001">…1750010001（2 条）</option>
+        <option value="1.2.840.113619.2.55.3.604688435.782.1750010002">…1750010002（1 条）</option>
+      </select>
+    </label>
+    <label class="field field--inline" for="entries-tool-filter">
+      <span class="field__label">工具</span>
+      <select class="input input--select" data-filter="entries-tool-filter" id="entries-tool-filter">
+        <option selected="true" value>全部工具</option>
+        <option value="length">长度测量（1 条）</option>
+        <option value="bidirectional">双向夹角（1 条）</option>
+        <option value="elliptical_roi">椭圆 ROI（1 条）</option>
+      </select>
+    </label>
+    <span class="panel__spacer">
+    <button class="btn" data-role="save-draft" title="把当前量到的尺寸存成一版草稿方案（草稿不会挂回排台系统）" type="button">
+      <span class="btn__icon">
+        <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 4.5h5v3h-5z"/><path d="M9 12h6M9 16h4"/></svg>
+      </span>
+      保存草稿
+    </button>
+    <button class="btn" data-role="export-plan-card" title="导出方案卡：给器械护士备料与术前讨论做底稿" type="button">
+      <span class="btn__icon">
+        <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 4.5h5v3h-5z"/><path d="M9 12h6M9 16h4"/></svg>
+      </span>
+      导出方案卡
+    </button>
+  </div>
+  <div class="panel__body">
+    <table class="table table--entries">
+      <thead>
+        <tr>
+          <th class="col-param" scope="col">参数</th>
+          <th class="col-value num" scope="col">数值</th>
+          <th class="col-ref" scope="col">序列 · 层</th>
+          <th class="col-gran" scope="col">证据粒度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table__row" data-interactive="true" data-measurement-id="M001" tabindex="0" title="长度（长度测量）｜序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12｜点这一行可让视口跳到该测量所在层">
+          <td class="col-param">
+            <span class="entries__cell">
+              <span aria-label="长度测量" class="entries__tool" title="长度测量">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M3.5 14.5 14.5 3.5l6 6-11 11z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>
+              </span>
+              <span class="entries__param" title="长度">长度</span>
+            </span>
+          </td>
+          <td class="col-value num">
+            <span class="entries__value" title="88.00 mm">88.00 mm</span>
+          </td>
+          <td class="col-ref">
+            <span class="entries__cell">
+              <span class="mono entries__uid" title="序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12">…1750010001</span>
+              <span class="entries__frame">层 12</span>
+              <button aria-label="复制序列 UID 与层号" class="btn btn--icon entries__copy" data-copy-ref="M001" title="复制序列 UID 与层号" type="button">
+                <span class="btn__icon">
+                  <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                </span>
+              </button>
+            </span>
+          </td>
+          <td class="col-gran">
+            <span class="badge badge--success" title>
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="m5 13 4 4 10-10"/></svg>
+              </span>
+              实例级
+            </span>
+          </td>
+        </tr>
+        <tr class="table__row table__row--degraded" data-interactive="true" data-measurement-id="M002" tabindex="0" title="夹角（双向夹角）｜缺层号，证据粒度降为序列级（所引实例已知，层号待补）｜序列 1.2.840.113619.2.55.3.604688435.782.1750010001（序列级，无层号）｜这条测量定位不到具体一层">
+          <td class="col-param">
+            <span class="entries__cell">
+              <span aria-label="双向夹角" class="entries__tool" title="双向夹角">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M4 20h16"/><path d="M4 20 16 6"/><path d="M11.5 20a8 8 0 0 0-2-5.2"/></svg>
+              </span>
+              <span class="entries__param" title="夹角">夹角</span>
+              <span class="entries__edit" title="改过 2 次">改2次</span>
+            </span>
+          </td>
+          <td class="col-value num">
+            <span class="entries__value" title="65.20 °">65.20 °</span>
+          </td>
+          <td class="col-ref">
+            <span class="entries__cell">
+              <span class="mono entries__uid" title="序列 1.2.840.113619.2.55.3.604688435.782.1750010001（序列级，无层号）">…1750010001</span>
+              <span class="entries__frame">无层号</span>
+              <button aria-label="复制序列 UID 与层号" class="btn btn--icon entries__copy" data-copy-ref="M002" title="复制序列 UID 与层号" type="button">
+                <span class="btn__icon">
+                  <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                </span>
+              </button>
+            </span>
+          </td>
+          <td class="col-gran">
+            <span class="badge badge--warning" title="缺层号，证据粒度降为序列级（所引实例已知，层号待补）">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="8"/><path d="m6.3 6.3 11.4 11.4"/></svg>
+              </span>
+              序列级（无层号）
+            </span>
+          </td>
+        </tr>
+        <tr class="table__row" data-interactive="true" data-measurement-id="M003" tabindex="0" title="ROI长径（椭圆 ROI）｜序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 12｜点这一行可让视口跳到该测量所在层">
+          <td class="col-param">
+            <span class="entries__cell">
+              <span aria-label="椭圆 ROI" class="entries__tool" title="椭圆 ROI">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><ellipse cx="12" cy="12" rx="8" ry="5"/><path d="M12 7v10"/></svg>
+              </span>
+              <span class="entries__param" title="ROI长径">ROI长径</span>
+            </span>
+          </td>
+          <td class="col-value num">
+            <span class="entries__value" title="100.00 mm">100.00 mm</span>
+          </td>
+          <td class="col-ref">
+            <span class="entries__cell">
+              <span class="mono entries__uid" title="序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 12">…1750010002</span>
+              <span class="entries__frame">层 12</span>
+              <button aria-label="复制序列 UID 与层号" class="btn btn--icon entries__copy" data-copy-ref="M003" title="复制序列 UID 与层号" type="button">
+                <span class="btn__icon">
+                  <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                </span>
+              </button>
+            </span>
+          </td>
+          <td class="col-gran">
+            <span class="badge badge--success" title>
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="m5 13 4 4 10-10"/></svg>
+              </span>
+              实例级
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="entries__summary">共 3 条方案条目（实例级 2 · 序列级 1 · 待补 0）</div>
+  </div>
+</section>

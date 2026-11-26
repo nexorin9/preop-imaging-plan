@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-11-26T07:20:19.167Z",
+  "scope": "台次板 · 取数接力 + 状态徽标 + 来源标注",
+  "day": "2026-11-25",
+  "source_preference": {
+    "preference": "auto",
+    "note": "未配置 PREOP_CASE_SOURCE，按自动接力（接口 → 视图 → 文件投递）"
+  },
+  "source_order": [
+    "scheduling_api",
+    "his_sql_view",
+    "scheduling_xlsx"
+  ],
+  "payload": {
+    "ok": true,
+    "source": "scheduling_xlsx",
+    "source_label": "文件投递",
+    "refreshed_at": "2026-11-26T07:20:19.167Z",
+    "fetched_at": "2026-11-26T07:20:19.167Z",
+    "range": {
+      "from": "2026-11-25T00:00:00+08:00",
+      "to": "2026-11-25T23:59:59+08:00"
+    },
+    "day": "2026-11-25",
+    "cases": [
+      {
+        "case_id": "TK-DEMO-C01",
+        "encounter_no": "ZY-DEMO-C01",
+        "body_part": "FEMUR_NECK",
+        "scheduled_at": "2026-11-25T08:30:00+08:00",
+        "scheduled_time": "08:30",
+        "surgeon_code": "D-DEMO-01",
+        "surgeon_name": "示例术者甲",
+        "dept_code": "ORTHO",
+        "operation_level": "III",
+        "case_status": "scheduled",
+        "case_status_label": "待开始",
+        "badge": {
+          "state": "not_started",
+          "label": "未开始",
+          "tone": "muted",
+          "basis": "台次尚未开始，或状态值不在已知清单里（不猜，按未开始显示）",
+          "note": "",
+          "receipt_driven": false,
+          "rule_id": "B8"
+        },
+        "plan_version": null,
+        "plan_status": null,
+        "plan_status_label": null,
+        "entry_count": 0,
+        "archive": {
+          "readiness": "unknown",
+          "badge": "归档未检查",
+          "tone": "muted",
+          "note": "尚未检查该台次的归档影像，点开台次即检查"
+        },
+        "note": ""
+      },
+      {
+        "case_id": "TK-DEMO-C02",
+        "encounter_no": "ZY-DEMO-C02",
+        "body_part": "L_TIBIA_PLATE",
+        "scheduled_at": "2026-11-25T10:00:00+08:00",
+        "scheduled_time": "10:00",
+        "surgeon_code": "D-DEMO-02",
+        "surgeon_name": "示例术者乙",
+        "dept_code": "SPINE",
+        "operation_level": "II",
+        "case_status": "cancelled",
+        "case_status_label": "已取消",
+        "badge": {
+          "state": "cancelled",
+          "label": "已取消",
+          "tone": "muted",
+          "basis": "台次已取消（手术改期或取消），方案与写回记录保留可回查，但不再推进",
+          "note": "",
+          "receipt_driven": false,
+          "rule_id": "B1"
+        },
+        "plan_version": null,
+        "plan_status": null,
+        "plan_status_label": null,
+        "entry_count": 0,
+        "archive": {
+          "readiness": "unknown",
+          "badge": "归档未检查",
+          "tone": "muted",
+          "note": "尚未检查该台次的归档影像，点开台次即检查"
+        },
+        "note": ""
+      },
+      {
+        "case_id": "TK-DEMO-C03",
+        "encounter_no": "ZY-DEMO-C03",
+        "body_part": "R_HUMERUS_SHAFT",
+        "scheduled_at": "2026-11-25T13:45:00+08:00",
+        "scheduled_time": "13:45",
+        "surgeon_code": "D-DEMO-01",
+        "surgeon_name": "示例术者甲",
+        "dept_code": "ORTHO",
+        "operation_level": "III",
+        "case_status": "in_progress",
+        "case_status_label": "进行中",
+        "badge": {
+          "state": "measuring",
+          "label": "测量中",
+          "tone": "info",
+          "basis": "术者或器械岗已打开台次详情，台次进入进行中",
+          "note": "",
+          "receipt_driven": false,
+          "rule_id": "B7"
+        },
+        "plan_version": null,
+        "plan_status": null,
+        "plan_status_label": null,
+        "entry_count": 0,
+        "archive": {
+          "readiness": "unknown",
+          "badge": "归档未检查",
+          "tone": "muted",
+          "note": "尚未检查该台次的归档影像，点开台次即检查"
+        },
+        "note": ""
+      }
+    ],
+    "degraded": [],
+    "degraded_count": 0,
+    "source_restricted": false,
+    "restriction": null,
+    "unreachable": null,
+    "attempts": [
+      {
+        "source": "scheduling_api",
+        "source_label": "排台正式接口",
+        "ok": false,
+        "restricted": true,
+        "restriction": {
+          "code": "SCHEDULING_API_CONFIG",
+          "badge": "未配置排台接口",
+          "message": "排台接口配置不完整，缺少：OR_SCHEDULING_BASE_URL、OR_SCHEDULING_TOKEN。",
+          "action": "请信息科补齐 OR_SCHEDULING_BASE_URL 与 OR_SCHEDULING_TOKEN 后重启服务（受信根 OR_SCHEDULING_TRUSTED_ROOT 须与排台系统同源，否则令牌不会随请求发出）。",
+          "scope": "all_cases",
+          "fallback_source": "scheduling_xlsx",
+          "original_error_code": null,
+          "detail": "缺少环境变量：OR_SCHEDULING_BASE_URL、OR_SCHEDULING_TOKEN"
+        },
+        "case_count": 0,
+        "degraded_count": 0,
+        "duration_ms": 1,
+        "detail": "排台接口配置不完整，缺少：OR_SCHEDULING_BASE_URL、OR_SCHEDULING_TOKEN。"
+      },
+      {
+        "source": "his_sql_view",
+        "source_label": "HIS / 手麻只读视图",
+        "ok": false,
+        "restricted": true,
+        "restriction": {
+          "code": "HIS_SQL_CONFIG",
+          "badge": "未配置只读视图",
+          "message": "只读视图连接信息不完整，缺少：HIS_DB_HOST、HIS_DB_NAME、HIS_DB_USER、HIS_DB_PASSWORD。",
+          "action": "请信息科补齐 HIS_DB_HOST、HIS_DB_PORT、HIS_DB_NAME、HIS_DB_USER、HIS_DB_PASSWORD 后重启服务。",
+          "scope": "all_cases",
+          "fallback_source": "scheduling_api",
+          "original_error_code": null,
+          "detail": "缺少环境变量：HIS_DB_HOST、HIS_DB_NAME、HIS_DB_USER、HIS_DB_PASSWORD"
+        },
+        "case_count": 0,
+        "degraded_count": 0,
+        "duration_ms": 0,
+        "detail": "只读视图连接信息不完整，缺少：HIS_DB_HOST、HIS_DB_NAME、HIS_DB_USER、HIS_DB_PASSWORD。"
+      },
+      {
+        "source": "scheduling_xlsx",
+        "source_label": "排台每日导出（文件投递）",
+        "ok": true,
+        "restricted": false,
+        "restriction": null,
+        "case_count": 3,
+        "degraded_count": 0,
+        "duration_ms": 4,
+        "detail": "取到 3 条台次"
+      }
+    ],
+    "case_count": 3
+  }
+}

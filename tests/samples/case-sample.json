@@ -1,0 +1,112 @@
+{
+  "schema": "case-record/v1",
+  "note": "脱敏合成样例：台次字段取自骨科排台的院内真实写法（含脏数据），非真实患者明细。",
+  "case": {
+    "case_id": "TK20261124001",
+    "encounter_no": "ZY20261124001",
+    "patient_id": "P0001",
+    "dept_code": "GK",
+    "operation_level": "IV",
+    "body_part": "L_FEMUR_NECK",
+    "scheduled_at": "2026/11/25 08:30",
+    "surgeon_code": "D0017",
+    "surgeon_name": "示例术者",
+    "patient_name": "示例患者",
+    "status": "SCHEDULED"
+  },
+  "measurements": [
+    {
+      "measurement_id": "M001",
+      "tool_name": "length",
+      "param_name": "病灶长径",
+      "points": [{ "x": 120.5, "y": 240.25 }, { "x": 208.5, "y": 240.25 }],
+      "unit": "mm",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:12:00+08:00",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M002",
+      "tool_name": "length",
+      "param_name": "病灶短径",
+      "points": [{ "x": 150, "y": 220 }, { "x": 150, "y": 248 }],
+      "unit": "mm",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:14:00+08:00",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M003",
+      "tool_name": "bidirectional",
+      "param_name": "入钉角",
+      "points": [
+        { "x": 120, "y": 150 },
+        { "x": 220, "y": 150 },
+        { "x": 150, "y": 120 },
+        { "x": 190, "y": 206.603 }
+      ],
+      "unit": "°",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+      "frame_number": 18,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:21:00+08:00",
+      "revision": 2
+    },
+    {
+      "measurement_id": "M004",
+      "tool_name": "elliptical_roi",
+      "param_name": "病灶 ROI",
+      "points": [
+        { "x": 80, "y": 80 },
+        { "x": 180, "y": 80 },
+        { "x": 80, "y": 140 },
+        { "x": 180, "y": 140 }
+      ],
+      "unit": "mm",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:26:00+08:00",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M005",
+      "tool_name": "arrow",
+      "param_name": "入钉方向",
+      "points": [{ "x": 300, "y": 400 }, { "x": 340, "y": 470 }],
+      "unit": "mm",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010003",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010003.05",
+      "frame_number": 5,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:30:00+08:00",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M006",
+      "tool_name": "length",
+      "param_name": "病灶长径（厘米记）",
+      "points": [{ "x": 120.5, "y": 240.25 }, { "x": 208.5, "y": 240.25 }],
+      "unit": "cm",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "reference_series_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:33:00+08:00",
+      "revision": 1
+    }
+  ]
+}

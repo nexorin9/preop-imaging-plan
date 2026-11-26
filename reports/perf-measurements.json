@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-11-25T12:15:59.452Z",
+  "scope": "M3-g 真实规模压测：测量记录写入 / 筛选 / 方案条目序列化",
+  "dataset": {
+    "measurement_records": 5000,
+    "raw_records": 5000,
+    "series_records": 80,
+    "instance_records": 2000,
+    "cases": 40,
+    "dataset_sha256": "49664daf7c1694e633fc11272b4e22b6f7a1bdfc987d78685a6d040001377e4d",
+    "source": "tests/stress/（T17 生成器，种子固定，可重跑；离线可跑）"
+  },
+  "node_version": "v26.4.0",
+  "machine": {
+    "cpu_model": "Apple M4",
+    "cpu_count": 10,
+    "total_memory_bytes": 17179869184,
+    "platform": "darwin arm64"
+  },
+  "repair_policy": {
+    "why": "压力集刻意注入脏点，真实写路径本就该拒；压测要的是 5000 条一次写进库的吞吐，故按确定性规则修成可写形态",
+    "rules": [
+      {
+        "rule": "点数不足补至 4 点",
+        "count": 100
+      },
+      {
+        "rule": "点数不足补至 2 点",
+        "count": 53
+      },
+      {
+        "rule": "重复标识追加序号",
+        "count": 66
+      },
+      {
+        "rule": "空单位补默认口径",
+        "count": 81
+      }
+    ],
+    "total_repaired_records": 245,
+    "geometry_unchanged": true
+  },
+  "bulk_write": {
+    "records": 5000,
+    "median_ms": 156.6097,
+    "min_ms": 152.1523,
+    "max_ms": 158.6994,
+    "per_record_us": 31.322,
+    "samples_ms": [
+      158.6994,
+      156.6097,
+      152.1523
+    ],
+    "rows_in_db": 5000
+  },
+  "single_write": {
+    "records": 5000,
+    "median_ms": 451.1082,
+    "min_ms": 438.0568,
+    "max_ms": 455.4739,
+    "per_record_us": 90.222,
+    "samples_ms": [
+      455.4739,
+      451.1082,
+      438.0568
+    ]
+  },
+  "filter": {
+    "memory_filter": {
+      "records": 5000,
+      "median_ms": 0.1355,
+      "per_record_us": 0.027,
+      "iterations_per_sample": 5
+    },
+    "indexed_query": {
+      "records": 5000,
+      "median_ms": 0.3693,
+      "iterations_per_sample": 50,
+      "matched_rows": 125,
+      "query_plan": [
+        "SEARCH measurements USING INDEX idx_measurements_series (reference_series_uid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "uses_index": true,
+      "full_scan": false
+    },
+    "growth": {
+      "design": "受控实验：命中行数固定 30 行，只让表的行数从 500 涨到 ~4900；索引路径与强制全表扫描路径在同一张表上各测一遍",
+      "matched_rows_fixed": 30,
+      "small_table_rows": 500,
+      "large_table_rows": 4905,
+      "indexed": {
+        "rows_small_median_ms": 0.109,
+        "rows_large_median_ms": 0.0971,
+        "growth_ratio": 0.891
+      },
+      "forced_full_scan": {
+        "rows_small_median_ms": 0.0307,
+        "rows_large_median_ms": 0.1638,
+        "growth_ratio": 5.336,
+        "note": "用 SQLite 的 + 一元运算符禁用索引强制 SCAN，作为对照组"
+      },
+      "scan_advantage_ratio": 0.167
+    }
+  },
+  "serialization": {
+    "plans": 100,
+    "entries_per_plan": 50,
+    "total_entries": 5000,
+    "median_ms": 26.3045,
+    "min_ms": 26.1713,
+    "max_ms": 38.871,
+    "csv_bytes_per_round": 2242979,
+    "pending_entries_per_round": 4899,
+    "samples_ms": [
+      38.871,
+      26.1713,
+      26.3045
+    ]
+  },
+  "rejection": {
+    "rejected": true,
+    "code": "MEASUREMENT_INVALID",
+    "message": "第 2501 条测量记录不合法：unit（缺计量单位（unit））；本批 5000 条整批拒收，一条都未落库",
+    "rows_after": 0
+  },
+  "memory": {
+    "heap_used_before_write_bytes": 50690608,
+    "heap_used_after_write_bytes": 50691088,
+    "heap_delta_bytes": 480,
+    "rss_after_write_bytes": 268926976
+  },
+  "thresholds": {
+    "archive_instance_parse_ms": 100,
+    "archive_series_parse_ms": 100,
+    "measurement_bulk_write_ms": 1500,
+    "measurement_single_write_ms": 20000,
+    "series_filter_ms": 5,
+    "series_filter_growth_ratio": 2,
+    "series_filter_scan_advantage_ratio": 0.25,
+    "plan_serialization_ms": 200
+  },
+  "checks": [
+    {
+      "id": "archive_instance_parse",
+      "metric": "2000 条实例元数据批量解析",
+      "value": 0.9369,
+      "threshold": 100,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "每条 0.47 µs"
+    },
+    {
+      "id": "archive_series_parse",
+      "metric": "80 条序列（内嵌实例清单）解析",
+      "value": 0.388,
+      "threshold": 100,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "合计 2000 个实例"
+    },
+    {
+      "id": "measurement_bulk_write",
+      "metric": "5000 条测量记录批量写入（单事务，含版本快照与事件）",
+      "value": 156.6097,
+      "threshold": 1500,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "每条 31.32 µs"
+    },
+    {
+      "id": "measurement_single_write",
+      "metric": "5000 条测量记录逐条写入（每条一事务）",
+      "value": 451.1082,
+      "threshold": 20000,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "逐条路径保留可见成本，不靠批量路径掩盖"
+    },
+    {
+      "id": "series_filter_memory",
+      "metric": "5000 条中按序列筛选（内存筛选口径）",
+      "value": 0.1355,
+      "threshold": 5,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "方案面板 / 导出 / 审计三处共用同一口径"
+    },
+    {
+      "id": "series_filter_indexed",
+      "metric": "5000 条中按序列筛选（库侧带索引查询）",
+      "value": 0.3693,
+      "threshold": 5,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "查询计划：SEARCH measurements USING INDEX idx_measurements_series (reference_series_uid=?) | USE TEMP B-TREE FOR ORDER BY"
+    },
+    {
+      "id": "series_filter_growth_ratio",
+      "metric": "筛选耗时增长比（命中 30 行不变，表 500 行 → ~4900 行）",
+      "value": 0.8908,
+      "threshold": 2,
+      "unit": "×",
+      "comparison": "lte_ratio",
+      "passed": true,
+      "note": "索引路径 0.89×；同表强制全表扫描 5.34×（扫描成本 ∝ 表行数，索引成本与表大小基本无关）"
+    },
+    {
+      "id": "series_filter_scan_advantage",
+      "metric": "索引路径增长比相对强制全表扫描增长比（≤ 0.25 即一个数量级差距）",
+      "value": 0.167,
+      "threshold": 0.25,
+      "unit": "×",
+      "comparison": "lte_ratio",
+      "passed": true,
+      "note": "索引 0.89× vs 扫描 5.34×"
+    },
+    {
+      "id": "plan_serialization",
+      "metric": "100 个方案 × 50 条条目的序列化",
+      "value": 26.3045,
+      "threshold": 200,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "写回前序列化一次，方案卡与导出共用同一口径"
+    },
+    {
+      "id": "series_filter_uses_index",
+      "metric": "按序列筛选走索引（查询计划断言）",
+      "value": 1,
+      "threshold": 1,
+      "unit": "bool",
+      "comparison": "lte",
+      "passed": true,
+      "note": "查询计划：SEARCH measurements USING INDEX idx_measurements_series (reference_series_uid=?) | USE TEMP B-TREE FOR ORDER BY"
+    },
+    {
+      "id": "bulk_write_rejects_atomically",
+      "metric": "含脏记录的批次整批拒收（失败不静默改数据）",
+      "value": 1,
+      "threshold": 1,
+      "unit": "bool",
+      "comparison": "lte",
+      "passed": true,
+      "note": "第 2501 条测量记录不合法：unit（缺计量单位（unit））；本批 5000 条整批拒收，一条都未落库"
+    }
+  ],
+  "all_passed": true,
+  "note": "压测集只用于性能与鲁棒性，结论不得计入 precision / recall；耗时与内存为测量值，每次运行会有抖动"
+}

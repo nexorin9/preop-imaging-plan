@@ -1,0 +1,148 @@
+{
+  "schema": "product-benchmark/v1",
+  "generated_at": "2026-11-26T07:24:48.570Z",
+  "scope": {
+    "measured": "机器处理耗时（服务端检索 / 排版 / 测量 / 确认 / 出站写回）",
+    "not_measured": "术者在浏览器上的操作节拍（点开台次、拖拽测量线、点确认的等待）",
+    "unit": "milliseconds",
+    "baseline_source": "tests/bench/baseline.json（人工基线采集包，本轮未采集）",
+    "honesty_note": "本文件的数字只说明机器侧处理耗时。人工基线与术者操作节拍尚未采集，不得据此宣称「40 分钟压到 6 分钟」。"
+  },
+  "segments": {
+    "archive_search": "检索（归档 QIDO-RS 检索 + WADO-RS 元数据）",
+    "hanging_layout": "排版（科室入路模板解析 + 视口布局）",
+    "measurement": "测量（几何算子 + 测量记录构造）",
+    "confirm": "确认（方案条目构建 + 硬拒判判定 + 确认层装配）",
+    "writeback": "写回（POST /api/v1/surgery-plans，幂等键 + Bearer）"
+  },
+  "iterations": 5,
+  "cases": [
+    {
+      "case_id": "BENCH-CASE-01",
+      "body_part": "FEMUR_NECK",
+      "operation_level": "3",
+      "series_count": 2,
+      "measurement_count": 3,
+      "entry_count": 4,
+      "granularity_counts": {
+        "instance": 4
+      },
+      "template_state": "matched",
+      "writable": true,
+      "receipt_code": "RCPT-BENCH-BENCH-CASE-01-V1",
+      "timings_ms": {
+        "archive_search": 4.897458,
+        "hanging_layout": 0.011458,
+        "measurement": 0.0135,
+        "confirm": 0.336542,
+        "writeback": 1.609333,
+        "total": 6.908708
+      }
+    },
+    {
+      "case_id": "BENCH-CASE-02",
+      "body_part": "FEMUR_NECK",
+      "operation_level": "4",
+      "series_count": 1,
+      "measurement_count": 3,
+      "entry_count": 3,
+      "granularity_counts": {
+        "instance": 2,
+        "series": 1
+      },
+      "template_state": "matched",
+      "writable": true,
+      "receipt_code": "RCPT-BENCH-BENCH-CASE-02-V1",
+      "timings_ms": {
+        "archive_search": 3.148,
+        "hanging_layout": 0.007917,
+        "measurement": 0.004042,
+        "confirm": 0.227416,
+        "writeback": 1.574041,
+        "total": 4.9695
+      }
+    },
+    {
+      "case_id": "BENCH-CASE-03",
+      "body_part": "SPINE_LUMBAR",
+      "operation_level": "3",
+      "series_count": 1,
+      "measurement_count": 2,
+      "entry_count": 3,
+      "granularity_counts": {
+        "instance": 3
+      },
+      "template_state": "body_part_mismatch",
+      "writable": true,
+      "receipt_code": "RCPT-BENCH-BENCH-CASE-03-V1",
+      "timings_ms": {
+        "archive_search": 4.374083,
+        "hanging_layout": 0.004875,
+        "measurement": 0.004,
+        "confirm": 0.22025,
+        "writeback": 1.514542,
+        "total": 6.126875
+      }
+    },
+    {
+      "case_id": "BENCH-CASE-04",
+      "body_part": "TIBIA_PLATEAU",
+      "operation_level": "3",
+      "series_count": 2,
+      "measurement_count": 3,
+      "entry_count": 3,
+      "granularity_counts": {
+        "instance": 3
+      },
+      "template_state": "matched",
+      "writable": true,
+      "receipt_code": "RCPT-BENCH-BENCH-CASE-04-V1",
+      "timings_ms": {
+        "archive_search": 4.602417,
+        "hanging_layout": 0.006458,
+        "measurement": 0.005625,
+        "confirm": 0.239292,
+        "writeback": 1.473834,
+        "total": 6.338667
+      }
+    },
+    {
+      "case_id": "BENCH-CASE-05",
+      "body_part": "SHOULDER",
+      "operation_level": "4",
+      "series_count": 1,
+      "measurement_count": 2,
+      "entry_count": 2,
+      "granularity_counts": {
+        "instance": 2
+      },
+      "template_state": "matched",
+      "writable": true,
+      "receipt_code": "RCPT-BENCH-BENCH-CASE-05-V1",
+      "timings_ms": {
+        "archive_search": 4.278583,
+        "hanging_layout": 0.005375,
+        "measurement": 0.003041,
+        "confirm": 0.210041,
+        "writeback": 1.509875,
+        "total": 6.013833
+      }
+    }
+  ],
+  "segment_median_ms": {
+    "archive_search": 4.44,
+    "hanging_layout": 0.008,
+    "measurement": 0.005,
+    "confirm": 0.234,
+    "writeback": 1.57
+  },
+  "case_total_median_ms": 6.224,
+  "machine_seconds_per_case": 0.0062,
+  "environment": {
+    "node_version": "v26.4.0",
+    "platform": "darwin-arm64",
+    "cpu_model": "未记录（填入后此字段才作数）",
+    "iterations": 5,
+    "case_count": 5
+  }
+}

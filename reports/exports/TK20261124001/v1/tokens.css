@@ -1,0 +1,333 @@
+/* =============================================================================
+ * 术前影像测量方案系统 · 设计令牌层（唯一令牌入口）
+ * =============================================================================
+ *
+ * 硬约束：uis/UI_BASELINE.md
+ *   令牌先行 / 一屏一个主角 / 七态齐备
+ *   字号阶梯 11·12·13·14·16·20·26·32，字号一律 rem（不用 px）
+ *   间距 4 为基数、8 为主格
+ *   语义四色 success / warning / danger / info 专用于状态，不得挪作装饰
+ *   动效四档 120 / 180 / 240 / 320ms，必带 prefers-reduced-motion 降级
+ *   焦点可见轮廓必须存在，禁止 outline: none 了事
+ *
+ * 纪律：本文件是全项目**唯一**允许出现裸色值、裸字号、裸间距的地方。
+ *       组件样式一律 var(--token) 取值；文件之外只允许 0 / 1px / 100%。
+ *
+ * 主题：主屏（影像工作台）默认深色 —— 与 PACS 背景一致，术者长时间读图不刺眼；
+ *       报表 / 方案卡 / 打印页用 :root[data-theme="light"] 浅色。
+ *       两套主题是各自独立的令牌取值，不靠反相推导（UI_BASELINE 四 · 深色模式）。
+ *
+ * 生成稿留档：design-system/default/tokens.css（生成器原始输出，仅供比对，不参与构建）。
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 1. 原始色板（Primitives）—— 只在本节出现具体色值
+ * ------------------------------------------------------------------------ */
+:root {
+  /* 主色：机构识别色 · 操作蓝 */
+  --c-blue-300: #6BA8F0;   /* 深底上的主色文字与图标 */
+  --c-blue-400: #3B82E8;   /* 悬停 */
+  --c-blue-500: #1668DC;   /* 品牌基准：主按钮、测量线、选中态 */
+  --c-blue-600: #1257BA;   /* 浅底上的主色文字 / 深底主色按下 */
+  --c-blue-700: #0E4695;
+
+  /* 中性灰阶 · 深底（主屏） */
+  --c-ink-900: #05070A;    /* 影像视口画布底 */
+  --c-ink-850: #0F1115;    /* 页面底 */
+  --c-ink-800: #171A21;    /* 面板（台次板 / 条目列） */
+  --c-ink-750: #1D222B;    /* 卡片、条目行 */
+  --c-ink-700: #2A313C;    /* 1px 分隔线 */
+  --c-ink-600: #39414F;    /* 强分隔、输入框描边 */
+  --c-ink-400: #6B7684;    /* 占位文字、禁用文字 */
+  --c-ink-300: #A8B2C1;    /* 次要文字（说明、时间、来源） */
+  --c-ink-100: #E8ECF2;    /* 主文字 */
+
+  /* 中性灰阶 · 浅底（报表 / 导出 / 打印） */
+  --c-paper-50:  #FFFFFF;  /* 卡片底 */
+  --c-paper-100: #F7F8F8;  /* 页面底 */
+  --c-paper-200: #E3E7EA;  /* 分隔线 */
+  --c-paper-300: #C9D0D6;  /* 强分隔、输入框描边 */
+  --c-paper-400: #98A2AC;  /* 占位文字、禁用文字 */
+  --c-paper-500: #5B6670;  /* 次要文字 */
+  --c-paper-700: #1A1F24;  /* 主文字 */
+
+  /* 语义四色基准（深底取值） */
+  --c-success: #1F9254;
+  --c-warning: #B7791F;
+  --c-danger:  #C53030;
+  --c-info:    #2C7A9C;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 语义色（Semantic）—— 组件只认这一层
+ * ------------------------------------------------------------------------ */
+:root {
+  /* 表面 */
+  --color-canvas: var(--c-ink-900);            /* 影像视口画布：恒为深底，两套主题同值 */
+  --color-background: var(--c-ink-850);         /* 页面底 */
+  --color-surface: var(--c-ink-800);            /* 面板：台次板、方案条目列 */
+  --color-surface-raised: var(--c-ink-750);     /* 卡片、表格行、浮起块 */
+  --color-surface-sunken: var(--c-ink-900);     /* 凹陷区：表格内嵌区、空态底 */
+  --color-overlay: rgba(5, 7, 10, 0.72);        /* 模态遮罩 */
+  --color-scrim: rgba(5, 7, 10, 0.45);          /* 下拉、浮层遮罩 */
+
+  /* 文字 */
+  --color-text: var(--c-ink-100);               /* 主文字 */
+  --color-text-secondary: var(--c-ink-300);     /* 次要文字：说明、时间、来源 */
+  --color-text-muted: var(--c-ink-400);         /* 占位与禁用文字 */
+  --color-text-inverse: var(--c-ink-850);       /* 深色填充上的文字 */
+  --color-text-link: var(--c-blue-300);         /* 深底上的主色文字 */
+
+  /* 分隔与描边 */
+  --color-border: var(--c-ink-700);             /* 1px 分隔线 */
+  --color-border-strong: var(--c-ink-600);       /* 输入框、徽标描边 */
+  --color-divider: var(--c-ink-700);
+
+  /* 主色 */
+  --color-primary: var(--c-blue-500);           /* 主按钮、测量线、当前选中行 */
+  --color-primary-hover: var(--c-blue-400);     /* 悬停 */
+  --color-primary-active: var(--c-blue-600);    /* 按下 */
+  --color-primary-text: var(--c-paper-50);      /* 主色填充上的文字 */
+  --color-primary-fg: var(--c-blue-300);        /* 深底上的主色文字与图标 */
+  --color-primary-subtle: rgba(22, 104, 220, 0.18);  /* 选中行、标签底 */
+  --color-primary-border: rgba(59, 130, 232, 0.45);   /* 主色描边 */
+
+  /* 语义四色：每色三个出口 —— 填充 / 文字 / 淡底 */
+  --color-success: var(--c-success);
+  --color-success-text: #4FC58C;
+  --color-success-surface: rgba(31, 146, 84, 0.16);
+  --color-success-border: rgba(79, 197, 140, 0.42);
+
+  --color-warning: var(--c-warning);
+  --color-warning-text: #E0A94A;
+  --color-warning-surface: rgba(183, 121, 31, 0.16);
+  --color-warning-border: rgba(224, 169, 74, 0.42);
+
+  --color-danger: var(--c-danger);
+  --color-danger-text: #F2726F;
+  --color-danger-surface: rgba(197, 48, 48, 0.16);
+  --color-danger-border: rgba(242, 114, 111, 0.42);
+
+  --color-info: var(--c-info);
+  --color-info-text: #5FB6D9;
+  --color-info-surface: rgba(44, 122, 156, 0.16);
+  --color-info-border: rgba(95, 182, 217, 0.42);
+
+  /* 焦点环 */
+  --color-ring: var(--c-blue-300);
+  --color-ring-offset: var(--c-ink-850);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. 字体与排版
+ * ------------------------------------------------------------------------ */
+:root {
+  /* 中文系统字体栈：不联网加载中文字体，院内网出不去 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+               system-ui, sans-serif;
+  /* 测量值、层号、UID、幂等键：等宽 */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+
+  /* 字号阶梯（rem） */
+  --text-2xs: 0.6875rem;   /* 11px 辅助标记、单位、轴标签 */
+  --text-xs: 0.75rem;      /* 12px 表头、标签、辅助说明 */
+  --text-sm: 0.8125rem;    /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;   /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;         /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;      /* 20px 小节标题 */
+  --text-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --text-3xl: 2rem;        /* 32px 概览数字 */
+
+  /* 行高 */
+  --leading-tight: 1.25;   /* 标题 */
+  --leading-normal: 1.5;   /* 正文 */
+  --leading-table: 1.35;   /* 表格 */
+  --leading-figure: 1.1;   /* 数字卡片 */
+
+  /* 字重：只用 400 / 500 / 600，700 以上中文会糊 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* 字距：中文正文不加宽 */
+  --tracking-normal: 0;
+  --tracking-tight: -0.01em;   /* 仅用于页面大标题 */
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. 间距与布局（4 基数、8 主格）
+ * ------------------------------------------------------------------------ */
+:root {
+  --space-1: 4px;    /* 图标与文字 */
+  --space-2: 8px;    /* 相邻控件、紧凑单元格 */
+  --space-3: 12px;   /* 表单行内 */
+  --space-4: 16px;   /* 卡片内边距、常规区块间距 */
+  --space-5: 20px;   /* 宽松内边距、页面边距 */
+  --space-6: 24px;   /* 区块之间 */
+  --space-8: 32px;   /* 大区块之间 */
+  --space-10: 40px;  /* 页面顶部留白 */
+
+  /* 版式骨架 */
+  --layout-sidebar-width: 300px;      /* 台次板 */
+  --layout-entries-width: 480px;       /* 方案条目列：八个字段要一行装下，不能挤成竖排 */
+  --layout-content-max: 1280px;       /* 内容最大宽 */
+  --layout-viewport-min-height: 480px; /* 视口区最小高 */
+  --layout-confirm-bar-height: 64px;   /* 底部确认层 */
+  --layout-page-pad: var(--space-5);
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. 圆角、阴影、层级
+ * ------------------------------------------------------------------------ */
+:root {
+  --radius-xs: 3px;     /* 标签、角标 */
+  --radius-sm: 4px;     /* 输入框、徽标 */
+  --radius-md: 6px;     /* 按钮 */
+  --radius-lg: 8px;     /* 卡片 */
+  --radius-xl: 12px;    /* 浮层、弹层 */
+  --radius-pill: 999px; /* 胶囊徽标 */
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.56);
+
+  --z-base: 0;
+  --z-sticky: 100;      /* 粘性表头 */
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;       /* toast 同屏只留一个 */
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. 动效（四档；只在三处使用：按钮按下、面板进出、视口切换）
+ * ------------------------------------------------------------------------ */
+:root {
+  --dur-1: 120ms;   /* 按钮、开关、勾选 */
+  --dur-2: 180ms;   /* 悬停、展开、tooltip */
+  --dur-3: 240ms;   /* 面板、抽屉、弹窗 */
+  --dur-4: 320ms;   /* 视口切换、台次切换 */
+  --dur-reduced: 0.01ms;  /* 降级占位：状态变化本身保留，只去掉过程 */
+
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  --press-shift: 1px;   /* 按下位移 */
+  --fade-in: 0;         /* 淡入起始透明度 */
+  --fade-out: 1;        /* 淡出结束透明度 */
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. 控件与表格尺寸
+ * ------------------------------------------------------------------------ */
+:root {
+  --control-height-sm: 28px;   /* 表格行内操作 */
+  --control-height-md: 32px;   /* 默认按钮、输入框 */
+  --control-height-lg: 36px;   /* 主按钮 */
+  --control-height-xl: 44px;   /* 大触达目标 */
+
+  --table-row-height: 32px;      /* 紧凑表格行高 */
+  --table-row-height-clickable: 44px;
+  --table-header-height: 40px;
+  --table-cell-padding-x: var(--space-3);
+  --table-cell-padding-y: var(--space-2);
+
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  --min-touch-target: 24px;   /* WCAG 2.5.8 */
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. 浅色主题：报表 / 方案卡 / 打印页
+ *    独立令牌取值，不反相推导；字号阶梯、间距栅格、语义四色语义不变。
+ * ------------------------------------------------------------------------ */
+:root[data-theme="light"] {
+  --color-background: var(--c-paper-100);
+  --color-surface: var(--c-paper-50);
+  --color-surface-raised: var(--c-paper-50);
+  --color-surface-sunken: var(--c-paper-100);
+  --color-overlay: rgba(26, 31, 36, 0.45);
+  --color-scrim: rgba(26, 31, 36, 0.24);
+
+  --color-text: var(--c-paper-700);
+  --color-text-secondary: var(--c-paper-500);
+  --color-text-muted: var(--c-paper-400);
+  --color-text-inverse: var(--c-paper-50);
+  --color-text-link: var(--c-blue-600);
+
+  --color-border: var(--c-paper-200);
+  --color-border-strong: var(--c-paper-300);
+  --color-divider: var(--c-paper-200);
+
+  --color-primary-hover: var(--c-blue-600);
+  --color-primary-active: var(--c-blue-700);
+  --color-primary-fg: var(--c-blue-600);
+  --color-primary-subtle: rgba(22, 104, 220, 0.10);
+  --color-primary-border: rgba(18, 87, 186, 0.38);
+
+  --color-success: #067647;
+  --color-success-text: #067647;
+  --color-success-surface: rgba(6, 118, 71, 0.10);
+  --color-success-border: rgba(6, 118, 71, 0.30);
+
+  --color-warning: #B54708;
+  --color-warning-text: #B54708;
+  --color-warning-surface: rgba(181, 71, 8, 0.10);
+  --color-warning-border: rgba(181, 71, 8, 0.30);
+
+  --color-danger: #B42318;
+  --color-danger-text: #B42318;
+  --color-danger-surface: rgba(180, 35, 24, 0.10);
+  --color-danger-border: rgba(180, 35, 24, 0.30);
+
+  --color-info: #175CD3;
+  --color-info-text: #175CD3;
+  --color-info-surface: rgba(23, 92, 211, 0.10);
+  --color-info-border: rgba(23, 92, 211, 0.30);
+
+  --color-ring: var(--c-blue-600);
+  --color-ring-offset: var(--c-paper-50);
+
+  --shadow-card: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-overlay: 0 8px 24px rgba(26, 31, 36, 0.12);
+  --shadow-modal: 0 16px 48px rgba(26, 31, 36, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+ * 9. 全局基线规则（只引用令牌，不含裸值）
+ * ------------------------------------------------------------------------ */
+
+/* 9.1 焦点可见：所有可交互元素统一口径，禁止 outline: none */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 9.2 数字等宽：测量值、层号、计数、版本号一律等宽右对齐（不跳字） */
+:where(table, .num, [data-numeric]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 9.3 降级：用户要求减少动效时，四档时长归零、去掉位移与交叉淡入，
+       但状态变化本身保留（信息不靠动效传达） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: var(--dur-reduced);
+    --dur-2: var(--dur-reduced);
+    --dur-3: var(--dur-reduced);
+    --dur-4: var(--dur-reduced);
+    --press-shift: 0px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--dur-reduced) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--dur-reduced) !important;
+    scroll-behavior: auto !important;
+  }
+}

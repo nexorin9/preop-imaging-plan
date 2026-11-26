@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>术前影像方案卡 · TK20261124001 · 第 1 版</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="plan-card-export.css" />
+</head>
+<body class="export-page"
+      data-case-id="TK20261124001"
+      data-plan-version="1"
+      data-export-mode="default"
+      data-file-name="plan-card-TK20261124001-v1.html">
+  <div class="toolbar no-print">
+    <span class="toolbar__title">术前影像方案卡</span>
+    <span class="toolbar__file">plan-card-TK20261124001-v1.html</span>
+    <div class="toolbar__actions">
+      <button class="btn btn--primary" type="button" data-role="print">打印 / 存为 PDF</button>
+      
+    </div>
+    <p class="toolbar__note">默认脱敏：只含 UID、测值与参数名。术者姓名与住院号未包含；需要时在页面上显式勾选并留审计。</p>
+    <p class="toolbar__steps">
+      <label class="toolbar__label" for="include-identifiable">
+        <input type="checkbox" id="include-identifiable" data-role="include-identifiable" disabled />
+        含术者姓名与住院号（含明细会留一行审计：谁、何时、哪一版）　本文件是离线快照，勾选框已置灰：需要含明细请在服务端的导出页重新导出
+      </label>
+    </p>
+  </div>
+
+  <main class="sheet">
+    <header class="sheet__head">
+      <h1 class="sheet__title">术前影像方案卡</h1>
+      <p class="sheet__sub">TK20261124001 · 第 1 版 · 生成于 2026-11-26T11:05:43+08:00 · 导出人 D0017</p>
+      <dl class="head-grid">
+      <div class="head-grid__item">
+        <dt>台次号</dt>
+        <dd>TK20261124001</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>术者工号</dt>
+        <dd>D0017</dd>
+      </div>
+      <div class="head-grid__item head-grid__item--identifiable">
+        <dt>术者姓名</dt>
+        <dd>（未包含）</dd>
+      </div>
+      <div class="head-grid__item head-grid__item--identifiable">
+        <dt>住院号</dt>
+        <dd>（未包含）</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>手术部位</dt>
+        <dd>L_FEMUR_NECK</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>手术级别</dt>
+        <dd>IV</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>排台时间</dt>
+        <dd>2026-11-25T08:30:00+08:00</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>方案版本</dt>
+        <dd>第 1 版</dd>
+      </div>
+      <div class="head-grid__item">
+        <dt>生成时间</dt>
+        <dd>2026-11-26T11:05:43+08:00</dd>
+      </div>
+      </dl>
+    </header>
+
+    <section class="hints">
+      <div class="hint hint--prompt">
+        <p class="hint__title">R6 · 手术安全核查表须纳入病历</p>
+        <p class="hint__detail">方案卡导出缺术者、器械护士、巡回护士签名字段位：手术安全核查表须随方案卡一起纳入病历，缺位只作导出提示，不阻断导出</p>
+        <p class="hint__basis">条款原文：手术安全核查表应当纳入病历。</p>
+        <p class="hint__basis">依据：domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十一、手术安全核查制度第 3 条</p>
+        <p class="hint__action">补齐术者、器械护士、巡回护士签名字段位后再导出（签字位可先留空，导出后手签亦可）。</p>
+      </div>
+    </section>
+
+    <table class="entries">
+      <caption>共 7 条：实例级 3 条 · 序列级 2 条 · 待补 2 条</caption>
+      <thead>
+        <tr>
+          <th scope="col">参数</th>
+          <th scope="col">数值</th>
+          <th scope="col">证据粒度</th>
+          <th scope="col">证据引用（序列 · 层）</th>
+          <th scope="col">测量方式</th>
+          <th scope="col">依据</th>
+          <th scope="col">备注</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr data-granularity="实例级" data-measurement-id="M001">
+        <td>病灶长径</td>
+        <td class="num">88mm</td>
+        <td><span class="badge badge--ok">实例级</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010001</span>
+          <span class="ref__frame">层 12</span>
+        </td>
+        <td>长度测量 · 长 88mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="实例级" data-measurement-id="M002">
+        <td>病灶短径</td>
+        <td class="num">28mm</td>
+        <td><span class="badge badge--ok">实例级</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010001</span>
+          <span class="ref__frame">层 12</span>
+        </td>
+        <td>长度测量 · 长 28mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="实例级" data-measurement-id="M003">
+        <td>入钉角</td>
+        <td class="num">65.2°</td>
+        <td><span class="badge badge--ok">实例级</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010002</span>
+          <span class="ref__frame">层 18</span>
+        </td>
+        <td>双向夹角 · 夹角 65.2°</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td></td>
+      </tr>
+      <tr data-granularity="序列级" data-measurement-id="M004">
+        <td>病灶 ROI长径</td>
+        <td class="num">100mm</td>
+        <td><span class="badge badge--warn">序列级</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010002</span>
+          <span class="ref__frame">层号未记录</span>
+        </td>
+        <td>椭圆 ROI · 长径 100mm · 短径 60mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>缺层号，证据粒度降为序列级（所引实例已知，层号待补）</td>
+      </tr>
+      <tr data-granularity="序列级" data-measurement-id="M004">
+        <td>病灶 ROI短径</td>
+        <td class="num">60mm</td>
+        <td><span class="badge badge--warn">序列级</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010002</span>
+          <span class="ref__frame">层号未记录</span>
+        </td>
+        <td>椭圆 ROI · 长径 100mm · 短径 60mm</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>缺层号，证据粒度降为序列级（所引实例已知，层号待补）</td>
+      </tr>
+      <tr data-granularity="待补" data-measurement-id="M005">
+        <td>入钉方向</td>
+        <td class="num">—mm</td>
+        <td><span class="badge badge--error">待补</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">（未绑定序列）</span>
+          <span class="ref__frame">层号未记录</span>
+        </td>
+        <td>方向标记</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条</td>
+        <td>所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起</td>
+      </tr>
+      <tr data-granularity="待补" data-measurement-id="M006">
+        <td>病灶长径（厘米记）</td>
+        <td class="num">—cm</td>
+        <td><span class="badge badge--error">待补</span></td>
+        <td class="ref">
+          <span class="uid" data-copyable="1">1.2.840.113619.2.55.3.604688435.782.1750010001</span>
+          <span class="ref__frame">层 12</span>
+        </td>
+        <td>长度测量</td>
+        <td class="basis">R1 · 十五、病历管理制度第 4 条；U1 · spec.md §2.3</td>
+        <td>单位口径冲突：基准 mm，本条 cm，需人工确认后重录</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <section class="signatures">
+      <h2 class="signatures__title">签署（手术安全核查表随本卡纳入病历）</h2>
+      <p class="signatures__note">三方签字位缺位不影响导出，导出后手签亦可。</p>
+      <div class="signatures__row">
+      <div class="sig sig--missing">
+        <span class="sig__role">术者</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+        <span class="sig__missing">缺术者签名字段位（导出后手签亦可）</span>
+      </div>
+      <div class="sig sig--missing">
+        <span class="sig__role">器械护士</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+        <span class="sig__missing">缺器械护士签名字段位（导出后手签亦可）</span>
+      </div>
+      <div class="sig sig--missing">
+        <span class="sig__role">巡回护士</span>
+        <span class="sig__line"></span>
+        <span class="sig__date">日期：</span>
+        <span class="sig__missing">缺巡回护士签名字段位（导出后手签亦可）</span>
+      </div>
+      </div>
+    </section>
+
+    <footer class="sheet__foot">
+      <p><strong>存成 PDF 的路径：</strong></p>
+      <ol>
+      <li>点工具条上的「打印 / 存为 PDF」，在打印对话框的目标位置选「另存为 PDF」。</li>
+      <li>纸张选 A4、方向纵向、缩放选「默认」，页边距沿用页面自带版心（上下 14mm、左右 12mm）。</li>
+      <li>勾选「背景图形」——证据粒度徽标（实例级 / 序列级 / 待补）靠底色区分，不勾会打成一片白。</li>
+      <li>导出后核对三处：抬头台次号与版本号、每行的序列 UID 与层号、页脚三方签字位。</li>
+      </ol>
+      <p>本卡默认脱敏：只含 UID、测值与参数名。含姓名或住院号须显式勾选，并按 R7 留一行审计。</p>
+    </footer>
+  </main>
+
+  <div class="toast" data-role="toast" hidden></div>
+<script>
+/**
+ * 方案卡导出页的交互（T49）。
+ *
+ * 这一版页面是**服务端渲染**的（`server/src/export/planCardExport.ts`），
+ * 本模块只补三件浏览器里才能做的事：
+ *
+ * 1. **打印 / 存为 PDF**：调 `window.print()`，剩下的在打印对话框里选「另存为 PDF」。
+ * 2. **复制序列 UID**：每条证据引用可点一下复制（术者核对时要把 UID 贴进病历）。
+ * 3. **显式勾选「含姓名与住院号」**：勾上以后**回服务端重新取一版**——
+ *    含明细的那一版必须由服务端渲染并留一行审计，前端自己拼一份不算数。
+ *
+ * 纪律：
+ * - 图标不用 emoji（这里只有文字按钮，图标在服务端渲染的按钮里也没用）；
+ * - 勾选框在离线快照里是置灰的（`disabled`），此时本模块**不接管**它的 change 事件——
+ *   给一个点了没反应的框还不如不给；
+ * - 复制失败（浏览器不给剪贴板权限）要**说出来**，不假装复制成功。
+ */
+
+/** 提示条：显示一句话，2 秒后自动消失。 */
+function toast(message        , isError = false)       {
+  const el = document.querySelector('[data-role="toast"]');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  el.setAttribute('data-tone', isError ? 'error' : 'ok');
+  window.setTimeout(() => {
+    el.hidden = true;
+  }, 2000);
+}
+
+/** 打印 / 存为 PDF。 */
+function bindPrint()       {
+  const button = document.querySelector('[data-role="print"]');
+  if (!button) return;
+  button.addEventListener('click', () => {
+    window.print();
+  });
+}
+
+/** 序列 UID 点击复制。 */
+function bindCopy()       {
+  const nodes = document.querySelectorAll('[data-copyable]');
+  nodes.forEach((node) => {
+    node.setAttribute('title', '点击复制序列 UID');
+    node.addEventListener('click', async () => {
+      const text = (node.textContent ?? '').trim();
+      if (text === '') return;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('序列 UID 已复制');
+      } catch {
+        toast('复制失败：浏览器未授权剪贴板，请手动选中复制', true);
+      }
+    });
+  });
+}
+
+/**
+ * 「含姓名与住院号」的显式勾选。
+ *
+ * 勾上以后**回到服务端**取带明细的那一版（带 `include_identifiable=1`）——
+ * 服务端会因此留一行审计（R7）。前端自己把字段显示出来是**不行的**：
+ * 那一版必须由服务端判定「谁勾的、哪一版、什么字段」，审计才对得上。
+ */
+function bindIncludeIdentifiable()       {
+  const checkbox = document.querySelector('[data-role="include-identifiable"]');
+  if (!checkbox) return;
+  if (checkbox.hasAttribute('disabled')) return;
+  checkbox.addEventListener('change', () => {
+    const input = checkbox                    ;
+    if (!input.checked) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('include_identifiable', '1');
+    toast('正在重新导出（含姓名与住院号，本次会留一行审计）');
+    window.location.assign(url.toString());
+  });
+}
+
+bindPrint();
+bindCopy();
+bindIncludeIdentifiable();
+
+</script>
+</body>
+</html>

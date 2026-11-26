@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-24",
+  "totals": {
+    "total": 68,
+    "positive": 30,
+    "negative": 38,
+    "negative_ratio": 0.5588,
+    "min_total": 60,
+    "min_negative_ratio": 0.5
+  },
+  "verdict_distribution": {
+    "degrade": 5,
+    "pass": 30,
+    "reject": 27,
+    "warn": 6
+  },
+  "source_type_distribution": {
+    "既往台次归档快照": 44,
+    "结构化样例": 24
+  },
+  "annotator_role_distribution": {
+    "科室质控护士": 29,
+    "骨科主治医师": 39
+  },
+  "basis_provenance": {
+    "cited_official_clause": 51,
+    "engineering_invariant_inferred": 17
+  },
+  "separation": {
+    "stress_dir": "tests/stress",
+    "participates_in_pass_judgement": false,
+    "counts_toward_precision": false
+  },
+  "errors": [],
+  "warnings": [],
+  "passed": true
+}

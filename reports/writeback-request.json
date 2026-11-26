@@ -1,0 +1,78 @@
+{
+  "mode": "dry_run",
+  "source_file": "./tests/samples/plan-sample.json",
+  "case_id": "TK20261124001",
+  "encounter_no_masked": "Z****01",
+  "plan_version": 1,
+  "status": "pending_confirm",
+  "idempotency_key": "plan/TK20261124001/1",
+  "contract": {
+    "body_fields": [
+      "case_id",
+      "encounter_no",
+      "plan_version",
+      "status",
+      "entries",
+      "confirmed_by",
+      "confirmed_at"
+    ],
+    "entry_fields": [
+      "param_name",
+      "value",
+      "unit",
+      "series_instance_uid",
+      "sop_instance_uid",
+      "frame_number",
+      "granularity"
+    ],
+    "entry_count": 3
+  },
+  "request": {
+    "method": "POST",
+    "url": "/api/v1/surgery-plans",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": "Bearer ****（令牌只从环境变量读，不打印）",
+      "Idempotency-Key": "plan/TK20261124001/1"
+    },
+    "body": {
+      "case_id": "TK20261124001",
+      "encounter_no": "ZY20261124001",
+      "plan_version": 1,
+      "status": "pending_confirm",
+      "entries": [
+        {
+          "param_name": "病灶长径",
+          "value": 88,
+          "unit": "mm",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance"
+        },
+        {
+          "param_name": "病灶短径",
+          "value": 60,
+          "unit": "mm",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "series"
+        },
+        {
+          "param_name": "入钉角",
+          "value": 65.2,
+          "unit": "°",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.18",
+          "frame_number": 18,
+          "granularity": "instance"
+        }
+      ],
+      "confirmed_by": "D0017",
+      "confirmed_at": "2026-11-24T09:00:00+08:00"
+    }
+  },
+  "result": null
+}

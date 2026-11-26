@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-11-24T16:49:12.880Z",
+  "scope": "DICOMweb 归档元数据解析（两种 JSON 形状 + 生僻字 + 缺 UID 脏点）",
+  "records": 500,
+  "repeats": 3,
+  "seed": 20261124,
+  "dataset_sha256": "00509e5086a0b3145a839b3c4f985358ca5a17c9d8f6bcf4c14f9910b3b4c216",
+  "node_version": "v26.4.0",
+  "machine": {
+    "cpu_model": "Apple M4",
+    "cpu_count": 10,
+    "total_memory_bytes": 17179869184
+  },
+  "instance_parse": {
+    "median_ms": 0.152,
+    "min_ms": 0.134,
+    "max_ms": 0.373,
+    "per_record_us": 0.304
+  },
+  "series_parse": {
+    "repeats": 3,
+    "instances_per_series": 50,
+    "total_ms": 0.139,
+    "per_series_ms": 0.046
+  },
+  "memory": {
+    "heap_used_before_bytes": 9421104,
+    "heap_used_after_bytes": 9602696,
+    "heap_delta_bytes": 181592,
+    "rss_peak_bytes": 86638592
+  },
+  "robustness": {
+    "records_missing_sop_instance_uid": 48,
+    "records_missing_series_instance_uid": 56,
+    "records_fully_bound": 396
+  },
+  "seed_sample": {
+    "seed_instance_records": 7,
+    "seed_file": "tests/samples/dicom-series-sample.json"
+  },
+  "note": "压测集只用于性能与鲁棒性，结论不得计入 precision / recall；dataset_sha256 相同即数据集可复现，耗时与内存为测量值，每次运行会有抖动"
+}

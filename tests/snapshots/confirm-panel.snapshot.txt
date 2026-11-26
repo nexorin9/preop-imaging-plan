@@ -1,0 +1,94 @@
+<footer aria-label="确认层" class="confirm-bar">
+  <div class="confirm-bar__head">
+    <span class="confirm-bar__title">确认这一版</span>
+    <span class="badge badge--warning">待确认</span>
+    <span class="confirm-bar__summary-item">TK20261124001</span>
+    <span class="confirm-bar__summary-item">方案 v1</span>
+    <span class="confirm-bar__summary-item">7 条</span>
+    <span class="confirm-bar__summary-item">改过 2 次</span>
+    <span class="confirm-bar__summary-item">依据 1 条序列</span>
+  </div>
+  <div class="confirm-bar__body">
+    <div class="confirm-bar__identity">
+      <span class="confirm-bar__id-item">
+        <span class="confirm-bar__id-label">当前登录</span>
+        <span class="mono">D0017</span>
+      </span>
+      <span class="confirm-bar__id-item">
+        <span class="confirm-bar__id-label">本台次术者</span>
+        <span class="mono">D0017</span>
+        <span>张主治</span>
+      </span>
+      <label class="field field--inline" for="confirm-second-identity">
+        <span class="field__label">第二种身份标识</span>
+        <input aria-describedby="confirm-second-identity-hint" class="input" data-role="second-identity" id="confirm-second-identity" placeholder="患者标识（如腕带上的 P0001）" type="text" value>
+      </label>
+      <span class="confirm-bar__id-hint" id="confirm-second-identity-hint">与住院号做二次身份查对（R5）；不填则确认入口不出现</span>
+    </div>
+    <div class="confirm-bar__rules">
+      <div class="confirm-rules confirm-rules--reject">
+        <div class="confirm-rules__head">
+          <span class="confirm-rules__title">拒判（本次不挂回排台）</span>
+          <span class="confirm-rules__count">1 条</span>
+        </div>
+        <div class="confirm-card confirm-card--reject" data-rule-id="R1">
+          <div class="confirm-card__head">
+            <span class="confirm-card__rule mono">R1</span>
+            <span class="confirm-card__title">方案条目必须绑定到具体影像序列或实例</span>
+            <span class="confirm-card__code mono">RULE_R1_UNBOUND_ENTRY</span>
+          </div>
+          <p class="confirm-card__detail">第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例。</p>
+          <p class="confirm-card__missing mono">缺：entries[0].series_instance_uid|sop_instance_uid</p>
+          <div class="confirm-card__basis">
+            <span class="confirm-card__basis-label">依据</span>
+            <ul class="confirm-card__basis-list">
+              <li class="mono">domain/corpus/records/core_systems_18_…html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条</li>
+            </ul>
+          </div>
+          <blockquote class="confirm-card__clause">……应当……病历……</blockquote>
+          <p class="confirm-card__fix">
+            <span class="confirm-card__fix-label">怎么补</span>
+            <span>给未绑定的条目补上序列 UID 与层号：在影像上重量一次，或让信息科补齐归档引用后再提交。</span>
+          </p>
+        </div>
+      </div>
+      <div class="confirm-rules confirm-rules--prompt">
+        <div class="confirm-rules__head">
+          <span class="confirm-rules__title">提示（不阻断确认）</span>
+          <span class="confirm-rules__count">1 条</span>
+        </div>
+        <div class="confirm-card confirm-card--prompt" data-rule-id="R6">
+          <div class="confirm-card__head">
+            <span class="confirm-card__rule mono">R6</span>
+            <span class="confirm-card__title">手术安全核查表须纳入病历</span>
+          </div>
+          <p class="confirm-card__detail">方案卡导出缺术者、器械护士、巡回护士签名字段位：缺位只作导出提示，不阻断导出</p>
+          <p class="confirm-card__missing mono">缺：signature_slots.surgeon</p>
+          <div class="confirm-card__basis">
+            <span class="confirm-card__basis-label">依据</span>
+            <ul class="confirm-card__basis-list">
+              <li class="mono">domain/corpus/records/core_systems_18_…html · 国卫医发〔2018〕8号 · 六、手术安全核查制度第 2 条</li>
+            </ul>
+          </div>
+          <blockquote class="confirm-card__clause">……手术安全核查表……</blockquote>
+          <p class="confirm-card__fix">
+            <span class="confirm-card__fix-label">怎么补</span>
+            <span>补齐术者签名字段位后再导出（签字位可先留空，导出后手签亦可）。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="confirm-bar__message">
+      <span class="confirm-bar__message-text">可以确认：7 条条目，依据 1 条序列</span>
+      <span class="confirm-bar__action-text">按「确认这一版」提交；提交后进入写回队列，由真实回执决定是否挂回排台。</span>
+    </div>
+  </div>
+  <div class="confirm-bar__actions">
+    <button class="btn btn--primary" data-role="confirm-plan" title="确认本版方案并进入写回队列" type="button">
+      <span class="btn__icon">
+        <svg aria-hidden="true" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="m5 13 4 4 10-10"/></svg>
+      </span>
+      确认这一版
+    </button>
+  </div>
+</footer>

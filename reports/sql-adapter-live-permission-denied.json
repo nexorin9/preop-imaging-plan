@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-26T07:29:40.600Z",
+  "scope": "取数适配层 · 只读 SQL 视图（HIS / 手麻 v_or_case）",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-25T23:59:59+08:00"
+  },
+  "source": "his_sql_view",
+  "source_label": "HIS / 手麻只读视图",
+  "source_restricted": true,
+  "restriction": {
+    "code": "HIS_SQL_PERMISSION_DENIED",
+    "badge": "需开只读权限",
+    "message": "只读账号没有该视图的读取权限，未能读取院内只读视图，本次台次改从排台接口取。",
+    "action": "请信息科为只读账号开通 v_or_case 的 SELECT 权限（只授予只读，不要给写权限）。",
+    "scope": "all_cases",
+    "fallback_source": "scheduling_api",
+    "original_error_code": 1142,
+    "detail": "SELECT command denied to user 'or_reader'@'10.0.0.8' for table 'v_or_case'"
+  },
+  "diagnostics": null,
+  "cases": [],
+  "degraded": [],
+  "missing_columns": [],
+  "source_columns": []
+}

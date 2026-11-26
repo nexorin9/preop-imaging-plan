@@ -1,0 +1,344 @@
+{
+  "header": {
+    "case_id": "TK20261124001",
+    "encounter_no": "ZY20261124001",
+    "body_part": "L_FEMUR_NECK",
+    "operation_level": "IV",
+    "scheduled_at": "2026-11-25T08:30:00+08:00",
+    "surgeon_code": "D0017",
+    "surgeon_name": "示例术者",
+    "plan_version": 1,
+    "generated_at": "2026-11-25T12:16:08.317Z"
+  },
+  "rows": [
+    {
+      "param_name": "病灶长径",
+      "value": 88,
+      "unit": "mm",
+      "tool_name": "length",
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "granularity_tone": "ok",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12",
+      "note": "",
+      "measurement_id": "M001",
+      "revision": 1,
+      "geometry": {
+        "length": 88
+      },
+      "geometry_summary": "长 88mm",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "satisfied",
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12），可点回归档",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "病灶短径",
+      "value": 28,
+      "unit": "mm",
+      "tool_name": "length",
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "granularity_tone": "ok",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12",
+      "note": "",
+      "measurement_id": "M002",
+      "revision": 1,
+      "geometry": {
+        "length": 28
+      },
+      "geometry_summary": "长 28mm",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "satisfied",
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12），可点回归档",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "入钉角",
+      "value": 65.2,
+      "unit": "°",
+      "tool_name": "bidirectional",
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "granularity_tone": "ok",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+      "frame_number": 18,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 18",
+      "note": "",
+      "measurement_id": "M003",
+      "revision": 2,
+      "geometry": {
+        "angle_deg": 65.2
+      },
+      "geometry_summary": "夹角 65.2°",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "satisfied",
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010002.18（序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 层 18），可点回归档",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "病灶 ROI长径",
+      "value": 100,
+      "unit": "mm",
+      "tool_name": "elliptical_roi",
+      "granularity": "series",
+      "granularity_label": "序列级",
+      "granularity_tone": "warn",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（序列级，层号待补）",
+      "note": "缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+      "measurement_id": "M004",
+      "revision": 1,
+      "geometry": {
+        "longest_diameter": 100,
+        "shortest_diameter": 60
+      },
+      "geometry_summary": "长径 100mm · 短径 60mm",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "degraded",
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010002，但未定位到具体层：缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "病灶 ROI短径",
+      "value": 60,
+      "unit": "mm",
+      "tool_name": "elliptical_roi",
+      "granularity": "series",
+      "granularity_label": "序列级",
+      "granularity_tone": "warn",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（序列级，层号待补）",
+      "note": "缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+      "measurement_id": "M004",
+      "revision": 1,
+      "geometry": {
+        "longest_diameter": 100,
+        "shortest_diameter": 60
+      },
+      "geometry_summary": "长径 100mm · 短径 60mm",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "degraded",
+          "detail": "已绑定到序列 1.2.840.113619.2.55.3.604688435.782.1750010002，但未定位到具体层：缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "入钉方向",
+      "value": null,
+      "unit": "mm",
+      "tool_name": "arrow",
+      "granularity": "unbound",
+      "granularity_label": "待补",
+      "granularity_tone": "error",
+      "series_instance_uid": "",
+      "sop_instance_uid": "",
+      "frame_number": null,
+      "evidence_ref": "未绑定序列（待补）",
+      "note": "所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起",
+      "measurement_id": "M005",
+      "revision": 1,
+      "geometry": {},
+      "geometry_summary": "",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "rejected",
+          "detail": "未绑定到具体影像序列或实例：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "param_name": "病灶长径（厘米记）",
+      "value": null,
+      "unit": "cm",
+      "tool_name": "length",
+      "granularity": "unbound",
+      "granularity_label": "待补",
+      "granularity_tone": "error",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "evidence_ref": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12",
+      "note": "单位口径冲突：基准 mm，本条 cm，需人工确认后重录",
+      "measurement_id": "M006",
+      "revision": 1,
+      "geometry": {},
+      "geometry_summary": "",
+      "basis_refs": [
+        {
+          "rule_id": "R1",
+          "title": "方案条目必须绑定到具体影像序列或实例",
+          "operator": "reference_series_uid ∪ sop_instance_uid 必填其一；UID 经 QIDO-RS 存在性校验；缺 → 拒判并入待补清单",
+          "decidability": "可判定",
+          "empirical": false,
+          "verdict": "satisfied",
+          "detail": "已绑定到实例 1.2.840.113619.2.55.3.604688435.782.1750010001.12（序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 层 12），可点回归档；本条测值因单位口径冲突未落盘，按待补处理",
+          "basis": [
+            {
+              "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+              "basis_doc_number": "国卫医发〔2018〕8号",
+              "basis_clause": "十五、病历管理制度第 4 条",
+              "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+              "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            }
+          ]
+        },
+        {
+          "rule_id": "U1",
+          "title": "同一台次内长度单位口径冲突显式失败",
+          "operator": "同台次内 mm 与 cm 混用 → 显式失败并标 coercion_path=none，不静默换算",
+          "decidability": "可判定（工程不变量）",
+          "empirical": true,
+          "verdict": "rejected",
+          "detail": "本台次长度单位口径冲突（基准 mm，本条 cm），本条测值未落盘，未静默换算",
+          "basis": [
+            {
+              "basis_file": "",
+              "basis_doc_number": "",
+              "basis_clause": "spec.md §2.3",
+              "basis_text": "同一台次内 mm 与 cm 混用时显式失败并标 coercion_path=none，不静默换算。",
+              "pointer": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+            }
+          ]
+        }
+      ],
+      "basis_summary": "R1 · 十五、病历管理制度第 4 条；U1 · spec.md §2.3"
+    }
+  ],
+  "signature_slots": [
+    {
+      "role": "surgeon",
+      "label": "术者",
+      "signed_by": "",
+      "signed_at": ""
+    },
+    {
+      "role": "scrub_nurse",
+      "label": "器械护士",
+      "signed_by": "",
+      "signed_at": ""
+    },
+    {
+      "role": "circulating_nurse",
+      "label": "巡回护士",
+      "signed_by": "",
+      "signed_at": ""
+    }
+  ],
+  "counts": {
+    "total": 7,
+    "instance": 3,
+    "series": 2,
+    "unbound": 2
+  }
+}

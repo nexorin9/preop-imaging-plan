@@ -1,0 +1,703 @@
+{
+  "generated_at": "2026-11-24T16:12:58.628Z",
+  "query": {
+    "body_part": "FEMUR_NECK",
+    "operation_level": "3",
+    "dept_code": "ORTHO"
+  },
+  "match": {
+    "outcome": "matched",
+    "outcome_label": "命中",
+    "detail_state": "matched",
+    "matched": true,
+    "degraded": false,
+    "template_picker_visible": true,
+    "measurement_allowed": true,
+    "measurement_note": "已按科室入路模板「股骨颈入路模板」排版，量测按本步开放的工具进行",
+    "message": "已匹配入路模板「股骨颈入路模板」",
+    "suggested_action": "",
+    "notes": [],
+    "protocol_id": "femoral-neck",
+    "protocol_name": "股骨颈入路模板",
+    "normalized_body_part": "FEMUR_NECK"
+  },
+  "resolution": {
+    "state": "matched",
+    "matched": true,
+    "degraded": false,
+    "message": "已匹配入路模板「股骨颈入路模板」",
+    "suggested_action": "",
+    "notes": []
+  },
+  "protocol": {
+    "protocol_id": "femoral-neck",
+    "name": "股骨颈入路模板",
+    "dept_code": "ORTHO",
+    "stage_count": 2,
+    "step_count": 3,
+    "stages": [
+      {
+        "stage_id": "localization",
+        "label": "定位排版",
+        "layout": "双视口（左右并排）",
+        "viewport_count": 2,
+        "viewports": [
+          {
+            "role": "ap",
+            "label": "正位",
+            "required": true
+          },
+          {
+            "role": "lateral",
+            "label": "侧位",
+            "required": true
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "measure",
+            "label": "量测",
+            "tools": [
+              "length",
+              "bidirectional",
+              "arrow",
+              "elliptical_roi"
+            ],
+            "viewports": [
+              "ap",
+              "lateral"
+            ]
+          }
+        ]
+      },
+      {
+        "stage_id": "key-slice",
+        "label": "关键切面排版",
+        "layout": "单视口",
+        "viewport_count": 1,
+        "viewports": [
+          {
+            "role": "key_slice",
+            "label": "关键切面",
+            "required": true
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "review",
+            "label": "核对",
+            "tools": [],
+            "viewports": [
+              "key_slice"
+            ]
+          },
+          {
+            "step_id": "confirm",
+            "label": "确认",
+            "tools": [],
+            "viewports": [
+              "key_slice"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_id": "measure",
+      "label": "量测",
+      "stage_id": "localization",
+      "tools": [
+        "length",
+        "bidirectional",
+        "arrow",
+        "elliptical_roi"
+      ],
+      "viewports": [
+        "ap",
+        "lateral"
+      ]
+    },
+    {
+      "step_id": "review",
+      "label": "核对",
+      "stage_id": "key-slice",
+      "tools": [],
+      "viewports": [
+        "key_slice"
+      ]
+    },
+    {
+      "step_id": "confirm",
+      "label": "确认",
+      "stage_id": "key-slice",
+      "tools": [],
+      "viewports": [
+        "key_slice"
+      ]
+    }
+  ],
+  "tool_matrix": {
+    "tools": [
+      "length",
+      "bidirectional",
+      "arrow",
+      "elliptical_roi"
+    ],
+    "steps": [
+      {
+        "step_id": "measure",
+        "step_label": "量测",
+        "stage_id": "localization",
+        "allowed_tools": [
+          "length",
+          "bidirectional",
+          "arrow",
+          "elliptical_roi"
+        ],
+        "tools": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": true,
+            "reason": "本步骤「量测」已开放长度测量，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": true,
+            "reason": "本步骤「量测」已开放双向夹角，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": true,
+            "reason": "本步骤「量测」已开放箭头标注，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": true,
+            "reason": "本步骤「量测」已开放椭圆 ROI，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ]
+      },
+      {
+        "step_id": "review",
+        "step_label": "核对",
+        "stage_id": "key-slice",
+        "allowed_tools": [],
+        "tools": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；长度测量在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；双向夹角在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；箭头标注在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；椭圆 ROI在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ]
+      },
+      {
+        "step_id": "confirm",
+        "step_label": "确认",
+        "stage_id": "key-slice",
+        "allowed_tools": [],
+        "tools": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；长度测量在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；双向夹角在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；箭头标注在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；椭圆 ROI在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ]
+      }
+    ],
+    "tool_to_steps": {
+      "length": [
+        "measure"
+      ],
+      "bidirectional": [
+        "measure"
+      ],
+      "arrow": [
+        "measure"
+      ],
+      "elliptical_roi": [
+        "measure"
+      ]
+    }
+  },
+  "replay": {
+    "case_file": "./tests/samples/case-sample.json",
+    "measurement_count": 6,
+    "session": {
+      "note": "步骤进入时刻为按样例重建的会话；运行期由 WorkflowStepsService 在术者切换步骤时记录",
+      "activations": [
+        {
+          "step_id": "measure",
+          "entered_at": "2026-11-24T09:11:59+08:00",
+          "visit": 1
+        },
+        {
+          "step_id": "review",
+          "entered_at": "2026-11-24T09:12:01+08:00",
+          "visit": 1
+        },
+        {
+          "step_id": "confirm",
+          "entered_at": "2026-11-24T09:12:01+08:00",
+          "visit": 1
+        }
+      ]
+    },
+    "frames": [
+      {
+        "step_id": "measure",
+        "step_label": "量测",
+        "stage_id": "localization",
+        "visible_viewports": [
+          "ap",
+          "lateral"
+        ],
+        "available_tools": [
+          "length",
+          "bidirectional",
+          "arrow",
+          "elliptical_roi"
+        ],
+        "tool_availability": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": true,
+            "reason": "本步骤「量测」已开放长度测量，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": true,
+            "reason": "本步骤「量测」已开放双向夹角，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": true,
+            "reason": "本步骤「量测」已开放箭头标注，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": true,
+            "reason": "本步骤「量测」已开放椭圆 ROI，产出带序列引用与层号的方案条目",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ],
+        "measurements": [
+          {
+            "measurement_id": "M001",
+            "tool_name": "length",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:12:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:12:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          },
+          {
+            "measurement_id": "M002",
+            "tool_name": "length",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:14:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:14:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          },
+          {
+            "measurement_id": "M003",
+            "tool_name": "bidirectional",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:21:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:21:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          },
+          {
+            "measurement_id": "M004",
+            "tool_name": "elliptical_roi",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:26:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:26:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          },
+          {
+            "measurement_id": "M005",
+            "tool_name": "arrow",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:30:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:30:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          },
+          {
+            "measurement_id": "M006",
+            "tool_name": "length",
+            "step_mark": "current_step_new",
+            "step_mark_label": "本步新增",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由当前步骤「量测」本步新增（创建于 2026-11-24T09:33:00+08:00，不早于本步进入 2026-11-24T09:11:59+08:00）",
+            "created_at": "2026-11-24T09:33:00+08:00",
+            "step_entered_at": "2026-11-24T09:11:59+08:00"
+          }
+        ],
+        "mark_counts": {
+          "current_step_new": 6,
+          "other_step": 0,
+          "pending_review": 0
+        },
+        "summary": "本步新增 6 条，其他步骤产生 0 条，待核对 0 条"
+      },
+      {
+        "step_id": "review",
+        "step_label": "核对",
+        "stage_id": "key-slice",
+        "visible_viewports": [
+          "key_slice"
+        ],
+        "available_tools": [],
+        "tool_availability": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；长度测量在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；双向夹角在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；箭头标注在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": false,
+            "reason": "本步骤「核对」不产出新测量；椭圆 ROI在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ],
+        "measurements": [
+          {
+            "measurement_id": "M001",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:12:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M002",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:14:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M003",
+            "tool_name": "bidirectional",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:21:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M004",
+            "tool_name": "elliptical_roi",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:26:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M005",
+            "tool_name": "arrow",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:30:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M006",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「核对」，确认前需回看",
+            "created_at": "2026-11-24T09:33:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          }
+        ],
+        "mark_counts": {
+          "current_step_new": 0,
+          "other_step": 6,
+          "pending_review": 0
+        },
+        "summary": "本步新增 0 条，其他步骤产生 6 条，待核对 0 条"
+      },
+      {
+        "step_id": "confirm",
+        "step_label": "确认",
+        "stage_id": "key-slice",
+        "visible_viewports": [
+          "key_slice"
+        ],
+        "available_tools": [],
+        "tool_availability": [
+          {
+            "tool_name": "length",
+            "tool_label": "长度测量",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；长度测量在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Length"
+          },
+          {
+            "tool_name": "bidirectional",
+            "tool_label": "双向夹角",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；双向夹角在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "Bidirectional"
+          },
+          {
+            "tool_name": "arrow",
+            "tool_label": "箭头标注",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；箭头标注在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "ArrowAnnotate"
+          },
+          {
+            "tool_name": "elliptical_roi",
+            "tool_label": "椭圆 ROI",
+            "available": false,
+            "reason": "本步骤「确认」不产出新测量；椭圆 ROI在步骤「量测」可用",
+            "toolbar_section": "MeasurementTools",
+            "toolbar_button": "EllipticalROI"
+          }
+        ],
+        "measurements": [
+          {
+            "measurement_id": "M001",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:12:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M002",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:14:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M003",
+            "tool_name": "bidirectional",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:21:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M004",
+            "tool_name": "elliptical_roi",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:26:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M005",
+            "tool_name": "arrow",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:30:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          },
+          {
+            "measurement_id": "M006",
+            "tool_name": "length",
+            "step_mark": "other_step",
+            "step_mark_label": "其他步骤产生",
+            "produced_by_step_id": "measure",
+            "produced_by_step_label": "量测",
+            "mark_reason": "该测量由步骤「量测」产出，当前步骤为「确认」，确认前需回看",
+            "created_at": "2026-11-24T09:33:00+08:00",
+            "step_entered_at": "2026-11-24T09:12:01+08:00"
+          }
+        ],
+        "mark_counts": {
+          "current_step_new": 0,
+          "other_step": 6,
+          "pending_review": 0
+        },
+        "summary": "本步新增 0 条，其他步骤产生 6 条，待核对 0 条"
+      }
+    ]
+  },
+  "grids": [
+    {
+      "stage_id": "localization",
+      "viewports": [
+        {
+          "index": 0,
+          "role": "ap",
+          "label": "正位",
+          "assigned": true
+        },
+        {
+          "index": 1,
+          "role": "lateral",
+          "label": "侧位",
+          "assigned": true
+        }
+      ]
+    },
+    {
+      "stage_id": "key-slice",
+      "viewports": [
+        {
+          "index": 0,
+          "role": "key_slice",
+          "label": "关键切面",
+          "assigned": true
+        }
+      ]
+    }
+  ]
+}

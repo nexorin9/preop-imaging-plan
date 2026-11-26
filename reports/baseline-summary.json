@@ -1,0 +1,25 @@
+{
+  "schema": "manual-baseline-summary/v1",
+  "generated_at": "2026-11-25T21:54:19.013Z",
+  "validation": {
+    "passed": true,
+    "issue_count": 0,
+    "issues": []
+  },
+  "sample_sufficiency": "insufficient",
+  "sufficiency_reason": "已采集采集人 0 名，少于 3 名；已采集台次 0 例，少于 5 例",
+  "collected_collectors": 0,
+  "collected_case_count": 0,
+  "manual_mean_minutes": null,
+  "manual_mean_minutes_by_collector": {},
+  "manual_error_totals": {},
+  "manual_error_case_rate": null,
+  "phase1_estimate": {
+    "manual_minutes": 40,
+    "product_minutes": 6,
+    "status": "estimate_not_measured",
+    "basis": "经验推断（Phase 1 立项估算），未经院内实测。",
+    "replace_rule": "院内实测采集完成后（≥3 名采集人 × ≥5 例台次），以实测均值替换本估算；替换前对外表述必须带「估算」二字。"
+  },
+  "conclusion_scope": "样本量未达统计量，结论仅作量级参考，不得写成确定倍数。"
+}

@@ -1,0 +1,77 @@
+{
+  "mode": "rejected_by_rules",
+  "source_file": "/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-rules-gate-6CsElC/plan-not-confirmed-by-surgeon.json",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "status": "pending_confirm",
+  "idempotency_key": "plan/TK20261124001/1",
+  "rules": {
+    "writable": false,
+    "message": "复检未通过：R3 不满足，本次不向排台系统发出请求",
+    "action": "按上面写清缺什么补齐后再提交；本次未发出请求，方案条目一条未丢，台次看板与开台不受影响。",
+    "missing": [
+      "R3：确认人「D0321」与本台次术者「D0017」不是同一人：方案须由术者本人确认"
+    ],
+    "findings": [
+      {
+        "rule_id": "R1",
+        "title": "方案条目必须绑定到具体影像序列或实例",
+        "verdict": "satisfied",
+        "detail": "本版 3 条条目都绑到了序列或实例，可点回归档（本次未提供归档清单，未做 UID 存在性校验）",
+        "missing_fields": [],
+        "error_code": null,
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "title": "方案须由术者本人确认",
+        "verdict": "rejected",
+        "detail": "确认人「D0321」与本台次术者「D0017」不是同一人：方案须由术者本人确认",
+        "missing_fields": [
+          "confirmed_by"
+        ],
+        "error_code": "RULE_R3_NOT_SURGEON",
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+        ]
+      },
+      {
+        "rule_id": "R5",
+        "title": "至少两种身份查对方式，禁以床号标识",
+        "verdict": "satisfied",
+        "detail": "身份查对齐备：住院号 ZY20261124001 + 患者标识 P0001，未用床号作标识",
+        "missing_fields": [],
+        "error_code": null,
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+        ]
+      },
+      {
+        "rule_id": "R7",
+        "title": "患者诊疗信息使用遵循合法依规正当必要",
+        "verdict": "satisfied",
+        "detail": "写回体字段在排台契约白名单内，未夹带患者可识别明细",
+        "missing_fields": [],
+        "error_code": null,
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条"
+        ]
+      },
+      {
+        "rule_id": "R9",
+        "title": "同台次同版本重复提交不得产生第二份方案",
+        "verdict": "satisfied",
+        "detail": "幂等键「plan/TK20261124001/1」由台次与版本共同决定，本次未提供幂等台账视图，未做重复提交核对",
+        "missing_fields": [],
+        "error_code": null,
+        "basis": [
+          "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+        ]
+      }
+    ]
+  },
+  "request": null,
+  "result": null
+}

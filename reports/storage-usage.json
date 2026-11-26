@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-25T12:27:19.197Z",
+  "database": "./data/preop-imaging-plan.db",
+  "database_bytes": 360448,
+  "page_size": 4096,
+  "page_count": 88,
+  "tables": [
+    {
+      "name": "audit_2026",
+      "rows": 6,
+      "bytes": 49152,
+      "kind": "partition"
+    },
+    {
+      "name": "audit_log",
+      "rows": 6,
+      "bytes": 49152,
+      "kind": "live"
+    },
+    {
+      "name": "plan_entries",
+      "rows": 7,
+      "bytes": 32768,
+      "kind": "other"
+    },
+    {
+      "name": "consult_note_queue",
+      "rows": 0,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "consult_notes",
+      "rows": 0,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "measurement_events",
+      "rows": 8,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "measurement_revisions",
+      "rows": 8,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "measurements",
+      "rows": 6,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "writeback_queue",
+      "rows": 0,
+      "bytes": 16384,
+      "kind": "other"
+    },
+    {
+      "name": "archive_cleanup_log",
+      "rows": 1,
+      "bytes": 12288,
+      "kind": "cleanup_log"
+    },
+    {
+      "name": "cases",
+      "rows": 0,
+      "bytes": 12288,
+      "kind": "other"
+    },
+    {
+      "name": "events",
+      "rows": 0,
+      "bytes": 12288,
+      "kind": "live"
+    },
+    {
+      "name": "plans",
+      "rows": 0,
+      "bytes": 12288,
+      "kind": "other"
+    },
+    {
+      "name": "case_state_history",
+      "rows": 2,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "case_states",
+      "rows": 1,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "plan_state_history",
+      "rows": 2,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "plan_states",
+      "rows": 1,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "plan_version_pointer",
+      "rows": 1,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "plan_versions",
+      "rows": 1,
+      "bytes": 8192,
+      "kind": "other"
+    },
+    {
+      "name": "schema_migrations",
+      "rows": 3,
+      "bytes": 4096,
+      "kind": "other"
+    }
+  ],
+  "partitions": [
+    {
+      "kind": "audit",
+      "year": 2026,
+      "table": "audit_2026",
+      "rows": 6,
+      "bytes": 49152
+    }
+  ],
+  "partition_write_failures": [],
+  "note": "字节数取自 SQLite 的 dbstat（索引页已归并回所属表）。"
+}

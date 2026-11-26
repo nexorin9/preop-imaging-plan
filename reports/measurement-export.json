@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-26T07:25:03.406Z",
+  "source": "./tests/samples/case-sample.json",
+  "case_id": "TK20261124001",
+  "csv": "./out/measurements-export.csv",
+  "columns": [
+    "case_id",
+    "param_name",
+    "value",
+    "unit",
+    "tool_name",
+    "study_instance_uid",
+    "series_instance_uid",
+    "sop_instance_uid",
+    "frame_number",
+    "granularity",
+    "created_by",
+    "created_at"
+  ],
+  "measurements": 6,
+  "rows": 7,
+  "bytes": 1792,
+  "utf8_bom": true,
+  "sha256": "8760d572609af924c1e5ae0c5e800e5faf19107894836dc274f4597e18f54ef2",
+  "forbidden_fields_found": [],
+  "granularity_counts": {
+    "instance": 5,
+    "series": 2,
+    "unbound": 0
+  }
+}

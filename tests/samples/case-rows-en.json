@@ -1,0 +1,71 @@
+{
+  "schema": "case-rows/v1",
+  "note": "与 case-rows-cn.json 同一批台次事实，列名改用英文写法；用于验证两种列名写法归一后逐字段相等。",
+  "columns_style": "英文",
+  "rows": [
+    {
+      "case_id": "TK-DEMO-001",
+      "encounter_no": "ZY-DEMO-001",
+      "patient_id": "P-DEMO-001",
+      "dept_code": " ortho ",
+      "operation_level": "IV",
+      "body_part": " L_FEMUR_NECK ",
+      "scheduled_at": "2026/11/25 08:30",
+      "surgeon_code": "D-DEMO-01",
+      "surgeon_name": "示例术者甲",
+      "patient_name": "示例患者甲",
+      "status": "已排台"
+    },
+    {
+      "case_id": "TK-DEMO-002",
+      "encounter_no": "ZY-DEMO-002",
+      "patient_id": "P-DEMO-002",
+      "dept_code": "ORTHO",
+      "operation_level": "III",
+      "body_part": "L_TIBIA_PLATE",
+      "scheduled_at": "2026-11-25 10:00",
+      "surgeon_code": "D-DEMO-02",
+      "surgeon_name": "示例术者乙",
+      "patient_name": "",
+      "status": "已排台"
+    },
+    {
+      "case_id": "TK-DEMO-003",
+      "encounter_no": "ZY-DEMO-003",
+      "patient_id": "P-DEMO-003",
+      "dept_code": "spine",
+      "operation_level": "III",
+      "body_part": "SPINE_Lumbar",
+      "scheduled_at": "2026年11月25日 13:45",
+      "surgeon_code": "D-DEMO-01",
+      "surgeon_name": "示例术者甲",
+      "patient_name": "示例患者丙",
+      "status": "进行中"
+    },
+    {
+      "case_id": "TK-DEMO-004",
+      "encounter_no": "ZY-DEMO-004",
+      "patient_id": "P-DEMO-004",
+      "dept_code": "ORTHO",
+      "operation_level": "II",
+      "scheduled_at": "2026/11/25 14:00",
+      "surgeon_code": "D-DEMO-02",
+      "surgeon_name": "示例术者乙",
+      "patient_name": "示例患者丁",
+      "status": "已排台"
+    },
+    {
+      "case_id": "TK-DEMO-005",
+      "encounter_no": "ZY-DEMO-005",
+      "patient_id": "P-DEMO-005",
+      "dept_code": "ORTHO",
+      "operation_level": "III",
+      "body_part": "R_HUMERUS_SHAFT",
+      "scheduled_at": "下周二上午",
+      "surgeon_code": "D-DEMO-01",
+      "surgeon_name": "示例术者甲",
+      "patient_name": "示例患者戊",
+      "status": "已排台"
+    }
+  ]
+}

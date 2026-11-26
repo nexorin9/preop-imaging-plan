@@ -1,0 +1,47 @@
+{
+  "schema": "case-facts/v1",
+  "note": "三路 conformance 的「标准答案」：同一批台次事实在归一之后应当长成的样子。人工手写，不由任何规则生成器产出——否则就是自己给自己判卷。三份载体（只读视图导出结果 / xlsx 投递文件 / 排台接口 JSON）必须归一到这一份。",
+  "day": "2026-11-25",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-26T00:00:00+08:00"
+  },
+  "cases": [
+    {
+      "case_id": "TK-DEMO-C01",
+      "encounter_no": "ZY-DEMO-C01",
+      "patient_id": "P-DEMO-C01",
+      "dept_code": "ORTHO",
+      "operation_level": "III",
+      "body_part": "FEMUR_NECK",
+      "scheduled_at": "2026-11-25T08:30:00+08:00",
+      "surgeon_code": "D-DEMO-01",
+      "surgeon_name": "示例术者甲",
+      "status": "scheduled"
+    },
+    {
+      "case_id": "TK-DEMO-C02",
+      "encounter_no": "ZY-DEMO-C02",
+      "patient_id": "P-DEMO-C02",
+      "dept_code": "SPINE",
+      "operation_level": "II",
+      "body_part": "L_TIBIA_PLATE",
+      "scheduled_at": "2026-11-25T10:00:00+08:00",
+      "surgeon_code": "D-DEMO-02",
+      "surgeon_name": "示例术者乙",
+      "status": "cancelled"
+    },
+    {
+      "case_id": "TK-DEMO-C03",
+      "encounter_no": "ZY-DEMO-C03",
+      "patient_id": "P-DEMO-C03",
+      "dept_code": "ORTHO",
+      "operation_level": "III",
+      "body_part": "R_HUMERUS_SHAFT",
+      "scheduled_at": "2026-11-25T13:45:00+08:00",
+      "surgeon_code": "D-DEMO-01",
+      "surgeon_name": "示例术者甲",
+      "status": "in_progress"
+    }
+  ]
+}

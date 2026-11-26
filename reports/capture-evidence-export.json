@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-26T07:14:15.259Z",
+  "source": "./data/capture-main.db",
+  "case_id": "TK20261126001",
+  "csv": "./out/capture-evidence-export.csv",
+  "columns": [
+    "case_id",
+    "param_name",
+    "value",
+    "unit",
+    "tool_name",
+    "study_instance_uid",
+    "series_instance_uid",
+    "sop_instance_uid",
+    "frame_number",
+    "granularity",
+    "created_by",
+    "created_at"
+  ],
+  "measurements": 3,
+  "rows": 4,
+  "bytes": 1105,
+  "utf8_bom": true,
+  "sha256": "d1dabf54d4a0c6fd66822dca26135e0f822053a3519efbc2eb96cf3473f5566f",
+  "forbidden_fields_found": [],
+  "granularity_counts": {
+    "instance": 4,
+    "series": 0,
+    "unbound": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "captured_at": "2026-11-26T07:14:22.444Z",
+  "day": "2026-11-26",
+  "case_id": "TK20261126001",
+  "encounter_no": "ZY20261126001",
+  "plan_version": 1,
+  "measurements": 3,
+  "csv_rows": 4,
+  "plan_card_url": "http://127.0.0.1:8787/api/v1/cases/TK20261126001/plans/1/plan-card",
+  "files": [
+    {
+      "file": "01-case-board.png",
+      "name": "主屏满数据",
+      "url": "http://127.0.0.1:8787/",
+      "detail": "主屏：台次板 + 视口 + 方案条目列三栏联动（真台次 · 真测量 · 真草稿方案）"
+    },
+    {
+      "file": "02-empty.png",
+      "name": "空态",
+      "url": "http://127.0.0.1:8788/",
+      "detail": "空态：排台正式接口真的回了空列表 → 台次板 0 台，给出下一步动作"
+    },
+    {
+      "file": "03-error.png",
+      "name": "错态（归档 401）",
+      "url": "http://127.0.0.1:8789/",
+      "detail": "错态：归档服务真的回了 401 → 产品真的走了一次出站调用才落到这一态"
+    },
+    {
+      "file": "04-loading.png",
+      "name": "加载态",
+      "url": "http://127.0.0.1:8790/",
+      "detail": "加载态：归档服务真的挂住 20 秒 → 界面停在检索中，并给出一行可复制的请求串"
+    },
+    {
+      "file": "05-width-1440.png",
+      "name": "宽度 1440px",
+      "url": "http://127.0.0.1:8787/",
+      "detail": "布局在 1440px 宽度下不塌（无横向溢出）"
+    },
+    {
+      "file": "05-width-1024.png",
+      "name": "宽度 1024px",
+      "url": "http://127.0.0.1:8787/",
+      "detail": "布局在 1024px 宽度下不塌（无横向溢出）"
+    },
+    {
+      "file": "05-width-768.png",
+      "name": "宽度 768px",
+      "url": "http://127.0.0.1:8787/",
+      "detail": "布局在 768px 宽度下不塌（无横向溢出）"
+    },
+    {
+      "file": "05-width-390.png",
+      "name": "宽度 390px",
+      "url": "http://127.0.0.1:8787/",
+      "detail": "布局在 390px 宽度下不塌（无横向溢出）"
+    },
+    {
+      "file": "06-plan-card.png",
+      "name": "真实导出的方案卡",
+      "url": "http://127.0.0.1:8787/api/v1/cases/TK20261126001/plans/1/plan-card",
+      "detail": "方案卡：服务自己那条导出接口返回的 HTML（浏览器里打开的那一版）"
+    },
+    {
+      "file": "07-export-csv.png",
+      "name": "真实导出的 CSV",
+      "url": "http://127.0.0.1:8802/capture-evidence-export.csv",
+      "detail": "测量导出 CSV：CLI 真导出的文件（UTF-8 BOM + 12 列固定列序），按 text/plain 原样呈现"
+    }
+  ]
+}

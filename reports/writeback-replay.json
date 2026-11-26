@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-25T02:07:38.553Z",
+  "database": "./data/writeback-replay-demo.db",
+  "case_id": "TK20261124001",
+  "dead_letter_count": 1,
+  "dead_letters": [
+    {
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "idempotency_key": "plan/TK20261124001/1",
+      "entry_count": 3,
+      "last_error_code": "WRITEBACK_UPSTREAM",
+      "last_http_status": 503,
+      "retry_count": 3,
+      "max_retries": 3,
+      "attempt_count": 4,
+      "dead_at": "2026-11-25T02:07:38.286Z",
+      "dead_reason": "写回重试 3 次仍未拿到真回执（最后错误 WRITEBACK_UPSTREAM），本版进死信待人工处理",
+      "confirmed_by": "D0017",
+      "entries_disposition": "方案条目原样保留在队列行里，未推送；人工重放时按同一把幂等键原样送出，不会丢条目。",
+      "action": "请信息科按同一把幂等键人工重放（npm run replay-writeback -- --case <台次号>）；重放前会按 R1/R3/R5/R7 复检。"
+    }
+  ],
+  "mode": "replay",
+  "actor": "D0099",
+  "patient_id_provided": true,
+  "results": [
+    {
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "idempotency_key": "plan/TK20261124001/1",
+      "outcome": "succeeded",
+      "written_back": true,
+      "queue_state": "succeeded",
+      "queue_state_label": "已挂回台次",
+      "receipt_code": "RC-20261125-0233",
+      "http_status": 201,
+      "error_code": null,
+      "previous_error_code": "WRITEBACK_UPSTREAM",
+      "plan_status": "written_back",
+      "plan_status_before": "write_failed",
+      "reason": null,
+      "message": "人工重放成功：已挂回台次（回执 RC-20261125-0233 · HTTP 201）",
+      "action": "无需处理；可在排台板上核对回执号，器械岗按本版方案备料。",
+      "entries_disposition": "方案条目已随本版方案挂回排台系统。",
+      "precheck": {
+        "passed": true,
+        "missing": [],
+        "findings": [
+          {
+            "rule_id": "R1",
+            "title": "方案条目必须绑定到具体影像序列或实例",
+            "verdict": "satisfied",
+            "detail": "本版 3 条条目都绑到了序列或实例，可点回归档",
+            "pointer": [
+              "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+            ]
+          },
+          {
+            "rule_id": "R3",
+            "title": "方案须由术者本人确认",
+            "verdict": "satisfied",
+            "detail": "确认人「D0017」与本台次术者一致",
+            "pointer": [
+              "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+            ]
+          },
+          {
+            "rule_id": "R5",
+            "title": "至少两种身份查对方式，禁以床号标识",
+            "verdict": "satisfied",
+            "detail": "身份查对齐备：住院号 ZY20261124001 + 患者标识 P0001，未用床号作标识",
+            "pointer": [
+              "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+            ]
+          },
+          {
+            "rule_id": "R7",
+            "title": "患者诊疗信息使用遵循合法依规正当必要",
+            "verdict": "satisfied",
+            "detail": "写回体字段在排台契约白名单内，未夹带患者可识别明细；本版含住院号与术者工号，本次重放已按 R7 在审计留痕",
+            "pointer": [
+              "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

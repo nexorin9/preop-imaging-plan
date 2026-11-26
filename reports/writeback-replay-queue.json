@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-11-25T02:07:38.274Z",
+  "database": "./data/writeback-replay-demo.db",
+  "backoff_policy": {
+    "base_delay_ms": 10,
+    "factor": 1,
+    "max_retries": 3,
+    "schedule_ms": [
+      10,
+      10,
+      10
+    ],
+    "note": "第 n 次退避的等待时长 = base_delay_ms × factor^(n-1)；退避用尽后本版进死信，条目保留等人工重放"
+  },
+  "enqueued": {
+    "case_id": "TK20261124001",
+    "plan_version": 1,
+    "idempotency_key": "plan/TK20261124001/1",
+    "first_enqueue": false,
+    "entry_count": 3,
+    "confirmed_by": "D0017",
+    "queue_state": "pending",
+    "queue_state_label": "待投递"
+  },
+  "run": {
+    "claimed": 1,
+    "summary": {
+      "succeeded": 0,
+      "retrying": 0,
+      "dead": 1,
+      "pending": 0
+    },
+    "deliveries": [
+      {
+        "case_id": "TK20261124001",
+        "plan_version": 1,
+        "idempotency_key": "plan/TK20261124001/1",
+        "queue_state": "dead",
+        "queue_state_label": "进死信待人工处理",
+        "receipt_class": "upstream_error",
+        "badge": "排台服务异常",
+        "tone": "warning",
+        "written_back": false,
+        "http_status": 503,
+        "receipt_code": null,
+        "error_code": "WRITEBACK_UPSTREAM",
+        "attempt_count": 4,
+        "retry_count": 3,
+        "backoff_ms": null,
+        "next_attempt_at": null,
+        "plan_status": "write_failed",
+        "plan_status_before": "pending_confirm",
+        "plan_state_error": null,
+        "message": "排台系统服务异常（5xx），本台次方案暂未挂回台次，条目保留待重试。",
+        "action": "可稍后重试；连续 5xx 请信息科排查排台服务负载。"
+      }
+    ]
+  },
+  "queue": {
+    "counts": {
+      "pending": 0,
+      "retrying": 0,
+      "succeeded": 0,
+      "dead": 1
+    },
+    "total": 1,
+    "items": [
+      {
+        "case_id": "TK20261124001",
+        "plan_version": 1,
+        "idempotency_key": "plan/TK20261124001/1",
+        "queue_state": "dead",
+        "queue_state_label": "进死信待人工处理",
+        "attempt_count": 4,
+        "retry_count": 3,
+        "max_retries": 3,
+        "next_attempt_at": null,
+        "last_error_code": "WRITEBACK_UPSTREAM",
+        "last_http_status": 503,
+        "last_receipt_code": null,
+        "entry_count": 3,
+        "dead_reason": "写回重试 3 次仍未拿到真回执（最后错误 WRITEBACK_UPSTREAM），本版进死信待人工处理",
+        "plan_state_error": null
+      }
+    ]
+  },
+  "audit": [
+    {
+      "created_at": "2026-11-25T02:07:37.742Z",
+      "event": "plan_state_transition",
+      "actor": "D0017",
+      "receipt_code": null,
+      "note": "术者提交方案待确认"
+    },
+    {
+      "created_at": "2026-11-25T02:07:37.743Z",
+      "event": "writeback_queued",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "本版方案入队待投递（幂等键 plan/TK20261124001/1，最多重试 3 次）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:37.744Z",
+      "event": "writeback_attempted",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "取出并占用队列行，开始第 1 次投递（幂等键 plan/TK20261124001/1）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:37.754Z",
+      "event": "writeback_retrying",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "第 1 次退避重投：等待 10 毫秒后再投（幂等键不变，不会产生第二份方案）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:37.921Z",
+      "event": "writeback_attempted",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "取出并占用队列行，开始第 2 次投递（幂等键 plan/TK20261124001/1）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:37.931Z",
+      "event": "writeback_retrying",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "第 2 次退避重投：等待 10 毫秒后再投（幂等键不变，不会产生第二份方案）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:38.098Z",
+      "event": "writeback_attempted",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "取出并占用队列行，开始第 3 次投递（幂等键 plan/TK20261124001/1）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:38.108Z",
+      "event": "writeback_retrying",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "第 3 次退避重投：等待 10 毫秒后再投（幂等键不变，不会产生第二份方案）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:38.276Z",
+      "event": "writeback_attempted",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "取出并占用队列行，开始第 4 次投递（幂等键 plan/TK20261124001/1）"
+    },
+    {
+      "created_at": "2026-11-25T02:07:38.286Z",
+      "event": "writeback_failed",
+      "actor": "writeback-queue",
+      "receipt_code": "ERR-SCHED-503",
+      "note": "写回重试 3 次仍未拿到真回执（最后错误 WRITEBACK_UPSTREAM），本版进死信待人工处理"
+    },
+    {
+      "created_at": "2026-11-25T02:07:38.286Z",
+      "event": "writeback_dead_lettered",
+      "actor": "writeback-queue",
+      "receipt_code": null,
+      "note": "写回重试 3 次仍未拿到真回执（最后错误 WRITEBACK_UPSTREAM），本版进死信待人工处理"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-25T12:27:21.753Z",
+  "method": "用真实 DDL（含索引与触发器）灌入模拟台数，用 SQLite dbstat 量实际占用字节，再按日均台次折算年量",
+  "probe": {
+    "cases": 200,
+    "events_per_case": 12,
+    "audit_rows_per_case": 10,
+    "event_rows": 2400,
+    "audit_rows": 2000
+  },
+  "measured_bytes": {
+    "events_table": 446464,
+    "events_2026_partition": 430080,
+    "audit_log_table": 598016,
+    "audit_2026_partition": 598016
+  },
+  "per_row_bytes": {
+    "event_in_live_table": 186.03,
+    "event_in_partition": 179.2,
+    "audit_in_live_table": 299.01,
+    "audit_in_partition": 299.01
+  },
+  "annual": {
+    "cases_per_day": [
+      10,
+      20
+    ],
+    "cases_per_year": [
+      3650,
+      7300
+    ],
+    "events_per_year": [
+      43800,
+      87600
+    ],
+    "audit_rows_per_year": [
+      36500,
+      73000
+    ],
+    "bytes_per_year": [
+      36.07,
+      72.14
+    ]
+  },
+  "retention": {
+    "retain_years": 3,
+    "peak_bytes": [
+      108.22,
+      216.43
+    ],
+    "peak_mb": [
+      108.22,
+      216.43
+    ]
+  },
+  "note": "当年数据在实时表与年度分区表各存一份（实时表是查询面，分区表是按年抽档面），因此单行成本按两处相加计。"
+}

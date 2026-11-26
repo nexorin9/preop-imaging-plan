@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-11-25T12:27:35.358Z",
+  "database": "./data/preop-imaging-plan.db",
+  "schema_version": 3,
+  "from_version": 3,
+  "applied": [],
+  "skipped": [
+    {
+      "version": 1,
+      "name": "base_schema"
+    },
+    {
+      "version": 2,
+      "name": "plan_entries_table"
+    },
+    {
+      "version": 3,
+      "name": "archive_cleanup_log"
+    }
+  ],
+  "drifted": [],
+  "ledger": [
+    {
+      "version": 1,
+      "name": "base_schema",
+      "applied_at": "2026-11-25T12:16:54.346Z",
+      "checksum": "71e4dcbca1eaf4be"
+    },
+    {
+      "version": 2,
+      "name": "plan_entries_table",
+      "applied_at": "2026-11-25T12:16:54.348Z",
+      "checksum": "7029db228cf08de7"
+    },
+    {
+      "version": 3,
+      "name": "archive_cleanup_log",
+      "applied_at": "2026-11-25T12:24:00.309Z",
+      "checksum": "cc4f377ab312baa0"
+    }
+  ],
+  "tables": [
+    "archive_cleanup_log",
+    "audit_2026",
+    "audit_log",
+    "case_state_history",
+    "case_states",
+    "cases",
+    "consult_note_queue",
+    "consult_notes",
+    "events",
+    "measurement_events",
+    "measurement_revisions",
+    "measurements",
+    "plan_entries",
+    "plan_state_history",
+    "plan_states",
+    "plan_version_pointer",
+    "plan_versions",
+    "plans",
+    "schema_migrations",
+    "writeback_queue"
+  ],
+  "indexes": [
+    "idx_archive_cleanup_log_target",
+    "idx_archive_cleanup_log_time",
+    "idx_audit_2026_action",
+    "idx_audit_2026_actor",
+    "idx_audit_2026_case",
+    "idx_audit_2026_case_created",
+    "idx_audit_2026_version",
+    "idx_audit_log_action",
+    "idx_audit_log_actor",
+    "idx_audit_log_case",
+    "idx_audit_log_case_created",
+    "idx_audit_log_version",
+    "idx_case_state_history_case",
+    "idx_cases_status_scheduled",
+    "idx_consult_note_queue_state",
+    "idx_consult_notes_case",
+    "idx_events_case",
+    "idx_events_type",
+    "idx_measurement_events_rev",
+    "idx_measurements_case",
+    "idx_measurements_series",
+    "idx_plan_entries_measurement",
+    "idx_plan_entries_series",
+    "idx_plan_state_history_case",
+    "idx_plans_case_version",
+    "idx_writeback_queue_state"
+  ],
+  "expected_tables": [
+    "schema_migrations",
+    "cases",
+    "plans",
+    "plan_versions",
+    "plan_entries",
+    "plan_version_pointer",
+    "writeback_queue",
+    "audit_log",
+    "events",
+    "measurements",
+    "measurement_revisions",
+    "measurement_events",
+    "case_states",
+    "case_state_history",
+    "plan_states",
+    "plan_state_history",
+    "consult_notes",
+    "consult_note_queue",
+    "archive_cleanup_log"
+  ],
+  "expected_indexes": [
+    "idx_cases_status_scheduled",
+    "idx_plans_case_version",
+    "idx_audit_log_case_created",
+    "idx_writeback_queue_state",
+    "idx_plan_entries_series"
+  ],
+  "missing_tables": [],
+  "missing_indexes": [],
+  "note": "迁移幂等：再跑一次不会重复建表，也不会重复记台账。"
+}

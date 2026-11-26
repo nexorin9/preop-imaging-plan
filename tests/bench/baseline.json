@@ -1,0 +1,101 @@
+{
+  "schema": "manual-baseline/v1",
+  "title": "术前影像方案人工基线采集包",
+  "purpose": "把 Phase 1 的「找序列 + 在图上量尺寸 + 写方案 40 分钟」从估算变成院内实测数字。本文件是**采集口径与记录表**，不是结论；结论由 npm run bench:baseline 汇总、npm run bench:compare 对拍后写入 reports/benchmark.md。",
+  "hard_rules": [
+    "人工基线的每一个数字都必须带 collector_code（采集人代号）、measured_at（采集时间）与 source=human_manual_measurement 三项；缺任何一项，该行不计入均值。",
+    "禁止由脚本或模型生成采集行：source 不是 human_manual_measurement 的行一旦带了数字，校验器当场拒绝（BASELINE_ROW_NOT_HUMAN）。",
+    "未采集就是未采集：status 保持 pending_manual_collection 时不得填任何耗时或出错次数；硬凑数字比留空更糟。",
+    "样本不足（采集人 < 3 或已采集台次 < 5）时，结论一律标注「未达统计量」，只作量级参考，不得写成「本产品比人工快 N 倍」。"
+  ],
+  "protocol": {
+    "unit": "minutes_per_case",
+    "rounding": "每台记到 0.5 分钟；同一台次若中途被打断（急诊插台、门诊叫号）该台作废，不计入均值，并在 abandoned 字段记原因。",
+    "timing_start": "术者在影像归档工作台点开该台次对应的检查、开始翻序列清单的那一刻（不含等待系统响应的时间，但含翻找时间）。",
+    "timing_stop": "术者把本次方案的口径交代给器械护士并结束最后一次修改的那一刻（含修改与再口头确认一轮）。",
+    "steps": [
+      { "key": "find_series", "label": "找序列", "definition": "在归档里翻到本次要用的序列并确认可用（含判断序列是否够清晰、层厚对不对）。" },
+      { "key": "pick_slice", "label": "选切面", "definition": "逐层翻到能看清病灶的那一层，记住层号或窗宽窗位。" },
+      { "key": "measure", "label": "量尺寸", "definition": "量出病灶长短径与入钉角（量具、截图或手工标注）。" },
+      { "key": "write_plan", "label": "写方案", "definition": "把尺寸抄进 Excel 方案表或 PPT 截图（含排版与改格式）。" },
+      { "key": "handover", "label": "口头交代", "definition": "向器械护士交代方案内容与备料要求。" }
+    ],
+    "error_taxonomy": [
+      { "key": "miss_series_ref", "label": "漏记序列", "definition": "方案里没有写清（或写错）本次尺寸来自哪个序列。" },
+      { "key": "wrong_size", "label": "尺寸写错", "definition": "抄进方案的尺寸与影像上量出来的不一致（抄错、看错、单位写错都算）。" },
+      { "key": "wrong_version_sent", "label": "版本发错", "definition": "改过方案后把旧版本发给了器械岗或科室。" }
+    ],
+    "error_counting": "每台按上述三类各记 0 或 1（同类再次发生记 1 并在 note 写明次数）；出错台数用于换算返工成本。",
+    "collection_conditions": {
+      "environment": "术者日常使用的院内归档工作站（PACS 客户端 + 本院常用显示器），不是本产品的浏览器工作台。",
+      "case_set": "tests/bench/case-set.json 的 5 例台次（同一部位类型、不同部位各一例），全部匿名化。",
+      "procedure": "同一批 5 例由每名采集人各做一遍，中途不做产品演示，避免把产品操作习惯带进人工基线。",
+      "privacy": "只记录耗时与出错次数，不记录患者姓名、住院号原文与影像内容；采集人只用代号，不写姓名。"
+    }
+  },
+  "case_samples": [
+    { "case_id": "BENCH-CASE-01", "body_part": "L_FEMUR_NECK", "operation_level": "3", "series_count": 2, "planned_measurement_count": 3, "note": "股骨颈，双序列（CT 定位 + MR 冠状位），含 ROI 与双向角。" },
+    { "case_id": "BENCH-CASE-02", "body_part": "R_FEMUR_NECK", "operation_level": "4", "series_count": 1, "planned_measurement_count": 3, "note": "股骨颈，单序列；含一条缺层号的序列级条目。" },
+    { "case_id": "BENCH-CASE-03", "body_part": "L_SPINE_Lumbar", "operation_level": "3", "series_count": 1, "planned_measurement_count": 2, "note": "腰椎，单序列。" },
+    { "case_id": "BENCH-CASE-04", "body_part": "L_TIBIA_PLATEAU", "operation_level": "3", "series_count": 2, "planned_measurement_count": 3, "note": "胫骨平台，CT + DR 双序列。" },
+    { "case_id": "BENCH-CASE-05", "body_part": "R_HUMERUS_PROXIMAL", "operation_level": "4", "series_count": 1, "planned_measurement_count": 2, "note": "肱骨近端，MR 单序列。" }
+  ],
+  "collectors": [
+    {
+      "collector_code": "DR-01",
+      "role": "骨科主治医师",
+      "status": "pending_manual_collection",
+      "source": "pending_manual_collection",
+      "measured_at": null,
+      "records": [
+        { "case_id": "BENCH-CASE-01", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-02", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-03", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-04", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-05", "minutes": null, "errors": null, "abandoned": null, "note": "" }
+      ]
+    },
+    {
+      "collector_code": "DR-02",
+      "role": "骨科主治医师",
+      "status": "pending_manual_collection",
+      "source": "pending_manual_collection",
+      "measured_at": null,
+      "records": [
+        { "case_id": "BENCH-CASE-01", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-02", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-03", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-04", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-05", "minutes": null, "errors": null, "abandoned": null, "note": "" }
+      ]
+    },
+    {
+      "collector_code": "DR-03",
+      "role": "骨科副主任医师",
+      "status": "pending_manual_collection",
+      "source": "pending_manual_collection",
+      "measured_at": null,
+      "records": [
+        { "case_id": "BENCH-CASE-01", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-02", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-03", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-04", "minutes": null, "errors": null, "abandoned": null, "note": "" },
+        { "case_id": "BENCH-CASE-05", "minutes": null, "errors": null, "abandoned": null, "note": "" }
+      ]
+    }
+  ],
+  "phase1_estimate": {
+    "manual_minutes": 40,
+    "product_minutes": 6,
+    "status": "estimate_not_measured",
+    "basis": "经验推断（Phase 1 立项估算），未经院内实测。",
+    "replace_rule": "院内实测采集完成后（≥3 名采集人 × ≥5 例台次），以实测均值替换本估算；替换前对外表述必须带「估算」二字。"
+  },
+  "coverage_limits": {
+    "collected_in_this_round": false,
+    "reason": "本轮开发环境无法召集科室现场人员做人工计时；采集包（口径、样本、记录表）已就位，采集完成后填入本文件即可由 npm run bench:baseline 自动汇总、npm run bench:compare 自动对拍。",
+    "what_is_measured_this_round": "本产品侧的机器耗时（检索 / 排版 / 测量 / 确认 / 写回五段）由 npm run bench:e2e 真实跑出，落在 reports/benchmark.json。",
+    "what_is_not_measured_this_round": "人工基线耗时与出错次数；本产品侧术者的操作节拍（点选、拖拽、确认的等待时间）。",
+    "conclusion_scope": "本轮结论只覆盖机器处理耗时，不得表述为「本产品把 40 分钟压到 6 分钟」。"
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "generated_at": "2026-11-25T12:16:54.542Z",
+  "database": "./data/preop-imaging-plan.db",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "idempotency_key": "plan/TK20261124001/1",
+  "receipt_source": "命令行演示回执（真实排台写回客户端见 T27–T31）",
+  "steps": [
+    {
+      "step": "提交方案版本",
+      "outcome": "新建一版方案",
+      "plan_version": 1,
+      "entry_count": 7,
+      "idempotency_key": "plan/TK20261124001/1"
+    },
+    {
+      "step": "术者提交待确认",
+      "outcome": "已推进（状态迁移留一行审计）"
+    },
+    {
+      "step": "术者本人确认",
+      "outcome": "已记录（恰好一行确认审计）",
+      "audit_id": 2
+    },
+    {
+      "step": "写回并拿到回执",
+      "outcome": "已推进（写回类审计，带幂等键与回执码）",
+      "receipt_code": "RC-DEMO-0001",
+      "http_status": 200
+    },
+    {
+      "step": "台次状态推进到已确认",
+      "outcome": "已推进（台次级审计，与方案审计互相印证）"
+    },
+    {
+      "step": "导出测量明细",
+      "outcome": "已导出（导出类审计）",
+      "rows": 7,
+      "forbidden_fields_found": []
+    }
+  ],
+  "audit_count": 6,
+  "actions": [
+    "state_transition",
+    "confirmation",
+    "writeback",
+    "export"
+  ],
+  "actors": [
+    "D0017",
+    "writeback-queue"
+  ],
+  "timeline": [
+    {
+      "audit_id": 1,
+      "created_at": "2026-11-24T09:00:00+08:00",
+      "actor": "D0017",
+      "actor_role": "surgeon",
+      "action": "state_transition",
+      "action_label": "状态迁移",
+      "event": "plan_state_transition",
+      "event_label": "方案状态迁移",
+      "from_status": "draft",
+      "to_status": "pending_confirm",
+      "plan_version": 1,
+      "receipt_code": null,
+      "summary": "2026-11-24T09:00:00+08:00 D0017（第 1 版）状态迁移·方案状态迁移（draft → pending_confirm）；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    },
+    {
+      "audit_id": 2,
+      "created_at": "2026-11-24T09:20:00+08:00",
+      "actor": "D0017",
+      "actor_role": "surgeon",
+      "action": "confirmation",
+      "action_label": "确认",
+      "event": "plan_confirmed",
+      "event_label": "术者本人确认",
+      "from_status": "pending_confirm",
+      "to_status": "pending_confirm",
+      "plan_version": 1,
+      "receipt_code": null,
+      "summary": "2026-11-24T09:20:00+08:00 D0017（第 1 版）确认·术者本人确认（pending_confirm → pending_confirm）；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    },
+    {
+      "audit_id": 3,
+      "created_at": "2026-11-24T09:35:00+08:00",
+      "actor": "writeback-queue",
+      "actor_role": "system",
+      "action": "writeback",
+      "action_label": "写回",
+      "event": "writeback_succeeded",
+      "event_label": "写回成功（真实回执）",
+      "from_status": "pending_confirm",
+      "to_status": "written_back",
+      "plan_version": 1,
+      "receipt_code": "RC-DEMO-0001",
+      "summary": "2026-11-24T09:35:00+08:00 writeback-queue（第 1 版）写回·写回成功（真实回执）（pending_confirm → written_back）；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1；回执 RC-DEMO-0001",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    },
+    {
+      "audit_id": 4,
+      "created_at": "2026-11-24T08:50:00+08:00",
+      "actor": "D0017",
+      "actor_role": "surgeon",
+      "action": "state_transition",
+      "action_label": "状态迁移",
+      "event": "case_state_transition",
+      "event_label": "台次状态迁移",
+      "from_status": "scheduled",
+      "to_status": "in_progress",
+      "plan_version": null,
+      "receipt_code": null,
+      "summary": "2026-11-24T08:50:00+08:00 D0017（（台次级））状态迁移·台次状态迁移（scheduled → in_progress）；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    },
+    {
+      "audit_id": 5,
+      "created_at": "2026-11-24T09:35:00+08:00",
+      "actor": "writeback-queue",
+      "actor_role": "system",
+      "action": "state_transition",
+      "action_label": "状态迁移",
+      "event": "case_state_transition",
+      "event_label": "台次状态迁移",
+      "from_status": "in_progress",
+      "to_status": "confirmed",
+      "plan_version": null,
+      "receipt_code": "RC-DEMO-0001",
+      "summary": "2026-11-24T09:35:00+08:00 writeback-queue（（台次级））状态迁移·台次状态迁移（in_progress → confirmed）；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1；回执 RC-DEMO-0001",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    },
+    {
+      "audit_id": 6,
+      "created_at": "2026-11-24T09:40:00+08:00",
+      "actor": "D0017",
+      "actor_role": "surgeon",
+      "action": "export",
+      "action_label": "导出",
+      "event": "measurements_exported",
+      "event_label": "导出测量明细 CSV",
+      "from_status": null,
+      "to_status": null,
+      "plan_version": 1,
+      "receipt_code": null,
+      "summary": "2026-11-24T09:40:00+08:00 D0017（第 1 版）导出·导出测量明细 CSV；依据 序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层、序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）、待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；条款 R1、U1",
+      "series_refs": [
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "frame_number": 18,
+          "granularity": "instance",
+          "granularity_label": "实例级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+        },
+        {
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "frame_number": null,
+          "granularity": "series",
+          "granularity_label": "序列级",
+          "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+        },
+        {
+          "series_instance_uid": "",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "unbound",
+          "granularity_label": "待补",
+          "archive_ref": "/api/v1/audit/series-ref",
+          "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+        }
+      ],
+      "basis_refs": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "plan_version": 1,
+      "count": 4,
+      "series_ref_count": 16,
+      "basis_ref_count": 8
+    },
+    {
+      "plan_version": null,
+      "count": 2,
+      "series_ref_count": 8,
+      "basis_ref_count": 4
+    }
+  ],
+  "series_refs": [
+    {
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "series_description": null,
+      "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010001&sop=1.2.840.113619.2.55.3.604688435.782.1750010001.12&frame=12",
+      "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010001 · 第 12 层"
+    },
+    {
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+      "frame_number": 18,
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "series_description": null,
+      "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.18&frame=18",
+      "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002 · 第 18 层"
+    },
+    {
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "granularity": "series",
+      "granularity_label": "序列级",
+      "series_description": null,
+      "archive_ref": "/api/v1/audit/series-ref?study=1.2.840.113619.2.55.3.604688435.782.1750000001&series=1.2.840.113619.2.55.3.604688435.782.1750010002&sop=1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "label": "序列 1.2.840.113619.2.55.3.604688435.782.1750010002（缺层号，只能定位到序列）"
+    },
+    {
+      "study_instance_uid": "",
+      "series_instance_uid": "",
+      "sop_instance_uid": null,
+      "frame_number": null,
+      "granularity": "unbound",
+      "granularity_label": "待补",
+      "series_description": null,
+      "archive_ref": "/api/v1/audit/series-ref",
+      "label": "待补：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起"
+    }
+  ],
+  "basis_refs": [
+    {
+      "rule_id": "R1",
+      "basis_file": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+      "basis_doc_number": "国卫医发〔2018〕8号",
+      "basis_clause": "十五、病历管理制度第 4 条",
+      "basis_text": "医疗机构应当保障病历资料安全，病历内容记录与修改信息可追溯。",
+      "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+    },
+    {
+      "rule_id": "U1",
+      "basis_file": "",
+      "basis_doc_number": "",
+      "basis_clause": "spec.md §2.3",
+      "basis_text": "同一台次内 mm 与 cm 混用时显式失败并标 coercion_path=none，不静默换算。",
+      "pointer": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+    }
+  ],
+  "checks": {
+    "audit_rows_written": 6,
+    "every_row_has_actor": true,
+    "every_row_has_timestamp": true,
+    "confirmation_rows": 1,
+    "writeback_rows": 1,
+    "export_rows": 1,
+    "state_transition_rows": 3,
+    "series_refs_resolved": 4,
+    "basis_refs_resolved": 2
+  }
+}

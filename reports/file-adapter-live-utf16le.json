@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-11-26T07:29:40.567Z",
+  "scope": "取数适配层 · 文件投递（排台每日导出 xlsx）",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-25T23:59:59+08:00"
+  },
+  "source": "scheduling_xlsx",
+  "source_label": "排台每日导出（文件投递）",
+  "source_restricted": false,
+  "restriction": null,
+  "diagnostics": {
+    "dir": "/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-delivery-AofSku",
+    "campus": null,
+    "matched_files": [
+      "排台_2026-11-25_东院区.xlsx"
+    ],
+    "files": [
+      {
+        "file_name": "排台_2026-11-25_东院区.xlsx",
+        "date": "2026-11-25",
+        "campus": "东院区",
+        "container": "xlsx",
+        "charset": "UTF-16LE",
+        "charset_reason": "0x00 字节规律落在奇数位，判为 UTF-16LE。",
+        "sheet_name": "排台",
+        "header_row_number": 1,
+        "source_columns": [
+          "台次号",
+          "住院号",
+          "患者标识",
+          "手术科室",
+          "手术级别",
+          "手术部位",
+          "排台时间",
+          "术者代码",
+          "术者姓名",
+          "台次状态"
+        ],
+        "missing_critical_columns": [],
+        "stats": {
+          "title_rows": 0,
+          "empty_rows": 0,
+          "total_rows": 0,
+          "footer_rows": 0,
+          "hidden_rows": 0,
+          "merged_ranges": 0,
+          "inherited_case_id_rows": 0,
+          "first_data_row": 2
+        },
+        "case_count": 1,
+        "degraded_count": 0,
+        "rejected": false,
+        "rejection_code": null,
+        "rejection_message": null,
+        "first_affected_row": null
+      }
+    ],
+    "case_count": 1,
+    "degraded_count": 0
+  },
+  "cases": [
+    {
+      "case_id": "TK20261125001",
+      "encounter_no": "ZY20261125001",
+      "patient_id": "P000123",
+      "dept_code": "ORTHO",
+      "operation_level": "3",
+      "body_part": "FEMUR_NECK",
+      "scheduled_at": "2026-11-25T08:30:00+08:00",
+      "surgeon_code": "D0017",
+      "surgeon_name": "张一鸣",
+      "status": "scheduled"
+    }
+  ],
+  "degraded": [],
+  "missing_columns": [
+    "patient_name"
+  ],
+  "source_columns": [
+    "台次号",
+    "住院号",
+    "患者标识",
+    "手术科室",
+    "手术级别",
+    "手术部位",
+    "排台时间",
+    "术者代码",
+    "术者姓名",
+    "台次状态"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "report": "stress-eval",
+  "generated_at": "2026-11-25T04:02:18.469Z",
+  "participates_in_pass_judgement": false,
+  "participates_in_scoring": false,
+  "statement": "压力集只用于性能与鲁棒性验证；其结果不得写入 precision / recall / 拒判率（tests/gold/README.md §7）。",
+  "total": 40,
+  "verdict_distribution": {
+    "reject": 40
+  },
+  "signal_distribution": {
+    "BINDING_UNRESOLVED": 1757,
+    "FRAME_MISMATCH": 39,
+    "UNIT_CONFLICT": 140,
+    "GEOMETRY_FAILED": 82
+  },
+  "errors": []
+}

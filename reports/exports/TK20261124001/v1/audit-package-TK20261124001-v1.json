@@ -1,0 +1,254 @@
+{
+  "schema": "preop-audit-package/v1",
+  "generated_at": "2026-11-26T11:05:43+08:00",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "idempotency_key": "plan/TK20261124001/1",
+  "deidentification": {
+    "mode": "default",
+    "included_identifiable_fields": [],
+    "excluded_identifiable_fields": [
+      "surgeon_name",
+      "encounter_no"
+    ],
+    "audit_required": false,
+    "note": "默认脱敏：只含 UID、测值与参数名。术者姓名与住院号未包含；需要时在页面上显式勾选并留审计。"
+  },
+  "counts": {
+    "entries": 7,
+    "instance": 3,
+    "series": 2,
+    "unbound": 2,
+    "receipts": 0,
+    "audit_records": 0,
+    "snapshot_series": 2
+  },
+  "plan_entries": [
+    {
+      "measurement_id": "M001",
+      "param_name": "病灶长径",
+      "value": 88,
+      "unit": "mm",
+      "tool_name": "length",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "revision": 1,
+      "note": "",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "satisfied",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M002",
+      "param_name": "病灶短径",
+      "value": 28,
+      "unit": "mm",
+      "tool_name": "length",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "revision": 1,
+      "note": "",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "satisfied",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M003",
+      "param_name": "入钉角",
+      "value": 65.2,
+      "unit": "°",
+      "tool_name": "bidirectional",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+      "frame_number": 18,
+      "granularity": "instance",
+      "granularity_label": "实例级",
+      "revision": 2,
+      "note": "",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "satisfied",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M004",
+      "param_name": "病灶 ROI长径",
+      "value": 100,
+      "unit": "mm",
+      "tool_name": "elliptical_roi",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "granularity": "series",
+      "granularity_label": "序列级",
+      "revision": 1,
+      "note": "缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "degraded",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M004",
+      "param_name": "病灶 ROI短径",
+      "value": 60,
+      "unit": "mm",
+      "tool_name": "elliptical_roi",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+      "frame_number": null,
+      "granularity": "series",
+      "granularity_label": "序列级",
+      "revision": 1,
+      "note": "缺层号，证据粒度降为序列级（所引实例已知，层号待补）",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "degraded",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M005",
+      "param_name": "入钉方向",
+      "value": null,
+      "unit": "mm",
+      "tool_name": "arrow",
+      "study_instance_uid": "",
+      "series_instance_uid": "",
+      "sop_instance_uid": "",
+      "frame_number": null,
+      "granularity": "unbound",
+      "granularity_label": "待补",
+      "revision": 1,
+      "note": "所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "rejected",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        }
+      ]
+    },
+    {
+      "measurement_id": "M006",
+      "param_name": "病灶长径（厘米记）",
+      "value": null,
+      "unit": "cm",
+      "tool_name": "length",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "granularity": "unbound",
+      "granularity_label": "待补",
+      "revision": 1,
+      "note": "单位口径冲突：基准 mm，本条 cm，需人工确认后重录",
+      "basis": [
+        {
+          "rule_id": "R1",
+          "verdict": "satisfied",
+          "pointer": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        },
+        {
+          "rule_id": "U1",
+          "verdict": "rejected",
+          "pointer": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+        }
+      ]
+    }
+  ],
+  "writeback_receipts": [],
+  "audit_trail": [],
+  "metadata_snapshot": [
+    {
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_description": "左股骨颈 CT 定位",
+      "modality": "CT",
+      "number_of_instances": 3,
+      "loaded_instances": 3,
+      "missing_fields": [],
+      "referenced_instances": [
+        {
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "instance_number": 12,
+          "frame_number": 12
+        }
+      ]
+    },
+    {
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_description": "髂骨形态重建",
+      "modality": "CT",
+      "number_of_instances": null,
+      "loaded_instances": 3,
+      "missing_fields": [],
+      "referenced_instances": [
+        {
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+          "instance_number": 18,
+          "frame_number": 18
+        },
+        {
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.22",
+          "instance_number": 22,
+          "frame_number": 22
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "key": "plan_entries",
+      "title": "这一版方案量了什么",
+      "row_count": 7,
+      "note": "共 7 条：实例级 3 条 · 序列级 2 条 · 待补 2 条。"
+    },
+    {
+      "key": "writeback_receipts",
+      "title": "挂回台次挂上了没有",
+      "row_count": 0,
+      "note": "没有写回回执：这一版还没写回，或写回从未发起（未发起与失败是两回事，看审计流水那一段）。"
+    },
+    {
+      "key": "audit_trail",
+      "title": "谁在何时把它推到哪一步",
+      "row_count": 0,
+      "note": "没有审计留痕：该台次在本系统里还没有任何业务动作。"
+    },
+    {
+      "key": "metadata_snapshot",
+      "title": "依据的那条序列当时长什么样",
+      "row_count": 2,
+      "note": "快照 2 条序列，每条列出本方案引用到的实例与层号——「依据哪条序列哪一层」在这里落地。"
+    }
+  ]
+}

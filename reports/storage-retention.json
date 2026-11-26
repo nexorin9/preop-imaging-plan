@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-11-25T12:27:19.017Z",
+  "database": "./data/preop-imaging-plan.db",
+  "retain_years": 3,
+  "current_year": 2026,
+  "cutoff_year": 2024,
+  "moved": [],
+  "backfilled": [],
+  "dropped": [],
+  "retained": [
+    {
+      "kind": "audit",
+      "year": 2026,
+      "table": "audit_2026",
+      "rows": 6,
+      "bytes": 49152
+    }
+  ],
+  "partitions": [
+    {
+      "kind": "audit",
+      "year": 2026,
+      "table": "audit_2026",
+      "rows": 6,
+      "bytes": 49152
+    }
+  ],
+  "cleanup_log": [
+    {
+      "cleanup_id": 1,
+      "action": "move",
+      "kind": "audit",
+      "target_table": "audit_2026",
+      "rows": 6,
+      "year": 2026,
+      "retain_years": 3,
+      "detail": "补齐 2026 年的年度分区表副本 6 行（行仍留在实时表工作集里）",
+      "occurred_at": "2026-11-25T12:24:48.166Z"
+    }
+  ],
+  "protected_evidence": {
+    "patterns": [
+      "tests/gold",
+      "reports/gold-matrix.*"
+    ],
+    "files": [
+      {
+        "path": "reports/gold-matrix.json",
+        "bytes": 34454,
+        "sha256": "49f9000b0eca9b59dcdd63a340e30d59c4f7caf4c0051d1c06e6e922f181fa76"
+      },
+      {
+        "path": "reports/gold-matrix.md",
+        "bytes": 1505,
+        "sha256": "8be26b0f567d090edfa4945296632e8bfaa9e2147ce080e0a3fbeb96c49fb4fe"
+      },
+      {
+        "path": "tests/gold/cases-negative.jsonl",
+        "bytes": 65443,
+        "sha256": "600c69bdd134321084b2c707737f76a975f981f711e7a983aecc7ccbb152711b"
+      },
+      {
+        "path": "tests/gold/cases-positive.jsonl",
+        "bytes": 52172,
+        "sha256": "fab5184767d895ba378c94e008916f232eb943341305bdc4cdfa7681058d77b2"
+      },
+      {
+        "path": "tests/gold/manifest.json",
+        "bytes": 4394,
+        "sha256": "e8fae51119c26ad7f9a2e462d6b66c051c0d6105b67300b65ddfcb315e59bd10"
+      },
+      {
+        "path": "tests/gold/README.md",
+        "bytes": 14890,
+        "sha256": "41e141517bfe09f49430c1a40bebae2ef59eddec799e48bbe7bd566d467ed049"
+      },
+      {
+        "path": "tests/gold/review-log.md",
+        "bytes": 25461,
+        "sha256": "30e9e6c032b4001a880176829395abb4f7832f214f165c1d05965d53dbc8ed52"
+      }
+    ],
+    "unchanged": true
+  },
+  "note": "保留期作业可重入：重复执行不报错、不重复删表、不重复写清理日志。"
+}

@@ -1,0 +1,105 @@
+{
+  "report": "gold-regression",
+  "generated_at": "2026-11-26T07:26:15.017Z",
+  "total": 68,
+  "positives": 30,
+  "negatives": 38,
+  "negative_ratio": 0.5588235294117647,
+  "precision": 1,
+  "recall": 1,
+  "rejection_rate": 0,
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85
+  },
+  "thresholds_source": "spec.md §7",
+  "stress_total": 40,
+  "stress_participates_in_scoring": false,
+  "checks": [
+    {
+      "key": "evaluation_ran",
+      "label": "金标准评估跑通（scripts/eval-gold.ts）",
+      "passed": true,
+      "detail": "评估入口退出码 0"
+    },
+    {
+      "key": "number_precision",
+      "label": "三个数之一：precision",
+      "passed": true,
+      "detail": "reports/gold-matrix.json 的 precision = 1"
+    },
+    {
+      "key": "number_recall",
+      "label": "三个数之一：recall",
+      "passed": true,
+      "detail": "reports/gold-matrix.json 的 recall = 1"
+    },
+    {
+      "key": "number_rejection_rate",
+      "label": "三个数之一：rejection_rate",
+      "passed": true,
+      "detail": "reports/gold-matrix.json 的 rejection_rate = 0"
+    },
+    {
+      "key": "thresholds_match_spec",
+      "label": "门槛与 spec.md 写的一致",
+      "passed": true,
+      "detail": "代码门槛 precision ≥ 0.9 / recall ≥ 0.85；spec.md §7：precision ≥ 0.9 / recall ≥ 0.85"
+    },
+    {
+      "key": "precision_meets_threshold",
+      "label": "precision 不低于门槛 0.9",
+      "passed": true,
+      "detail": "实测 precision = 1.0000"
+    },
+    {
+      "key": "recall_meets_threshold",
+      "label": "recall 不低于门槛 0.85",
+      "passed": true,
+      "detail": "实测 recall = 1.0000"
+    },
+    {
+      "key": "thresholds_met_flag",
+      "label": "评估报告自评门槛结论为达标",
+      "passed": true,
+      "detail": "reports/gold-matrix.json 的 thresholds_met = true"
+    },
+    {
+      "key": "sample_size",
+      "label": "金标准样例数 ≥ 60",
+      "passed": true,
+      "detail": "tests/gold/ 实有 68 例"
+    },
+    {
+      "key": "negative_ratio",
+      "label": "负样本占比 ≥ 50%",
+      "passed": true,
+      "detail": "负样本 38 / 68 = 55.9%"
+    },
+    {
+      "key": "matrix_total_matches_fixtures",
+      "label": "评估总数与夹具条数一致",
+      "passed": true,
+      "detail": "报告 total = 68，夹具 68 条"
+    },
+    {
+      "key": "stress_has_no_scoring_fields",
+      "label": "压力集评估结果里没有判分字段",
+      "passed": true,
+      "detail": "压力集评估只产出 total、verdict_distribution、signal_distribution、errors（无 precision / recall / 拒判率）"
+    },
+    {
+      "key": "stress_report_no_scoring_fields",
+      "label": "压力集报告文件里没有判分字段",
+      "passed": true,
+      "detail": "reports/stress-eval.json 的 participates_in_scoring = false"
+    },
+    {
+      "key": "stress_not_in_gold",
+      "label": "压力集样例没有混进金标准",
+      "passed": true,
+      "detail": "金标准 68 例里没有压力集编号"
+    }
+  ],
+  "passed": true
+}

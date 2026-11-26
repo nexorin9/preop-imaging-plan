@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-11-25T12:16:15.817Z",
+  "input_file": "./tests/samples/case-sample.json",
+  "schema_keys": [
+    "measurement_id",
+    "tool_name",
+    "points",
+    "unit",
+    "length",
+    "shortest_diameter",
+    "longest_diameter",
+    "study_instance_uid",
+    "reference_series_uid",
+    "sop_instance_uid",
+    "frame_number",
+    "display_set_instance_uid",
+    "created_by",
+    "created_at",
+    "revision"
+  ],
+  "measurement_count": 6,
+  "records": [
+    {
+      "measurement_id": "M001",
+      "tool_name": "length",
+      "param_name": "病灶长径",
+      "unit": "mm",
+      "length": 88,
+      "shortest_diameter": null,
+      "longest_diameter": null,
+      "frame_number": 12,
+      "evidence_granularity": "instance",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M002",
+      "tool_name": "length",
+      "param_name": "病灶短径",
+      "unit": "mm",
+      "length": 28,
+      "shortest_diameter": null,
+      "longest_diameter": null,
+      "frame_number": 12,
+      "evidence_granularity": "instance",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M003",
+      "tool_name": "bidirectional",
+      "param_name": "入钉角",
+      "unit": "°",
+      "length": 65.2,
+      "shortest_diameter": null,
+      "longest_diameter": null,
+      "frame_number": 18,
+      "evidence_granularity": "instance",
+      "revision": 2
+    },
+    {
+      "measurement_id": "M004",
+      "tool_name": "elliptical_roi",
+      "param_name": "病灶 ROI",
+      "unit": "mm",
+      "length": 100,
+      "shortest_diameter": 60,
+      "longest_diameter": 100,
+      "frame_number": null,
+      "evidence_granularity": "series",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M005",
+      "tool_name": "arrow",
+      "param_name": "入钉方向",
+      "unit": "mm",
+      "length": 80.62,
+      "shortest_diameter": null,
+      "longest_diameter": null,
+      "frame_number": 5,
+      "evidence_granularity": "instance",
+      "revision": 1
+    },
+    {
+      "measurement_id": "M006",
+      "tool_name": "length",
+      "param_name": "病灶长径（厘米记）",
+      "unit": "cm",
+      "length": 88,
+      "shortest_diameter": null,
+      "longest_diameter": null,
+      "frame_number": 12,
+      "evidence_granularity": "instance",
+      "revision": 1
+    }
+  ],
+  "unit_consistency": {
+    "base_unit": "mm",
+    "consistent": false,
+    "coercion_path": "none",
+    "conflicts": [
+      {
+        "base_measurement_id": "M001",
+        "base_unit": "mm",
+        "base_value": 88,
+        "measurement_id": "M006",
+        "unit": "cm",
+        "value": 88
+      }
+    ]
+  },
+  "invalid_records": []
+}

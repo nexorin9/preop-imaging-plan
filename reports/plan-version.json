@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-25T12:16:54.904Z",
+  "database": "./data/preop-imaging-plan.db",
+  "case_id": "TK20261124001",
+  "versions": [
+    {
+      "plan_version": 1,
+      "kind": "normal",
+      "cancel_target_version": null,
+      "entry_count": 7,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T08:40:00+08:00",
+      "note": "",
+      "status": "written_back",
+      "idempotency_key": "plan/TK20261124001/1",
+      "diff_from_previous": null
+    }
+  ],
+  "current_version": 1,
+  "chain_integrity": {
+    "total": 1,
+    "contiguous": true,
+    "unique": true,
+    "current_version": 1,
+    "problems": []
+  }
+}

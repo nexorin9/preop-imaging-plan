@@ -1,0 +1,35 @@
+{
+  "kind": "measurement_scale_dataset",
+  "generator": "scripts/gen-dataset.ts",
+  "seed": 20261124,
+  "params": {
+    "measurements": 5000,
+    "dirty_ratio": 0.15
+  },
+  "counts": {
+    "measurements": 5000,
+    "cases": 40
+  },
+  "dirty_distribution": {
+    "clean": 4226,
+    "duplicate_measurement_id": 68,
+    "empty_unit": 81,
+    "frame_number_out_of_range": 61,
+    "insufficient_points": 63,
+    "missing_binding_key": 63,
+    "missing_frame_number": 100,
+    "null_point": 63,
+    "orphan_sop_uid": 66,
+    "out_of_range_point": 79,
+    "oversized_points": 70,
+    "unit_conflict": 60
+  },
+  "files": [
+    {
+      "path": "measurements.jsonl",
+      "records": 5000
+    }
+  ],
+  "carries_truth": false,
+  "note": "dirty_variant 只标记注入了哪一种脏点，不是判定结论；本目录不含判定结论字段与依据字段（口径见 tests/stress/README.md）"
+}

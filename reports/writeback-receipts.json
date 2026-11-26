@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-11-24T09:12:00+08:00",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "idempotency_key": "plan/TK20261124001/1",
+  "class_count": 8,
+  "written_back_classes": [
+    "accepted",
+    "duplicate"
+  ],
+  "classes": [
+    {
+      "receipt_class": "accepted",
+      "badge": "已挂回台次",
+      "tone": "success",
+      "written_back": true,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "mark_written_back",
+      "plan_status_target": "written_back",
+      "scope": "this_case",
+      "message": "排台系统已受理本版方案，方案已挂回台次，器械岗可按本版方案备料。",
+      "action": "无需处理；可在排台板上核对回执号。",
+      "entries_disposition": "方案条目已随本版方案挂回排台系统。"
+    },
+    {
+      "receipt_class": "accepted_without_receipt",
+      "badge": "回执缺失",
+      "tone": "warning",
+      "written_back": false,
+      "retryable": true,
+      "enqueue": true,
+      "next_action": "enqueue_retry",
+      "plan_status_target": null,
+      "scope": "this_case",
+      "message": "排台系统回了成功响应但没给回执号，无法确认这份方案是否真的落库，因此不按「已写回」处理。",
+      "action": "按同一幂等键重投本版方案；幂等键不变，不会产生第二份方案。",
+      "entries_disposition": "方案条目保留在本地方案卡，未确认是否已挂回台次，按同一幂等键重投。"
+    },
+    {
+      "receipt_class": "duplicate",
+      "badge": "已挂回台次（幂等冲突）",
+      "tone": "success",
+      "written_back": true,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "return_first_result",
+      "plan_status_target": "written_back",
+      "scope": "this_case",
+      "message": "排台侧已有同一份方案（同一台次、同一版本），本次未新建，返回首次结果。台次徽标转为「已挂回台次」。",
+      "action": "无需处理；如需核对请比对首次回执号与首次确认人。",
+      "entries_disposition": "方案条目与排台侧首次结果一致，未产生第二份方案。"
+    },
+    {
+      "receipt_class": "rejected",
+      "badge": "写回被驳回",
+      "tone": "danger",
+      "written_back": false,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "hold_for_manual_fix",
+      "plan_status_target": "write_failed",
+      "scope": "this_case",
+      "message": "排台系统逐字段驳回了本版方案，本台次方案没有挂回台次。",
+      "action": "按驳回原因逐字段修改方案后提交新版本；原样重投仍会被驳回。",
+      "entries_disposition": "方案条目保留在本地方案卡，未推送；驳回原因逐字段回显。"
+    },
+    {
+      "receipt_class": "upstream_error",
+      "badge": "排台服务异常",
+      "tone": "warning",
+      "written_back": false,
+      "retryable": true,
+      "enqueue": true,
+      "next_action": "enqueue_retry",
+      "plan_status_target": "write_failed",
+      "scope": "all_cases",
+      "message": "排台系统服务异常（5xx），本台次方案暂未挂回台次，条目保留待重试。",
+      "action": "可稍后重试；连续 5xx 请信息科排查排台服务负载。",
+      "entries_disposition": "方案条目保留在本地方案卡，进重试队列。"
+    },
+    {
+      "receipt_class": "network_interrupted",
+      "badge": "连不上排台系统",
+      "tone": "warning",
+      "written_back": false,
+      "retryable": true,
+      "enqueue": true,
+      "next_action": "enqueue_retry",
+      "plan_status_target": "write_failed",
+      "scope": "all_cases",
+      "message": "本次写回未收到排台系统响应（网络中断 / 超时 / 请求被取消），本台次方案暂未挂回台次。",
+      "action": "可稍后重试；重试带同一幂等键，不会产生第二份方案。",
+      "entries_disposition": "方案条目保留在本地方案卡，进重试队列。"
+    },
+    {
+      "receipt_class": "unknown_response",
+      "badge": "回执异常",
+      "tone": "danger",
+      "written_back": false,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "hold_for_manual_fix",
+      "plan_status_target": "write_failed",
+      "scope": "this_case",
+      "message": "排台系统回了意料之外的响应码，本台次方案没有挂回台次。",
+      "action": "请信息科核对排台接口版本与地址；原样重投仍会得到同样的响应。",
+      "entries_disposition": "方案条目保留在本地方案卡，未推送。"
+    },
+    {
+      "receipt_class": "not_sent",
+      "badge": "未发出请求",
+      "tone": "danger",
+      "written_back": false,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "hold_for_manual_fix",
+      "plan_status_target": "write_failed",
+      "scope": "all_cases",
+      "message": "本次写回请求没有发出去（配置缺失或方案本身不合法），本台次方案没有挂回台次。",
+      "action": "按下方建议动作修正配置或方案后重新提交本版方案。",
+      "entries_disposition": "未发出请求，方案条目原样保留。"
+    }
+  ],
+  "triggers": [
+    {
+      "status": "2xx（带回执码）",
+      "receipt_class": "accepted",
+      "note": "已挂回台次，方案置为「已写回」"
+    },
+    {
+      "status": "2xx（无回执码）",
+      "receipt_class": "accepted_without_receipt",
+      "note": "不能算已挂回，进队列重投"
+    },
+    {
+      "status": "409",
+      "receipt_class": "duplicate",
+      "note": "幂等冲突：返回首次结果，徽标转已挂回"
+    },
+    {
+      "status": "4xx",
+      "receipt_class": "rejected",
+      "note": "逐字段驳回，条目保留等人改"
+    },
+    {
+      "status": "5xx",
+      "receipt_class": "upstream_error",
+      "note": "排台侧服务异常，进重试队列"
+    },
+    {
+      "status": "网络中断 / 超时 / 取消",
+      "receipt_class": "network_interrupted",
+      "note": "没拿到回执，进重试队列"
+    },
+    {
+      "status": "1xx / 3xx",
+      "receipt_class": "unknown_response",
+      "note": "意料之外的响应码"
+    },
+    {
+      "status": "未发出请求",
+      "receipt_class": "not_sent",
+      "note": "配置或载荷问题，先修再提交"
+    }
+  ],
+  "classified_samples": [
+    {
+      "label": "2xx 带回执码",
+      "http_status": 201,
+      "receipt_class": "accepted",
+      "badge": "已挂回台次",
+      "tone": "success",
+      "written_back": true,
+      "duplicate": false,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "mark_written_back",
+      "plan_status_target": "written_back",
+      "error_code": null,
+      "receipt_code": "RC-20261124-0073",
+      "field_errors": [],
+      "entries_disposition": "方案条目已随本版方案挂回排台系统。",
+      "action": "无需处理；可在排台板上核对回执号。"
+    },
+    {
+      "label": "2xx 无回执码",
+      "http_status": 200,
+      "receipt_class": "accepted_without_receipt",
+      "badge": "回执缺失",
+      "tone": "warning",
+      "written_back": false,
+      "duplicate": false,
+      "retryable": true,
+      "enqueue": true,
+      "next_action": "enqueue_retry",
+      "plan_status_target": null,
+      "error_code": "WRITEBACK_BAD_RESPONSE",
+      "receipt_code": null,
+      "field_errors": [],
+      "entries_disposition": "方案条目保留在本地方案卡，未确认是否已挂回台次，按同一幂等键重投。",
+      "action": "按同一幂等键重投本版方案；幂等键不变，不会产生第二份方案。"
+    },
+    {
+      "label": "409 幂等冲突",
+      "http_status": 409,
+      "receipt_class": "duplicate",
+      "badge": "已挂回台次（幂等冲突）",
+      "tone": "success",
+      "written_back": true,
+      "duplicate": true,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "return_first_result",
+      "plan_status_target": "written_back",
+      "error_code": null,
+      "receipt_code": "RC-20261124-0073",
+      "field_errors": [],
+      "entries_disposition": "方案条目与排台侧首次结果一致，未产生第二份方案。",
+      "action": "无需处理；如需核对请比对首次回执号与首次确认人。"
+    },
+    {
+      "label": "4xx 逐字段驳回",
+      "http_status": 422,
+      "receipt_class": "rejected",
+      "badge": "写回被驳回",
+      "tone": "danger",
+      "written_back": false,
+      "duplicate": false,
+      "retryable": false,
+      "enqueue": false,
+      "next_action": "hold_for_manual_fix",
+      "plan_status_target": "write_failed",
+      "error_code": "WRITEBACK_REJECTED",
+      "receipt_code": "ERR-SCHED-422",
+      "field_errors": [
+        "entries[0].frame_number：层号超出序列声明的切片数"
+      ],
+      "entries_disposition": "方案条目保留在本地方案卡，未推送；驳回原因逐字段回显。",
+      "action": "按驳回原因逐字段修改方案后提交新版本；原样重投仍会被驳回。"
+    },
+    {
+      "label": "5xx 服务异常",
+      "http_status": 503,
+      "receipt_class": "upstream_error",
+      "badge": "排台服务异常",
+      "tone": "warning",
+      "written_back": false,
+      "duplicate": false,
+      "retryable": true,
+      "enqueue": true,
+      "next_action": "enqueue_retry",
+      "plan_status_target": "write_failed",
+      "error_code": "WRITEBACK_UPSTREAM",
+      "receipt_code": "ERR-SCHED-503",
+      "field_errors": [],
+      "entries_disposition": "方案条目保留在本地方案卡，进重试队列。",
+      "action": "可稍后重试；连续 5xx 请信息科排查排台服务负载。"
+    }
+  ],
+  "invariant": {
+    "rule": "没标已挂回的分类不得把方案状态目标指向 written_back",
+    "violations": [],
+    "passed": true
+  }
+}

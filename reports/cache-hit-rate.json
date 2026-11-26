@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-11-24T14:39:49.939Z",
+  "scope": "归档 study 元数据缓存（键 name:StudyInstanceUID，值为 Promise）",
+  "scenario": {
+    "studies": 3,
+    "revisits_per_first_case": 3,
+    "series_per_study": 3,
+    "instances_per_series": 30,
+    "requests_per_full_load": 4,
+    "note": "场景取骨科台次真实调阅节奏：开台前调阅、术前讨论再打开、器械岗核对再打开；另两个台次各调阅一次"
+  },
+  "before_reschedule": {
+    "hits": 2,
+    "misses": 3,
+    "hit_rate": 0.4,
+    "saved_outbound_requests": 8,
+    "actual_outbound_requests": 12
+  },
+  "after_reschedule": {
+    "hits": 2,
+    "misses": 4,
+    "hit_rate": 0.3333,
+    "saved_outbound_requests": 8,
+    "actual_outbound_requests": 16,
+    "invalidations": 1,
+    "note": "台次改期后按台次失效：改期后的重新装载必须重新发请求，不得用改期前的旧影像"
+  },
+  "conclusion": {
+    "repeated_revisits_saved_requests": 8,
+    "saved_ratio": 0.4,
+    "statement": "同一台次重复调阅 3 次，省下 8 次归档出站请求；台次改期后缓存按台次失效，重新装载另发 4 次请求"
+  },
+  "node_version": "v26.4.0"
+}

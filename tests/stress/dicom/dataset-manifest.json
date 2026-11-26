@@ -1,0 +1,47 @@
+{
+  "kind": "dicom_scale_dataset",
+  "generator": "scripts/gen-dataset.ts",
+  "seed": 20261124,
+  "params": {
+    "instances": 2000,
+    "series": 80,
+    "dirty_ratio": 0.15
+  },
+  "counts": {
+    "instances": 2000,
+    "series": 80,
+    "cases": 40
+  },
+  "shape_distribution": {
+    "flat": 992,
+    "tag": 1008
+  },
+  "dirty_distribution": {
+    "clean": 1687,
+    "empty_value_array": 32,
+    "missing_patient_id": 38,
+    "missing_series_instance_uid": 41,
+    "missing_sop_instance_uid": 33,
+    "multi_value_backslash": 30,
+    "non_numeric_instance_number": 32,
+    "orphan_series_ref": 41,
+    "oversized_description": 30,
+    "rare_char_gb18030": 36
+  },
+  "series_dirty_distribution": {
+    "clean": 69,
+    "rare_char_gb18030": 11
+  },
+  "files": [
+    {
+      "path": "instances.jsonl",
+      "records": 2000
+    },
+    {
+      "path": "series.jsonl",
+      "records": 80
+    }
+  ],
+  "carries_truth": false,
+  "note": "压力集只用于性能与鲁棒性，结果不得计入 precision / recall；两种 JSON 形状并存（application/dicom+json 标签形态与院内扁平导出形态）"
+}

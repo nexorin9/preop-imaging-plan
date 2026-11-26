@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-26T07:29:41.316Z",
+  "scope": "取数适配层 · 文件投递（排台每日导出 xlsx）",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-25T23:59:59+08:00"
+  },
+  "source": "scheduling_xlsx",
+  "source_label": "排台每日导出（文件投递）",
+  "source_restricted": true,
+  "restriction": {
+    "code": "FILE_SOURCE_NOT_FOUND",
+    "badge": "当日投递缺失",
+    "message": "排台投递目录「/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-delivery-w6WIqt」里没有 2026-11-25 的排台导出文件，本次台次改从排台正式接口取。",
+    "action": "请排班员确认当天的排台表是否已导出到共享目录；文件名需带日期（如 排台_2026-11-25_东院区.xlsx）。",
+    "scope": "all_cases",
+    "fallback_source": "scheduling_api",
+    "original_error_code": null,
+    "detail": null
+  },
+  "diagnostics": {
+    "dir": "/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-delivery-w6WIqt",
+    "campus": null,
+    "matched_files": [],
+    "files": [],
+    "case_count": 0,
+    "degraded_count": 0
+  },
+  "cases": [],
+  "degraded": [],
+  "missing_columns": [],
+  "source_columns": []
+}

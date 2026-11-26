@@ -1,0 +1,35 @@
+{
+  "file_name": "plan-card-TK20261124001-v1.html",
+  "bytes": 39959,
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "actor": "D0017",
+  "generated_at": "2026-11-26T05:12:12+08:00",
+  "deidentification": {
+    "mode": "default",
+    "included_identifiable_fields": [],
+    "excluded_identifiable_fields": [
+      "surgeon_name",
+      "encounter_no"
+    ],
+    "audit_required": false,
+    "note": "默认脱敏：只含 UID、测值与参数名。术者姓名与住院号未包含；需要时在页面上显式勾选并留审计。"
+  },
+  "signature_roles": [],
+  "missing_signature_roles": [
+    "surgeon",
+    "scrub_nurse",
+    "circulating_nurse"
+  ],
+  "r6": {
+    "verdict": "prompted",
+    "detail": "方案卡导出缺术者、器械护士、巡回护士签名字段位：手术安全核查表须随方案卡一起纳入病历，缺位只作导出提示，不阻断导出"
+  },
+  "counts": {
+    "total": 7,
+    "instance": 3,
+    "series": 2,
+    "unbound": 2
+  },
+  "audit_required": false
+}

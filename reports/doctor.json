@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-11-26T07:30:14.615Z",
+  "service": "preop-imaging-plan",
+  "checks": [
+    {
+      "id": "env",
+      "label": "环境变量齐备性",
+      "status": "fail",
+      "conclusion": "缺 4 个必需环境变量：DICOMWEB_BASE_URL、DICOMWEB_TOKEN、OR_SCHEDULING_BASE_URL、OR_SCHEDULING_TOKEN",
+      "detail": "DICOMWEB_BASE_URL —— 缺了会关闭「归档影像检索（按住院号找检查与序列）」；DICOMWEB_TOKEN —— 缺了会关闭「归档影像检索」；OR_SCHEDULING_BASE_URL —— 缺了会关闭「排台台次取数与方案写回」；OR_SCHEDULING_TOKEN —— 缺了会关闭「排台台次取数与方案写回」",
+      "suggestion": "DICOMWEB_BASE_URL：填归档 DICOMweb 服务根地址，如 https://archive.internal.example/dicom-web；DICOMWEB_TOKEN：填归档访问令牌（Bearer），只写进服务进程的环境变量，不入库、不入日志；OR_SCHEDULING_BASE_URL：填院内排台系统根地址，如 https://or-scheduling.internal.example；OR_SCHEDULING_TOKEN：填排台接口令牌（Bearer），只写进服务进程的环境变量",
+      "evidence": {
+        "configured_count": 0,
+        "configured_keys": [],
+        "missing_required": [
+          "DICOMWEB_BASE_URL",
+          "DICOMWEB_TOKEN",
+          "OR_SCHEDULING_BASE_URL",
+          "OR_SCHEDULING_TOKEN"
+        ],
+        "missing_optional": [
+          "DICOMWEB_TRUSTED_ROOT",
+          "OR_SCHEDULING_TRUSTED_ROOT",
+          "DICOMWEB_PATIENT_ID_MAP",
+          "DICOMWEB_PATIENT_ID_PREFIX",
+          "CONSULT_NOTES_BASE_URL",
+          "CONSULT_NOTES_TOKEN",
+          "HIS_DB_HOST",
+          "HIS_DB_USER",
+          "HIS_DB_PASSWORD",
+          "SCHEDULING_FILE_DIR",
+          "PORT",
+          "PREOP_INBOUND_MODE"
+        ],
+        "case_source_forms": {
+          "rest_api": false,
+          "his_readonly_view": false,
+          "file_drop": false,
+          "available_forms": 0
+        }
+      }
+    },
+    {
+      "id": "dicomweb",
+      "label": "归档影像服务连通性",
+      "status": "skip",
+      "conclusion": "本次为离线自检，未探测归档。",
+      "detail": "--skip-network 生效。",
+      "suggestion": null,
+      "evidence": {
+        "probed": false,
+        "skipped_by": "offline_mode"
+      }
+    },
+    {
+      "id": "scheduling",
+      "label": "排台系统连通性",
+      "status": "skip",
+      "conclusion": "本次为离线自检，未探测排台。",
+      "detail": "--skip-network 生效。",
+      "suggestion": null,
+      "evidence": {
+        "probed": false,
+        "skipped_by": "offline_mode"
+      }
+    },
+    {
+      "id": "database",
+      "label": "本地库结构与写权限",
+      "status": "fail",
+      "conclusion": "库结构不全：缺 20 张表 / 4 条索引。",
+      "detail": "当前第 0 版；缺表：schema_migrations、cases、plans、plan_versions、plan_entries、plan_version_pointer、writeback_queue、events、measurements、measurement_revisions、measurement_events、case_states、case_state_history、plan_states、plan_state_history、consult_notes、consult_note_queue、archive_cleanup_log、inbound_events、export_consents；缺索引：idx_cases_status_scheduled、idx_plans_case_version、idx_writeback_queue_state、idx_plan_entries_series。",
+      "suggestion": "跑 npm run migrate 补齐结构；仍报缺表则说明代码与库版本不匹配，需回退版本或补迁移。",
+      "evidence": {
+        "database": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_082_20261124_211606/preop-imaging-plan/data/preop-imaging-plan.db",
+        "exists": true,
+        "schema_version": 0,
+        "table_count": 1,
+        "index_count": 5,
+        "missing_tables": [
+          "schema_migrations",
+          "cases",
+          "plans",
+          "plan_versions",
+          "plan_entries",
+          "plan_version_pointer",
+          "writeback_queue",
+          "events",
+          "measurements",
+          "measurement_revisions",
+          "measurement_events",
+          "case_states",
+          "case_state_history",
+          "plan_states",
+          "plan_state_history",
+          "consult_notes",
+          "consult_note_queue",
+          "archive_cleanup_log",
+          "inbound_events",
+          "export_consents"
+        ],
+        "missing_indexes": [
+          "idx_cases_status_scheduled",
+          "idx_plans_case_version",
+          "idx_writeback_queue_state",
+          "idx_plan_entries_series"
+        ],
+        "writable": true
+      }
+    },
+    {
+      "id": "queue",
+      "label": "写回队列积压",
+      "status": "ok",
+      "conclusion": "队列没有积压。",
+      "detail": "已成功 0 条 · 待投递 0 · 死信 0。",
+      "suggestion": null,
+      "evidence": {
+        "database": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_082_20261124_211606/preop-imaging-plan/data/preop-imaging-plan.db",
+        "counts": {
+          "pending": 0,
+          "retrying": 0,
+          "succeeded": 0,
+          "dead": 0
+        },
+        "backlog": 0,
+        "dead": 0
+      }
+    },
+    {
+      "id": "inbound_mode",
+      "label": "入站变更通道",
+      "status": "ok",
+      "conclusion": "当前走排台回调（POST /api/v1/events/case-changed），轮询通道关闭。",
+      "detail": "PREOP_INBOUND_MODE=callback（未配置时默认 callback）。",
+      "suggestion": null,
+      "evidence": {
+        "env_key": "PREOP_INBOUND_MODE",
+        "configured": null,
+        "effective": "callback"
+      }
+    },
+    {
+      "id": "port",
+      "label": "监听端口",
+      "status": "ok",
+      "conclusion": "端口 8787 空闲，服务可以启动。",
+      "detail": "127.0.0.1:8787 可绑定。",
+      "suggestion": null,
+      "evidence": {
+        "port": 8787,
+        "host": "127.0.0.1"
+      }
+    },
+    {
+      "id": "disk",
+      "label": "磁盘余量",
+      "status": "ok",
+      "conclusion": "数据目录剩余 46.93 GiB，够用。",
+      "detail": "目录 /Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_082_20261124_211606/preop-imaging-plan/data",
+      "suggestion": null,
+      "evidence": {
+        "directory": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_082_20261124_211606/preop-imaging-plan/data",
+        "free_bytes": 50390458368,
+        "total_bytes": 245107195904,
+        "free_gib": 46.93
+      }
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "ok": 4,
+    "warn": 0,
+    "fail": 2,
+    "skip": 2,
+    "verdict": "blocked"
+  },
+  "note": "doctor 只做自检与排障：量测、确认、挂回台次都在浏览器工作台里做，不走命令行。"
+}

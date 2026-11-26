@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-25T12:16:16.559Z",
+  "database": "./data/writeback-queue.db",
+  "backoff_policy": {
+    "base_delay_ms": 1000,
+    "factor": 4,
+    "max_retries": 3,
+    "schedule_ms": [
+      1000,
+      4000,
+      16000
+    ],
+    "note": "第 n 次退避的等待时长 = base_delay_ms × factor^(n-1)；退避用尽后本版进死信，条目保留等人工重放"
+  },
+  "queue": {
+    "counts": {
+      "pending": 0,
+      "retrying": 0,
+      "succeeded": 0,
+      "dead": 0
+    },
+    "total": 0,
+    "items": []
+  },
+  "audit": []
+}

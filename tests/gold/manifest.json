@@ -1,0 +1,125 @@
+{
+  "manifest_version": 1,
+  "dataset": {
+    "name": "术前影像测量方案系统 · 金标准夹具",
+    "purpose": "判定内核（条款规则引擎）的唯一真值来源，precision / recall / 拒判率三个数都从这里出",
+    "annotation_policy": "只允许人工标注；严禁由规则代码、序列化代码或样例生成器产出（自证循环）",
+    "case_id_range": [
+      "GOLD-P001",
+      "GOLD-N038"
+    ],
+    "files": [
+      "tests/gold/cases-positive.jsonl",
+      "tests/gold/cases-negative.jsonl"
+    ]
+  },
+  "review": {
+    "status": "开发环境内结构化自复核完成；科室现场双人复核与签署待补齐",
+    "method": "逐条比对判据方向、依据指针、条款归属与分流类别，并核验标注理由非模板化（重复理由即报错）；复核结论见 review-log.md §1",
+    "reviewer_role": "科室质控护士（角色代号 ZK-R1，非真实工号）",
+    "annotator_codes": {
+      "YS-01": "骨科主治医师（角色代号，非真实工号）",
+      "ZK-01": "科室质控护士（角色代号，非真实工号）"
+    },
+    "review_date": "2026-11-24",
+    "signed_count": 0,
+    "pending_count": 68,
+    "disagreement_count": 3,
+    "adjudicated_count": 3,
+    "adjudicated_case_ids": [
+      "GOLD-N027",
+      "GOLD-P004",
+      "GOLD-P005",
+      "GOLD-P016",
+      "GOLD-P018",
+      "GOLD-P019",
+      "GOLD-P029"
+    ],
+    "disagreement_types": {
+      "① 判据方向错": 0,
+      "② 粒度判定分歧（实例级 vs 序列级）": 1,
+      "③ 条款归属分歧": 1,
+      "④ 提示 vs 拒判的分流分歧": 1
+    },
+    "coverage_limitation": "本轮未召集科室现场双人复核；标注与复核状态以结构化字段登记，签署计数见上。precision / recall 反映的是规则实现与人工标注口径的一致性，不等于临床结论正确性；负样本按「现场常见故障类型」构造而非真实事故样本；domain/cases/ 无骨科术前影像案例集可复用。",
+    "on_site_followup": "现场复核后：改 §1 末列签署状态 → 同步本块 signed_count / pending_count → 跑 npm run verify-gold 复核 → 若结论有变则走 review-log.md §2 裁定流程后改样例，不得反过来改规则迁就样例"
+  },
+  "separation": {
+    "stress_dir": "tests/stress",
+    "stress_participates_in_pass_judgement": false,
+    "stress_counts_toward_precision": false,
+    "statement": "压力集只用于性能与鲁棒性验证，其结果不得写入 precision / recall / 拒判率"
+  },
+  "derived": {
+    "totals": {
+      "total": 68,
+      "positive": 30,
+      "negative": 38,
+      "negative_ratio": 0.5588,
+      "min_total": 60,
+      "min_negative_ratio": 0.5
+    },
+    "verdict_distribution": {
+      "degrade": 5,
+      "pass": 30,
+      "reject": 27,
+      "warn": 6
+    },
+    "is_negative_distribution": {
+      "false": 30,
+      "true": 38
+    },
+    "source_type_distribution": {
+      "既往台次归档快照": 44,
+      "结构化样例": 24
+    },
+    "annotator_role_distribution": {
+      "科室质控护士": 29,
+      "骨科主治医师": 39
+    },
+    "rule_expectation_distribution": {
+      "（无）": 41,
+      "R1": 12,
+      "R3": 3,
+      "R5": 3,
+      "R7": 2,
+      "R9": 7
+    },
+    "warning_expectation_distribution": {
+      "（无）": 30,
+      "ARCHIVE_UNREACHABLE": 2,
+      "BED_NO_AS_IDENTITY": 1,
+      "BINDING_KEY_INVALID": 1,
+      "BINDING_UNRESOLVED": 10,
+      "CONFIRM_NOT_SURGEON": 3,
+      "EXPORT_IDENTIFIABLE_FIELDS": 2,
+      "FRAME_MISMATCH": 1,
+      "IDEMPOTENCY_CONFLICT": 3,
+      "IDEMPOTENCY_KEY_MISSING": 1,
+      "PATIENT_MISMATCH": 2,
+      "R4_SURGERY_ORDER_BEFORE_CONFIRM": 1,
+      "R6_SIGNATURE_SLOT_MISSING": 1,
+      "SECOND_IDENTITY_MISSING": 1,
+      "STALE_PLAN_VERSION": 1,
+      "TEMPLATE_MISMATCH": 3,
+      "UNIT_CONFLICT": 3,
+      "VERSION_GAP": 2
+    },
+    "basis_provenance": {
+      "cited_official_clause": 51,
+      "engineering_invariant_inferred": 17
+    },
+    "files": [
+      {
+        "path": "tests/gold/cases-positive.jsonl",
+        "lines": 30,
+        "sha256": "fab5184767d895ba378c94e008916f232eb943341305bdc4cdfa7681058d77b2"
+      },
+      {
+        "path": "tests/gold/cases-negative.jsonl",
+        "lines": 38,
+        "sha256": "600c69bdd134321084b2c707737f76a975f981f711e7a983aecc7ccbb152711b"
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-11-25T12:16:54.723Z",
+  "database": "./data/preop-imaging-plan.db",
+  "case_id": "TK20261124001",
+  "current": {
+    "status": "confirmed",
+    "status_label": "已确认",
+    "updated_at": "2026-11-24T09:35:00+08:00",
+    "updated_by": "writeback-queue"
+  },
+  "applied": null,
+  "rejected": null,
+  "allowed_transitions": [
+    {
+      "to": "cancelled",
+      "to_label": "已取消",
+      "trigger": "case_cancelled",
+      "roles": [
+        "surgeon",
+        "nurse",
+        "scheduler"
+      ],
+      "requires_receipt": false,
+      "description": "方案已确认但手术改期，台次取消（原方案与写回记录保留可回查）"
+    }
+  ],
+  "history_count": 2,
+  "history": [
+    {
+      "history_id": 1,
+      "case_id": "TK20261124001",
+      "from_status": "scheduled",
+      "to_status": "in_progress",
+      "from_label": "待开始",
+      "to_label": "进行中",
+      "trigger": "case_opened",
+      "role": "surgeon",
+      "actor": "D0017",
+      "occurred_at": "2026-11-24T08:50:00+08:00",
+      "receipt_code": null,
+      "idempotency_key": null,
+      "note": "术者或器械岗打开台次详情开始术前准备，台次进入「进行中」"
+    },
+    {
+      "history_id": 2,
+      "case_id": "TK20261124001",
+      "from_status": "in_progress",
+      "to_status": "confirmed",
+      "from_label": "进行中",
+      "to_label": "已确认",
+      "trigger": "plan_writeback_succeeded",
+      "role": "system",
+      "actor": "writeback-queue",
+      "occurred_at": "2026-11-24T09:35:00+08:00",
+      "receipt_code": "RC-DEMO-0001",
+      "idempotency_key": "plan/TK20261124001/1",
+      "note": "方案写回排台系统成功（以真实回执为准），台次置为「已确认」"
+    }
+  ],
+  "transition_table": {
+    "statuses": [
+      {
+        "status": "scheduled",
+        "label": "待开始"
+      },
+      {
+        "status": "in_progress",
+        "label": "进行中"
+      },
+      {
+        "status": "confirmed",
+        "label": "已确认"
+      },
+      {
+        "status": "cancelled",
+        "label": "已取消"
+      }
+    ],
+    "legal": [
+      {
+        "from": "scheduled",
+        "to": "in_progress",
+        "trigger": "case_opened",
+        "trigger_label": "打开台次详情",
+        "roles": [
+          "surgeon",
+          "nurse"
+        ],
+        "role_labels": [
+          "术者",
+          "器械护士 / 护士长"
+        ],
+        "requires_receipt": false,
+        "description": "术者或器械岗打开台次详情开始术前准备，台次进入「进行中」"
+      },
+      {
+        "from": "scheduled",
+        "to": "cancelled",
+        "trigger": "case_cancelled",
+        "trigger_label": "台次取消",
+        "roles": [
+          "surgeon",
+          "nurse",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "器械护士 / 护士长",
+          "排台岗 / 信息科"
+        ],
+        "requires_receipt": false,
+        "description": "排台取消该台次（手术改期或取消），台次进入「已取消」"
+      },
+      {
+        "from": "in_progress",
+        "to": "confirmed",
+        "trigger": "plan_writeback_succeeded",
+        "trigger_label": "方案写回成功（真实回执）",
+        "roles": [
+          "system"
+        ],
+        "role_labels": [
+          "系统（写回队列）"
+        ],
+        "requires_receipt": true,
+        "description": "方案写回排台系统成功（以真实回执为准），台次置为「已确认」"
+      },
+      {
+        "from": "in_progress",
+        "to": "cancelled",
+        "trigger": "case_cancelled",
+        "trigger_label": "台次取消",
+        "roles": [
+          "surgeon",
+          "nurse",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "器械护士 / 护士长",
+          "排台岗 / 信息科"
+        ],
+        "requires_receipt": false,
+        "description": "术前发现不能做，排台取消该台次"
+      },
+      {
+        "from": "confirmed",
+        "to": "cancelled",
+        "trigger": "case_cancelled",
+        "trigger_label": "台次取消",
+        "roles": [
+          "surgeon",
+          "nurse",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "器械护士 / 护士长",
+          "排台岗 / 信息科"
+        ],
+        "requires_receipt": false,
+        "description": "方案已确认但手术改期，台次取消（原方案与写回记录保留可回查）"
+      }
+    ],
+    "illegal": [
+      {
+        "from": "scheduled",
+        "to": "scheduled",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已处于「待开始」，无需重复推进"
+      },
+      {
+        "from": "scheduled",
+        "to": "confirmed",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "不得跳过「进行中」：方案尚未写回成功，台次不得置为「已确认」"
+      },
+      {
+        "from": "in_progress",
+        "to": "in_progress",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已处于「进行中」，无需重复推进"
+      },
+      {
+        "from": "in_progress",
+        "to": "scheduled",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "不得回退到「待开始」：台次状态只能前进"
+      },
+      {
+        "from": "confirmed",
+        "to": "confirmed",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已处于「已确认」，无需重复推进"
+      },
+      {
+        "from": "confirmed",
+        "to": "scheduled",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "不得回退到「待开始」：台次状态只能前进"
+      },
+      {
+        "from": "confirmed",
+        "to": "in_progress",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "不得从「已确认」回退到「进行中」：已写回的方案不因界面操作回退"
+      },
+      {
+        "from": "cancelled",
+        "to": "scheduled",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已取消，属终态，不可复活"
+      },
+      {
+        "from": "cancelled",
+        "to": "in_progress",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已取消，属终态，不可复活"
+      },
+      {
+        "from": "cancelled",
+        "to": "confirmed",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已取消，属终态，不可复活"
+      },
+      {
+        "from": "cancelled",
+        "to": "cancelled",
+        "code": "CASE_INVALID_TRANSITION",
+        "reason": "台次已取消，属终态，不可重复取消"
+      }
+    ],
+    "completeness": {
+      "total": 16,
+      "legal": 5,
+      "illegal": 11,
+      "complete": true,
+      "problems": []
+    }
+  }
+}

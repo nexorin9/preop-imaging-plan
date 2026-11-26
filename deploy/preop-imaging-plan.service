@@ -1,0 +1,48 @@
+[Unit]
+Description=术前影像测量方案系统（常驻服务）
+Documentation=file:/opt/preop-imaging-plan/docs/deploy.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 非 root 运行：固定账号，由信息科在部署机上先建好
+User=preop
+Group=preop
+WorkingDirectory=/opt/preop-imaging-plan
+
+# 凭据只在这份文件里（权限 600，属主 preop），不进 unit、不进代码
+EnvironmentFile=/etc/preop-imaging-plan.env
+# 兜底值：环境变量文件没写端口时用默认端口
+Environment=PORT=8787
+Environment=PREOP_DB_PATH=/var/lib/preop-imaging-plan/preop-imaging-plan.db
+
+ExecStart=/usr/bin/node server/src/cli.ts serve
+
+# 进程崩了自动拉起；正常停机给足时间把队列行交还
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# 日志进 journald：journalctl -u preop-imaging-plan -n 200 --no-pager
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=preop-imaging-plan
+
+# 收紧权限：除数据目录外一律只读
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/preop-imaging-plan /opt/preop-imaging-plan/out /opt/preop-imaging-plan/reports
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+# 术前影像测量方案系统 · 院内常驻部署（单机内网）
+#
+# 三条纪律：
+# 1. **凭据不进镜像**：只写 .env（已被 .gitignore 排除），由 env_file 注入；
+# 2. **只监听内网**：端口发布绑在宿主机回环地址 127.0.0.1 上，
+#    院内同事从这台机器本机访问，外网连不到（要跨机访问请改绑内网网段并走防火墙策略）；
+# 3. **数据在卷里**：库文件、导出产物、报告都落盘到卷/挂载目录，重建容器不丢数据。
+
+services:
+  preop-imaging-plan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: preop-imaging-plan:0.1.0
+    container_name: preop-imaging-plan
+    restart: unless-stopped
+    env_file:
+      # .env 只留变量名与值，不入库（.gitignore 已排除 .env）。
+      # 文件不存在时用下面 environment 里的兜底值，服务照样起得来（只是没配归档与排台）。
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      PREOP_HOST: "0.0.0.0"
+      PREOP_DB_PATH: /data/preop-imaging-plan.db
+    volumes:
+      # 库文件（测量记录、台次状态、版本链、待写队列、审计台账）持久化
+      - preop-data:/data
+      # 导出产物与自检报告落到宿主机，方便信息科直接取
+      - ./out:/app/out
+      - ./reports:/app/reports
+    ports:
+      # 只发布到宿主机回环地址：外网访问不到。
+      - "127.0.0.1:8787:8787"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  preop-data:

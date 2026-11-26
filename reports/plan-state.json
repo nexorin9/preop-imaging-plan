@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-11-24T21:22:42.744Z",
+  "database": "./data/preop-imaging-plan.db",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "current": {
+    "status": "written_back",
+    "status_label": "已写回",
+    "idempotency_key": "plan/TK20261124001/1",
+    "updated_at": "2026-11-24T21:22:36.460Z",
+    "updated_by": "writeback-queue"
+  },
+  "applied": null,
+  "rejected": null,
+  "allowed_transitions": [
+    {
+      "to": "cancelled",
+      "to_label": "已作废",
+      "trigger": "plan_cancelled",
+      "trigger_label": "方案作废 / 撤销本版",
+      "roles": [
+        "surgeon",
+        "scheduler"
+      ],
+      "receipt_kind": "none",
+      "requires_confirmation": false,
+      "description": "撤销本版方案（提交更高版本并作废当前版）：写回记录与条目保留可回查，不物理删除"
+    }
+  ],
+  "history_count": 4,
+  "history": [
+    {
+      "history_id": 1,
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "from_status": "draft",
+      "to_status": "pending_confirm",
+      "from_label": "草稿",
+      "to_label": "待确认",
+      "trigger": "plan_submitted_for_confirm",
+      "trigger_label": "术者提交方案待确认",
+      "role": "surgeon",
+      "actor": "D0017",
+      "occurred_at": "2026-11-24T21:22:36.195Z",
+      "receipt_code": null,
+      "receipt_status": null,
+      "receipt_error_code": null,
+      "idempotency_key": "plan/TK20261124001/1",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "attempt": null,
+      "note": "术者把量好的方案提交待确认：条目已带序列引用，等术者本人确认后才写回排台"
+    },
+    {
+      "history_id": 2,
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "from_status": "pending_confirm",
+      "to_status": "write_failed",
+      "from_label": "待确认",
+      "to_label": "写回失败",
+      "trigger": "plan_writeback_failed",
+      "trigger_label": "方案写回失败（真实失败回执）",
+      "role": "system",
+      "actor": "writeback-queue",
+      "occurred_at": "2026-11-24T21:22:36.284Z",
+      "receipt_code": "RC-20261125-0007",
+      "receipt_status": 500,
+      "receipt_error_code": null,
+      "idempotency_key": "plan/TK20261124001/1",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "attempt": null,
+      "note": "写回失败（4xx / 5xx / 网络中断），本版留在待写队列，条目保留不丢"
+    },
+    {
+      "history_id": 3,
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "from_status": "write_failed",
+      "to_status": "pending_confirm",
+      "from_label": "写回失败",
+      "to_label": "待确认",
+      "trigger": "plan_writeback_retried",
+      "trigger_label": "写回重试（队列重投本版）",
+      "role": "system",
+      "actor": "writeback-queue",
+      "occurred_at": "2026-11-24T21:22:36.371Z",
+      "receipt_code": null,
+      "receipt_status": null,
+      "receipt_error_code": null,
+      "idempotency_key": "plan/TK20261124001/1",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "attempt": 2,
+      "note": "写回队列重投本版，回到「待确认」等待再次写回（重试次数上限由队列任务控制）"
+    },
+    {
+      "history_id": 4,
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "from_status": "pending_confirm",
+      "to_status": "written_back",
+      "from_label": "待确认",
+      "to_label": "已写回",
+      "trigger": "plan_writeback_succeeded",
+      "trigger_label": "方案写回成功（真实回执）",
+      "role": "system",
+      "actor": "writeback-queue",
+      "occurred_at": "2026-11-24T21:22:36.460Z",
+      "receipt_code": "RC-20261125-0011",
+      "receipt_status": 200,
+      "receipt_error_code": null,
+      "idempotency_key": "plan/TK20261124001/1",
+      "confirmed_by": "D0017",
+      "confirmed_at": "2026-11-25T05:30:00+08:00",
+      "attempt": null,
+      "note": "写回客户端拿到 2xx/409 真实回执，方案挂回台次，状态置为「已写回」"
+    }
+  ],
+  "transition_table": {
+    "statuses": [
+      {
+        "status": "draft",
+        "label": "草稿"
+      },
+      {
+        "status": "pending_confirm",
+        "label": "待确认"
+      },
+      {
+        "status": "written_back",
+        "label": "已写回"
+      },
+      {
+        "status": "write_failed",
+        "label": "写回失败"
+      },
+      {
+        "status": "cancelled",
+        "label": "已作废"
+      }
+    ],
+    "legal": [
+      {
+        "from": "draft",
+        "to": "pending_confirm",
+        "trigger": "plan_submitted_for_confirm",
+        "trigger_label": "术者提交方案待确认",
+        "roles": [
+          "surgeon"
+        ],
+        "role_labels": [
+          "术者"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "术者把量好的方案提交待确认：条目已带序列引用，等术者本人确认后才写回排台"
+      },
+      {
+        "from": "draft",
+        "to": "cancelled",
+        "trigger": "plan_cancelled",
+        "trigger_label": "方案作废 / 撤销本版",
+        "roles": [
+          "surgeon",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "排台岗 / 信息科"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "草稿作废（术者放弃本版或改期）：本版条目保留可回查，不物理删除"
+      },
+      {
+        "from": "pending_confirm",
+        "to": "written_back",
+        "trigger": "plan_writeback_succeeded",
+        "trigger_label": "方案写回成功（真实回执）",
+        "roles": [
+          "system"
+        ],
+        "role_labels": [
+          "系统（写回队列）"
+        ],
+        "receipt_kind": "success",
+        "requires_confirmation": true,
+        "description": "写回客户端拿到 2xx/409 真实回执，方案挂回台次，状态置为「已写回」"
+      },
+      {
+        "from": "pending_confirm",
+        "to": "write_failed",
+        "trigger": "plan_writeback_failed",
+        "trigger_label": "方案写回失败（真实失败回执）",
+        "roles": [
+          "system"
+        ],
+        "role_labels": [
+          "系统（写回队列）"
+        ],
+        "receipt_kind": "failure",
+        "requires_confirmation": false,
+        "description": "写回失败（4xx / 5xx / 网络中断），本版留在待写队列，条目保留不丢"
+      },
+      {
+        "from": "pending_confirm",
+        "to": "cancelled",
+        "trigger": "plan_cancelled",
+        "trigger_label": "方案作废 / 撤销本版",
+        "roles": [
+          "surgeon",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "排台岗 / 信息科"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "待确认时作废本版（术前发现方案不合适）：本版条目保留可回查"
+      },
+      {
+        "from": "write_failed",
+        "to": "pending_confirm",
+        "trigger": "plan_writeback_retried",
+        "trigger_label": "写回重试（队列重投本版）",
+        "roles": [
+          "system"
+        ],
+        "role_labels": [
+          "系统（写回队列）"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "写回队列重投本版，回到「待确认」等待再次写回（重试次数上限由队列任务控制）"
+      },
+      {
+        "from": "write_failed",
+        "to": "cancelled",
+        "trigger": "plan_cancelled",
+        "trigger_label": "方案作废 / 撤销本版",
+        "roles": [
+          "surgeon",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "排台岗 / 信息科"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "写回失败后放弃本版：本版条目与失败回执保留在库里供质控调阅"
+      },
+      {
+        "from": "written_back",
+        "to": "cancelled",
+        "trigger": "plan_cancelled",
+        "trigger_label": "方案作废 / 撤销本版",
+        "roles": [
+          "surgeon",
+          "scheduler"
+        ],
+        "role_labels": [
+          "术者",
+          "排台岗 / 信息科"
+        ],
+        "receipt_kind": "none",
+        "requires_confirmation": false,
+        "description": "撤销本版方案（提交更高版本并作废当前版）：写回记录与条目保留可回查，不物理删除"
+      }
+    ],
+    "illegal": [
+      {
+        "from": "draft",
+        "to": "draft",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已处于「草稿」，无需重复推进"
+      },
+      {
+        "from": "draft",
+        "to": "written_back",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "不得跳过「待确认」：方案未经术者确认，不得直接置为「已写回」"
+      },
+      {
+        "from": "draft",
+        "to": "write_failed",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案尚未提交确认，没有发生过写回，不得记为「写回失败」"
+      },
+      {
+        "from": "pending_confirm",
+        "to": "draft",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "不得回退到「草稿」：方案状态只能前进；改方案请提交新版本"
+      },
+      {
+        "from": "pending_confirm",
+        "to": "pending_confirm",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已处于「待确认」，无需重复推进"
+      },
+      {
+        "from": "written_back",
+        "to": "draft",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "已写回的版本不得改回草稿：改方案请提交新版本，旧版本保留可回查"
+      },
+      {
+        "from": "written_back",
+        "to": "pending_confirm",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "已写回不得退回「待确认」：重新写回只对「写回失败」这一态开放"
+      },
+      {
+        "from": "written_back",
+        "to": "written_back",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已处于「已写回」，无需重复推进"
+      },
+      {
+        "from": "written_back",
+        "to": "write_failed",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已写回，不存在待写回的失败"
+      },
+      {
+        "from": "write_failed",
+        "to": "draft",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "不得回退到「草稿」：重试从「待确认」重新发起"
+      },
+      {
+        "from": "write_failed",
+        "to": "written_back",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "不得从「写回失败」直接置「已写回」：必须先回到「待确认」，由写回客户端拿到真实回执再置位"
+      },
+      {
+        "from": "write_failed",
+        "to": "write_failed",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已处于「写回失败」，无需重复记录"
+      },
+      {
+        "from": "cancelled",
+        "to": "draft",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已作废，属终态，不可复活；要改方案请提交新版本"
+      },
+      {
+        "from": "cancelled",
+        "to": "pending_confirm",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已作废，属终态，不可复活；要改方案请提交新版本"
+      },
+      {
+        "from": "cancelled",
+        "to": "written_back",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已作废，属终态，不可复活"
+      },
+      {
+        "from": "cancelled",
+        "to": "write_failed",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已作废，属终态，不可复活"
+      },
+      {
+        "from": "cancelled",
+        "to": "cancelled",
+        "code": "PLAN_INVALID_TRANSITION",
+        "reason": "方案已作废，属终态，不可重复作废"
+      }
+    ],
+    "completeness": {
+      "total": 25,
+      "legal": 8,
+      "illegal": 17,
+      "complete": true,
+      "problems": []
+    }
+  }
+}

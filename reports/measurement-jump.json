@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-11-24T16:58:31.223Z",
+  "case_id": "TK20261124001",
+  "measurement_id": "M003",
+  "template": {
+    "protocol_id": "femoral-neck",
+    "name": "股骨颈入路模板",
+    "state": "matched",
+    "matched": true,
+    "degraded": false,
+    "message": "已匹配入路模板「股骨颈入路模板」"
+  },
+  "jump": {
+    "measurement_id": "M003",
+    "revision": 2,
+    "granularity": "instance",
+    "granularity_label": "实例级",
+    "granularity_tone": "ok",
+    "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+    "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+    "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002.18",
+    "frame_number": 18,
+    "series_modality": "CT",
+    "series_description": "髂骨形态重建",
+    "slice_range": {
+      "declared_count": null,
+      "retrieved_count": 3,
+      "min_frame": 17,
+      "max_frame": 22
+    },
+    "viewport": {
+      "role": "key_slice",
+      "label": "关键切面",
+      "stage_id": "key-slice",
+      "stage_label": "关键切面排版",
+      "layout": "单视口",
+      "step_ids": [
+        "review",
+        "confirm"
+      ]
+    },
+    "displayed": true,
+    "archive_ready": true,
+    "issues": [],
+    "note": "可定位到序列 1.2.840.113619.2.55.3.604688435.782.1750010002 的第 18 层（视口：关键切面）",
+    "suggested_action": ""
+  }
+}

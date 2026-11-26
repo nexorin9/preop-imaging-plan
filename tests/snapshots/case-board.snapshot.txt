@@ -1,0 +1,149 @@
+<section aria-label="今日台次板" class="panel panel--cases">
+  <div class="panel__head">
+    <span class="panel__title">今日台次</span>
+    <span class="panel__count">7 台</span>
+  </div>
+  <div class="panel__source">
+    <span class="chip">
+      <span class="badge__icon">
+        <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 4.5h5v3h-5z"/><path d="M9 12h6M9 16h4"/></svg>
+      </span>
+      数据源：排台正式接口
+    </span>
+    <span class="chip">最后刷新 07:40:12 刷新</span>
+  </div>
+  <div class="panel__toolbar">
+    <label class="field" for="case-filter">
+      <span class="field__label">筛选台次</span>
+      <input autocomplete="off" class="input" id="case-filter" placeholder="台次号 / 部位 / 术者" type="search">
+    </label>
+  </div>
+  <div class="panel__body">
+    <table class="table table--cases">
+      <thead>
+        <tr>
+          <th class="col-id" scope="col">台次</th>
+          <th class="col-time num" scope="col">时间</th>
+          <th class="col-status" scope="col">状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr aria-disabled="false" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C01" data-interactive="true" tabindex="0" title="台次尚未开始，或状态值不在已知清单里（不猜，按未开始显示）｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C01">TK-DEMO-C01</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">08:30</td>
+          <td class="col-status">
+            <span class="badge badge--muted" title="台次尚未开始，或状态值不在已知清单里（不猜，按未开始显示）">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </span>
+              未开始
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="false" aria-selected="true" class="table__row table__row--selected" data-case-id="TK-DEMO-C02" data-interactive="true" tabindex="0" title="术者或器械岗已打开台次详情，台次进入进行中｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C02">TK-DEMO-C02</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">10:00</td>
+          <td class="col-status">
+            <span class="badge badge--info" title="术者或器械岗已打开台次详情，台次进入进行中">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+              </span>
+              测量中
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="false" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C03" data-interactive="true" tabindex="0" title="方案已提交，等待术者本人确认（R3：确认只做责任留痕，不阻断排台）｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C03">TK-DEMO-C03</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">13:45</td>
+          <td class="col-status">
+            <span class="badge badge--warning" title="方案已提交，等待术者本人确认（R3：确认只做责任留痕，不阻断排台）">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              待确认
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="false" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C04" data-interactive="true" tabindex="0" title="排台系统回了带回执码的成功回执，方案已挂回台次｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C04">TK-DEMO-C04</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">15:00</td>
+          <td class="col-status">
+            <span class="badge badge--success" title="排台系统回了带回执码的成功回执，方案已挂回台次">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="m5 13 4 4 10-10"/></svg>
+              </span>
+              已写回
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="false" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C05" data-interactive="true" tabindex="0" title="排台系统回了失败回执，写回未成功，条目保留待重投｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C05">TK-DEMO-C05</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">16:30</td>
+          <td class="col-status">
+            <span class="badge badge--danger" title="排台系统回了失败回执，写回未成功，条目保留待重投">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M12 3.5 2.8 20h18.4z"/><path d="M12 10v4M12 17h.01"/></svg>
+              </span>
+              写回失败
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="true" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C06" data-interactive="false" tabindex="0" title="台次已取消（手术改期或取消），方案与写回记录保留可回查，但不再推进｜术者 示例术者甲｜归档 归档未检查">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C06">TK-DEMO-C06</span>
+            <span class="table__cell--sub" title="FEMUR_NECK">FEMUR_NECK</span>
+          </td>
+          <td class="num">17:30</td>
+          <td class="col-status">
+            <span class="badge badge--muted" title="台次已取消（手术改期或取消），方案与写回记录保留可回查，但不再推进">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M6 6 18 18M18 6 6 18"/></svg>
+              </span>
+              已取消
+            </span>
+          </td>
+        </tr>
+        <tr aria-disabled="false" aria-selected="false" class="table__row" data-case-id="TK-DEMO-C07" data-interactive="true" tabindex="0" title="术者或器械岗已打开台次详情，台次进入进行中｜术者 示例术者甲｜归档 无归档影像">
+          <td class="table__cell--stack">
+            <span class="table__cell--id" title="TK-DEMO-C07">TK-DEMO-C07</span>
+            <span class="table__cell--sub" title="R_HUMERUS_SHAFT">R_HUMERUS_SHAFT</span>
+          </td>
+          <td class="num">19:00</td>
+          <td class="col-status">
+            <span class="badge badge--info" title="术者或器械岗已打开台次详情，台次进入进行中">
+              <span class="badge__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+              </span>
+              测量中
+            </span>
+          </td>
+        </tr>
+        <tr class="table__note-row">
+          <td colspan="3">
+            <span class="notice">
+              <span class="notice__icon">
+                <svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="14"><path d="M12 3.5 2.8 20h18.4z"/><path d="M12 10v4M12 17h.01"/></svg>
+              </span>
+              本次住院没有可调起的归档影像，请确认检查是否已完成归档。
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

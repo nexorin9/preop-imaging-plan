@@ -1,0 +1,1028 @@
+{
+  "report": "gold-matrix",
+  "generated_at": "2026-11-26T07:26:14.918Z",
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85
+  },
+  "thresholds_met": true,
+  "total": 68,
+  "positives": 30,
+  "negatives": 38,
+  "matrix": {
+    "true_positive": 30,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 38
+  },
+  "precision": 1,
+  "recall": 1,
+  "rejection_rate": 0,
+  "rejected_positives": 0,
+  "prompt_accuracy": 1,
+  "expected_warn_count": 6,
+  "matched_count": 68,
+  "verdict_distribution": {
+    "pass": 30,
+    "reject": 27,
+    "degrade": 5,
+    "warn": 6
+  },
+  "expected_distribution": {
+    "pass": 30,
+    "reject": 27,
+    "degrade": 5,
+    "warn": 6
+  },
+  "basis_matched": 38,
+  "basis_compared": 38,
+  "cases": [
+    {
+      "case_id": "GOLD-P001",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P002",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P003",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P004",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P005",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P006",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P007",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P008",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P009",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P010",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P011",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P012",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P013",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P014",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P015",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P016",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P017",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P018",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P019",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P020",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P021",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P022",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P023",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P024",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P025",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P026",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P027",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P028",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P029",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P030",
+      "expected_verdict": "pass",
+      "verdict": "pass",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [],
+      "basis_pointer": [],
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N001",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N002",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N003",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N004",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例 SOPInstanceUID 未在归档清单中找到（SOP-104-004）；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N005",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例 SOPInstanceUID 未在归档清单中找到（SOP-105-OLD）；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N006",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N007",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N008",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N009",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N010",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "detail": "BINDING_UNRESOLVED：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N011",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "detail": "PATIENT_MISMATCH：所引序列的归档 PatientID（P0999）与台次身份锚点（P0111 / ZY0111）不是同一人，已转人工指定，不做模糊命中；归档清单里没有该患者的序列；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N012",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R1"
+      ],
+      "matched_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "detail": "PATIENT_MISMATCH：所引序列的归档 PatientID（P0112-OLD）与台次身份锚点（P0112 / ZY0112）不是同一人，已转人工指定，不做模糊命中；归档清单里没有该患者的序列；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N013",
+      "expected_verdict": "degrade",
+      "verdict": "degrade",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ],
+      "detail": "UNIT_CONFLICT：单位口径冲突：本台次长度类测量以首条 M-N013-1 的 mm 为准，本条记为 cm，未静默换算（coercion_path=none）"
+    },
+    {
+      "case_id": "GOLD-N014",
+      "expected_verdict": "degrade",
+      "verdict": "degrade",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ],
+      "detail": "UNIT_CONFLICT：单位口径冲突：本台次长度类测量以首条 M-N014-1 的 cm 为准，本条记为 mm，未静默换算（coercion_path=none）"
+    },
+    {
+      "case_id": "GOLD-N015",
+      "expected_verdict": "degrade",
+      "verdict": "degrade",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）"
+      ],
+      "detail": "UNIT_CONFLICT：单位口径冲突：本台次长度类测量以首条 M-N015-1 的 mm 为准，本条记为 cm，未静默换算（coercion_path=none）"
+    },
+    {
+      "case_id": "GOLD-N016",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "detail": "IDEMPOTENCY_CONFLICT：第 1 版此前已提交过（状态 written_back），同台次同版本重复提交不得产生第二份方案"
+    },
+    {
+      "case_id": "GOLD-N017",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "detail": "：幂等键必须由台次与版本共同决定，应为「plan/C-20261125-117/2」，收到的是「plan/C-20261125-117/1」：同一把幂等键只能对应一份方案，键对不上说明提交串了台次或版本；IDEMPOTENCY_CONFLICT：幂等键「plan/C-20261125-117/1」与本次台次 / 版本对不上（应为「plan/C-20261125-117/2」）：同一把键只能对应一份方案，键对不上说明提交串了台次或版本"
+    },
+    {
+      "case_id": "GOLD-N018",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "IDEMPOTENCY_KEY_MISSING"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "detail": "IDEMPOTENCY_KEY_MISSING：请求没带幂等键：空幂等键等于没有幂等保证，重投会产生第二份方案，键须由台次与版本重算"
+    },
+    {
+      "case_id": "GOLD-N019",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "VERSION_GAP"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）"
+      ],
+      "detail": "VERSION_GAP：本次提交第 3 版，但版本链上下一可用版本号是第 2 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    },
+    {
+      "case_id": "GOLD-N020",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "STALE_PLAN_VERSION"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条"
+      ],
+      "detail": "STALE_PLAN_VERSION：方案量的是改期前的排台（方案排台时间 2026-11-24T08:00:00+08:00，台次当前排台时间 2026-11-26T08:00:00+08:00）：属过期版本，须按新排台重新核对后提交"
+    },
+    {
+      "case_id": "GOLD-N021",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §6 版本链（撤销 = 提交更高版本，不物理删除·经验推断）"
+      ],
+      "detail": "IDEMPOTENCY_CONFLICT：第 1 版已被撤销，本次同版本重提会复活已撤销的键：撤销后须以更高版本重新生效"
+    },
+    {
+      "case_id": "GOLD-N022",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R9"
+      ],
+      "matched_warnings": [
+        "VERSION_GAP"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）"
+      ],
+      "detail": "VERSION_GAP：本次提交第 4 版，但版本链上下一可用版本号是第 3 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    },
+    {
+      "case_id": "GOLD-N023",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）"
+      ],
+      "detail": "TEMPLATE_MISMATCH：本台次套用了「ortho-shoulder」，但该模板只适用于 骨一科、骨二科，本台次科室是 关节外科：已降级为单视口默认排版并标注原因，不静默套用他人模板"
+    },
+    {
+      "case_id": "GOLD-N024",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）"
+      ],
+      "detail": "TEMPLATE_MISMATCH：本台次套用了「ortho-femur-neck」，但该模板只适用于 骨一科、骨二科，本台次科室是 脊柱外科：已降级为单视口默认排版并标注原因，不静默套用他人模板"
+    },
+    {
+      "case_id": "GOLD-N025",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）"
+      ],
+      "detail": "TEMPLATE_MISMATCH：本台次未配置入路模板：已降级为单视口默认排版，量测照常可用，请信息科配置该部位模板"
+    },
+    {
+      "case_id": "GOLD-N026",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R3"
+      ],
+      "matched_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+      ],
+      "detail": "：确认人「S2001」与本台次术者「S1003」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「S2001」与本台次术者「S1003」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N027",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R3"
+      ],
+      "matched_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+      ],
+      "detail": "：确认人「S1005」与本台次术者「S1002」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「S1005」与本台次术者「S1002」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N028",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R3"
+      ],
+      "matched_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+      ],
+      "detail": "：确认人「s1004」与本台次术者「S1004」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「s1004」与本台次术者「S1004」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N029",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R5"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "detail": "BED_NO_AS_IDENTITY：第二种身份标识「12床」是床号，不得用于身份查对"
+    },
+    {
+      "case_id": "GOLD-N030",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R5"
+      ],
+      "matched_warnings": [
+        "SECOND_IDENTITY_MISSING"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "detail": "SECOND_IDENTITY_MISSING：未携带第二种身份标识：确认动作至少要带住院号或患者标识，光有工号不成立"
+    },
+    {
+      "case_id": "GOLD-N031",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R5"
+      ],
+      "matched_warnings": [
+        "BINDING_KEY_INVALID"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "detail": "BINDING_KEY_INVALID：绑定主键不成立：缺 encounter_no 与 patient_id；记录里的床号「12床」不得补位（床号会随转科变化，不是身份标识）"
+    },
+    {
+      "case_id": "GOLD-N032",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R7"
+      ],
+      "matched_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条"
+      ],
+      "detail": "EXPORT_IDENTIFIABLE_FIELDS：本次导出含患者可识别明细字段 「patient_name」，且未显式勾选并记审计：患者诊疗信息使用须遵循合法、依规、正当、必要"
+    },
+    {
+      "case_id": "GOLD-N033",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "matched": true,
+      "matched_rules": [
+        "R7"
+      ],
+      "matched_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条"
+      ],
+      "detail": "EXPORT_IDENTIFIABLE_FIELDS：本次导出含患者可识别明细字段 「patient_id」，且未显式勾选并记审计：患者诊疗信息使用须遵循合法、依规、正当、必要"
+    },
+    {
+      "case_id": "GOLD-N034",
+      "expected_verdict": "degrade",
+      "verdict": "degrade",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "ARCHIVE_UNREACHABLE"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §6 失败模式与降级（归档不可达须显式降级·经验推断）"
+      ],
+      "detail": "ARCHIVE_UNREACHABLE：归档不可达：无法做 UID 存在性校验，条目的绑定结论不成立，该台次标「影像未就绪」"
+    },
+    {
+      "case_id": "GOLD-N035",
+      "expected_verdict": "degrade",
+      "verdict": "degrade",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "ARCHIVE_UNREACHABLE"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §6 失败模式与降级（归档 401 须显式降级·经验推断）"
+      ],
+      "detail": "ARCHIVE_UNREACHABLE：归档返回 401：这是授权失效，不是「本次住院没有片子」；该台次标「影像未就绪」，须重新授权后再取"
+    },
+    {
+      "case_id": "GOLD-N036",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "R4_SURGERY_ORDER_BEFORE_CONFIRM"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条"
+      ],
+      "detail": "R4_SURGERY_ORDER_BEFORE_CONFIRM：手术医嘱已开，但本台次方案还没有术者本人确认：条款要求术前讨论完成后方可开具手术医嘱，本条只作提示，不阻断排台与开台"
+    },
+    {
+      "case_id": "GOLD-N037",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "R6_SIGNATURE_SLOT_MISSING"
+      ],
+      "basis_pointer": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十一、手术安全核查制度第 3 条"
+      ],
+      "detail": "R6_SIGNATURE_SLOT_MISSING：方案卡导出缺巡回护士签名字段位：手术安全核查表须随方案卡一起纳入病历，缺位只作导出提示，不阻断导出"
+    },
+    {
+      "case_id": "GOLD-N038",
+      "expected_verdict": "warn",
+      "verdict": "warn",
+      "matched": true,
+      "matched_rules": [],
+      "matched_warnings": [
+        "FRAME_MISMATCH"
+      ],
+      "basis_pointer": [
+        "工程不变量 · spec.md §2.3 层号与实例号交叉校验（经验推断）"
+      ],
+      "detail": "FRAME_MISMATCH：层号 12 与所引实例的层号 17 不一致，已按所引实例的层号落盘"
+    }
+  ],
+  "mismatches": [],
+  "regression": {
+    "report": "gold-regression",
+    "generated_at": "2026-11-26T07:26:15.016Z",
+    "thresholds_source": "spec.md §7",
+    "spec_thresholds": {
+      "precision": 0.9,
+      "recall": 0.85
+    },
+    "code_thresholds": {
+      "precision": 0.9,
+      "recall": 0.85
+    },
+    "checks": [
+      {
+        "key": "evaluation_ran",
+        "label": "金标准评估跑通（scripts/eval-gold.ts）",
+        "passed": true,
+        "detail": "评估入口退出码 0"
+      },
+      {
+        "key": "number_precision",
+        "label": "三个数之一：precision",
+        "passed": true,
+        "detail": "reports/gold-matrix.json 的 precision = 1"
+      },
+      {
+        "key": "number_recall",
+        "label": "三个数之一：recall",
+        "passed": true,
+        "detail": "reports/gold-matrix.json 的 recall = 1"
+      },
+      {
+        "key": "number_rejection_rate",
+        "label": "三个数之一：rejection_rate",
+        "passed": true,
+        "detail": "reports/gold-matrix.json 的 rejection_rate = 0"
+      },
+      {
+        "key": "thresholds_match_spec",
+        "label": "门槛与 spec.md 写的一致",
+        "passed": true,
+        "detail": "代码门槛 precision ≥ 0.9 / recall ≥ 0.85；spec.md §7：precision ≥ 0.9 / recall ≥ 0.85"
+      },
+      {
+        "key": "precision_meets_threshold",
+        "label": "precision 不低于门槛 0.9",
+        "passed": true,
+        "detail": "实测 precision = 1.0000"
+      },
+      {
+        "key": "recall_meets_threshold",
+        "label": "recall 不低于门槛 0.85",
+        "passed": true,
+        "detail": "实测 recall = 1.0000"
+      },
+      {
+        "key": "thresholds_met_flag",
+        "label": "评估报告自评门槛结论为达标",
+        "passed": true,
+        "detail": "reports/gold-matrix.json 的 thresholds_met = true"
+      },
+      {
+        "key": "sample_size",
+        "label": "金标准样例数 ≥ 60",
+        "passed": true,
+        "detail": "tests/gold/ 实有 68 例"
+      },
+      {
+        "key": "negative_ratio",
+        "label": "负样本占比 ≥ 50%",
+        "passed": true,
+        "detail": "负样本 38 / 68 = 55.9%"
+      },
+      {
+        "key": "matrix_total_matches_fixtures",
+        "label": "评估总数与夹具条数一致",
+        "passed": true,
+        "detail": "报告 total = 68，夹具 68 条"
+      },
+      {
+        "key": "stress_has_no_scoring_fields",
+        "label": "压力集评估结果里没有判分字段",
+        "passed": true,
+        "detail": "压力集评估只产出 total、verdict_distribution、signal_distribution、errors（无 precision / recall / 拒判率）"
+      },
+      {
+        "key": "stress_report_no_scoring_fields",
+        "label": "压力集报告文件里没有判分字段",
+        "passed": true,
+        "detail": "reports/stress-eval.json 的 participates_in_scoring = false"
+      },
+      {
+        "key": "stress_not_in_gold",
+        "label": "压力集样例没有混进金标准",
+        "passed": true,
+        "detail": "金标准 68 例里没有压力集编号"
+      }
+    ],
+    "passed": true
+  }
+}

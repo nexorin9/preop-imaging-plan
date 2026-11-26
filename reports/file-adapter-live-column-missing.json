@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-11-26T07:29:40.968Z",
+  "scope": "取数适配层 · 文件投递（排台每日导出 xlsx）",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-25T23:59:59+08:00"
+  },
+  "source": "scheduling_xlsx",
+  "source_label": "排台每日导出（文件投递）",
+  "source_restricted": true,
+  "restriction": {
+    "code": "FILE_SOURCE_COLUMN_MISSING",
+    "badge": "导出表头改动",
+    "message": "文件「排台_2026-11-25_东院区.xlsx」的工作表「排台」里找不到关键列：case_id（表里可能叫：case_id / caseId / caseID / 台次号），该文件整批拒收（首个受影响行：第 2 行）。",
+    "action": "请排班员核对导出模板是否改过列名；改完后在本产品里刷新取数即可，不必改代码。",
+    "scope": "all_cases",
+    "fallback_source": "scheduling_api",
+    "original_error_code": null,
+    "detail": "文件「排台_2026-11-25_东院区.xlsx」的工作表「排台」里找不到关键列：case_id（表里可能叫：case_id / caseId / caseID / 台次号），该文件整批拒收（首个受影响行：第 2 行）。"
+  },
+  "diagnostics": {
+    "dir": "/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-delivery-o8qzgE",
+    "campus": null,
+    "matched_files": [
+      "排台_2026-11-25_东院区.xlsx"
+    ],
+    "files": [
+      {
+        "file_name": "排台_2026-11-25_东院区.xlsx",
+        "date": "2026-11-25",
+        "campus": "东院区",
+        "container": "xlsx",
+        "charset": "UTF-8",
+        "charset_reason": "文件声明的编码是 UTF-8（按声明读取）。",
+        "sheet_name": "排台",
+        "header_row_number": 1,
+        "source_columns": [
+          "住院号",
+          "患者标识",
+          "手术科室",
+          "手术级别",
+          "手术部位",
+          "排台时间",
+          "术者代码",
+          "术者姓名",
+          "台次状态"
+        ],
+        "missing_critical_columns": [
+          "case_id"
+        ],
+        "stats": {
+          "title_rows": 0,
+          "empty_rows": 0,
+          "total_rows": 0,
+          "footer_rows": 0,
+          "hidden_rows": 0,
+          "merged_ranges": 0,
+          "inherited_case_id_rows": 0,
+          "first_data_row": 2
+        },
+        "case_count": 0,
+        "degraded_count": 0,
+        "rejected": true,
+        "rejection_code": "FILE_SOURCE_COLUMN_MISSING",
+        "rejection_message": "文件「排台_2026-11-25_东院区.xlsx」的工作表「排台」里找不到关键列：case_id（表里可能叫：case_id / caseId / caseID / 台次号），该文件整批拒收（首个受影响行：第 2 行）。",
+        "first_affected_row": 2
+      }
+    ],
+    "case_count": 0,
+    "degraded_count": 0
+  },
+  "cases": [],
+  "degraded": [],
+  "missing_columns": [],
+  "source_columns": []
+}

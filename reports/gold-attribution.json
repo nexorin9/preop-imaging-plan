@@ -1,0 +1,3751 @@
+{
+  "report": "gold-attribution",
+  "generated_at": "2026-11-25T04:02:17.802Z",
+  "baseline": {
+    "precision": 1,
+    "recall": 1,
+    "rejection_rate": 0,
+    "total": 68,
+    "matched_count": 68
+  },
+  "nominal_mismatch_count": 0,
+  "has_attribution_target": true,
+  "zero_mismatch_statement": "本轮无归因对象：68 例逐条一致，实测误判 0 条；「哪条规则贡献了最多误判」在零误判下答不了，改由受控回归探针给出可比的脆弱度排序（第 5 节）。",
+  "kind_distribution": {
+    "should_pass_but_rejected": 30,
+    "should_reject_but_passed": 38,
+    "basis_pointer_wrong": 4,
+    "criterion_direction_wrong": 33
+  },
+  "per_rule": [
+    {
+      "rule_id": "R5",
+      "mismatch_count": 66,
+      "share_of_mismatches": 0.6285714285714286,
+      "kind_counts": {
+        "should_pass_but_rejected": 30,
+        "should_reject_but_passed": 3,
+        "basis_pointer_wrong": 0,
+        "criterion_direction_wrong": 33
+      },
+      "main_kind": "criterion_direction_wrong",
+      "sample_case_ids": [
+        "GOLD-N029",
+        "GOLD-N030",
+        "GOLD-N031",
+        "GOLD-P001",
+        "GOLD-P002"
+      ],
+      "nominal_count": 0,
+      "probe_count": 66,
+      "fix_hint": "adjust_criterion",
+      "minimal_fix": "server/src/domain/binding.ts:validateIdentityKeys（第 310 行）：规则集合与人工标注不一致（33 条，受控回归探针暴露（名义基线实测误判 0 条））。最小修正＝改判据的触发方向（该触发 / 不该触发），并补负样本 GOLD-N029、GOLD-N030、GOLD-N031、GOLD-P001、GOLD-P002。",
+      "source": {
+        "file": "server/src/domain/binding.ts",
+        "symbol": "validateIdentityKeys",
+        "line": 310
+      },
+      "rule_note": "身份查对（绑定主键 + 禁以床号作标识 + 第二种身份标识）"
+    },
+    {
+      "rule_id": "R1",
+      "mismatch_count": 12,
+      "share_of_mismatches": 0.11428571428571428,
+      "kind_counts": {
+        "should_pass_but_rejected": 0,
+        "should_reject_but_passed": 12,
+        "basis_pointer_wrong": 0,
+        "criterion_direction_wrong": 0
+      },
+      "main_kind": "should_reject_but_passed",
+      "sample_case_ids": [
+        "GOLD-N001",
+        "GOLD-N002",
+        "GOLD-N003",
+        "GOLD-N004",
+        "GOLD-N005"
+      ],
+      "nominal_count": 0,
+      "probe_count": 12,
+      "fix_hint": "add_negative_samples",
+      "minimal_fix": "server/src/rules/engine.ts:checkR1（第 234 行）：判据在该触发时没触发，负例被放过（12 条，受控回归探针暴露（名义基线实测误判 0 条））。最小修正＝把触发条件补齐（或把该规则挪进硬拒判组），并补负样本 GOLD-N001、GOLD-N002、GOLD-N003、GOLD-N004、GOLD-N005 覆盖这一类现场故障。",
+      "source": {
+        "file": "server/src/rules/engine.ts",
+        "symbol": "checkR1",
+        "line": 234
+      },
+      "rule_note": "方案条目必须绑定到具体影像序列或实例（含归档清单里的 UID 存在性核对）"
+    },
+    {
+      "rule_id": "R9",
+      "mismatch_count": 11,
+      "share_of_mismatches": 0.10476190476190476,
+      "kind_counts": {
+        "should_pass_but_rejected": 0,
+        "should_reject_but_passed": 7,
+        "basis_pointer_wrong": 4,
+        "criterion_direction_wrong": 0
+      },
+      "main_kind": "should_reject_but_passed",
+      "sample_case_ids": [
+        "GOLD-N016",
+        "GOLD-N017",
+        "GOLD-N018",
+        "GOLD-N019",
+        "GOLD-N020"
+      ],
+      "nominal_count": 0,
+      "probe_count": 11,
+      "fix_hint": "add_negative_samples",
+      "minimal_fix": "server/src/rules/engine.ts:checkR9（第 422 行）：判据在该触发时没触发，负例被放过（7 条，受控回归探针暴露（名义基线实测误判 0 条））。最小修正＝把触发条件补齐（或把该规则挪进硬拒判组），并补负样本 GOLD-N016、GOLD-N017、GOLD-N018、GOLD-N019、GOLD-N020 覆盖这一类现场故障。",
+      "source": {
+        "file": "server/src/rules/engine.ts",
+        "symbol": "checkR9",
+        "line": 422
+      },
+      "rule_note": "幂等键与版本链校验（同台次同版本不得产生第二份方案）"
+    },
+    {
+      "rule_id": "R3",
+      "mismatch_count": 3,
+      "share_of_mismatches": 0.02857142857142857,
+      "kind_counts": {
+        "should_pass_but_rejected": 0,
+        "should_reject_but_passed": 3,
+        "basis_pointer_wrong": 0,
+        "criterion_direction_wrong": 0
+      },
+      "main_kind": "should_reject_but_passed",
+      "sample_case_ids": [
+        "GOLD-N026",
+        "GOLD-N027",
+        "GOLD-N028"
+      ],
+      "nominal_count": 0,
+      "probe_count": 3,
+      "fix_hint": "add_negative_samples",
+      "minimal_fix": "server/src/rules/engine.ts:checkR3（第 305 行）：判据在该触发时没触发，负例被放过（3 条，受控回归探针暴露（名义基线实测误判 0 条））。最小修正＝把触发条件补齐（或把该规则挪进硬拒判组），并补负样本 GOLD-N026、GOLD-N027、GOLD-N028 覆盖这一类现场故障。",
+      "source": {
+        "file": "server/src/rules/engine.ts",
+        "symbol": "checkR3",
+        "line": 305
+      },
+      "rule_note": "术者本人确认（双路径：确认人 + 确认瞬间登录工号任一不符即拒判）"
+    },
+    {
+      "rule_id": "R7",
+      "mismatch_count": 2,
+      "share_of_mismatches": 0.01904761904761905,
+      "kind_counts": {
+        "should_pass_but_rejected": 0,
+        "should_reject_but_passed": 2,
+        "basis_pointer_wrong": 0,
+        "criterion_direction_wrong": 0
+      },
+      "main_kind": "should_reject_but_passed",
+      "sample_case_ids": [
+        "GOLD-N032",
+        "GOLD-N033"
+      ],
+      "nominal_count": 0,
+      "probe_count": 2,
+      "fix_hint": "add_negative_samples",
+      "minimal_fix": "server/src/rules/engine.ts:checkR7（第 403 行）：判据在该触发时没触发，负例被放过（2 条，受控回归探针暴露（名义基线实测误判 0 条））。最小修正＝把触发条件补齐（或把该规则挪进硬拒判组），并补负样本 GOLD-N032、GOLD-N033 覆盖这一类现场故障。",
+      "source": {
+        "file": "server/src/rules/engine.ts",
+        "symbol": "checkR7",
+        "line": 403
+      },
+      "rule_note": "写回体字段白名单（禁夹带患者可识别明细）"
+    }
+  ],
+  "probe_sources": {
+    "nominal": 0,
+    "probes": 105
+  },
+  "caliber_gaps": [
+    {
+      "gap_id": "D-04",
+      "title": "pass 档依据指针不参与比对",
+      "detail": "金标准里 30 条正例记了依据指针，但判定内核对 pass 档零信号、不产出依据指针（30 条受影响）；现有统计口径 basis_compared 只比负例，这段差异没有被任何指标测到，「依据指针错误」这一类误判在当前口径下测不出来。修正方案二选一：(a) 在 rules/evaluate.ts 的 finalize() 里为 pass 档补一条依据指针；(b) 在 tests/gold/README.md §7 明确「pass 档依据不参与比对」，并把正例的 expected_basis 降级为背景依据字段。本轮不自行改口径（改口径等于改判分，须走裁定流程）。",
+      "affected_cases": 30,
+      "adjudication_ref": "D-04（待裁定）"
+    }
+  ],
+  "mismatches": [
+    {
+      "case_id": "GOLD-N001",
+      "scenario": "术者在新台次上误触发量测但未选中任何序列，测量记录里既无序列引用也无实例引用",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N002",
+      "scenario": "术者从另一台次的影像上量测后误挂到当前台次，测量记录未带任何影像引用",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N003",
+      "scenario": "术者只留了序列 UID 但序列 UID 为空串，测量实际在视口内完成",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N004",
+      "scenario": "测量记录引用的序列 UID 在归档清单中查不到（归档已清理该检查）",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N005",
+      "scenario": "术者引用了本次检查之外的旧检查实例，实例 UID 不在归档清单中",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N006",
+      "scenario": "归档清单里序列 UID 拼写少一位，测量引用的序列因此匹配不上",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N007",
+      "scenario": "测量引用的实例属于 A 序列，但同一测量又标注了 B 序列，两个绑定键互相矛盾",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N008",
+      "scenario": "术者在冠状位视口量的长度，却把序列填成了同次检查的矢状位序列",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N009",
+      "scenario": "归档侧该序列缺 SeriesInstanceUID，整条序列不可调起，测量却引用了它",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N010",
+      "scenario": "归档导出里整条序列都没有 SeriesInstanceUID，术者在前一版已按此序列量过",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N011",
+      "scenario": "台次归档 PatientID 与排台取到的 patient_id 不是同一人（串台）",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N012",
+      "scenario": "同一台次另一次住院的归档影像被取到，序列 PatientID 与台次不一致",
+      "probe": "lost:R1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R1"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R1"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R1 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N026",
+      "scenario": "术者班次交接，助手在系统里替主刀点了确认",
+      "probe": "lost:R3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R3"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R3"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R3 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N027",
+      "scenario": "确认时选错了台次人：系统把方案挂到了同组另一台术者名下",
+      "probe": "lost:R3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R3"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R3"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R3 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N028",
+      "scenario": "方案由进修医师确认，主刀医师工号填的是带空格的大小写变体",
+      "probe": "lost:R3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R3"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R3"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R3 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N029",
+      "scenario": "确认环节只带了床号作为第二种身份标识",
+      "probe": "lost:R5",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R5"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R5"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R5 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N030",
+      "scenario": "确认时未携带第二种身份标识，只有工号",
+      "probe": "lost:R5",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R5"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R5"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "SECOND_IDENTITY_MISSING"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R5 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N031",
+      "scenario": "台次记录里住院号为空，只剩床号，绑定主键不成立",
+      "probe": "lost:R5",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R5"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R5"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "BINDING_KEY_INVALID"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R5 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N032",
+      "scenario": "方案卡导出时把患者姓名一并带出，未经显式勾选也未记审计",
+      "probe": "lost:R7",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R7"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R7"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R7"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R7 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N033",
+      "scenario": "导出请求里塞进了住院号字段，走的是内部模板而非默认脱敏模板",
+      "probe": "lost:R7",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R7"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R7"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R7"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R7 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N016",
+      "scenario": "同台次同版本重复提交：网络抖动后术者又点了一次确认",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N017",
+      "scenario": "两个版本的方案写回请求撞在同一幂等键上，版本号被请求体随意改写",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N018",
+      "scenario": "队列重投时把幂等键丢了，用空键再次写回同一台次同一版本",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "IDEMPOTENCY_KEY_MISSING"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N019",
+      "scenario": "台次已有第 1 版方案，术者直接提交第 3 版",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N020",
+      "scenario": "台次从 11-24 改到 11-26，术者拿改期前的旧方案直接提交",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "STALE_PLAN_VERSION"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N021",
+      "scenario": "上一版方案已撤销，术者又以同一版本号提交一次",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（撤销 = 提交更高版本，不物理删除·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N022",
+      "scenario": "台次已撤销到第 2 版，术者想跳过第 3 版直接提交第 4 版",
+      "probe": "lost:R9",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "pass",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [],
+      "missing_rules": [
+        "R9"
+      ],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "人工标注期望 reject，判定内核判 pass：期望命中的规则 R9 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N036",
+      "scenario": "手术医嘱已开，但术前影像方案尚未确认，护士长在核对时发现",
+      "probe": "lost:R4",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "R4_SURGERY_ORDER_BEFORE_CONFIRM"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N037",
+      "scenario": "方案卡导出时只放了术者与器械两个签名位，巡回护士签名位缺失",
+      "probe": "lost:R6",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "R6_SIGNATURE_SLOT_MISSING"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十一、手术安全核查制度第 3 条",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N013",
+      "scenario": "同一台次两条长度测量，第一条按毫米、第二条按厘米填写",
+      "probe": "lost:U1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 degrade，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N014",
+      "scenario": "术者从旧版 PPT 抄了一条厘米值混入本次毫米值方案",
+      "probe": "lost:U1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 degrade，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N015",
+      "scenario": "方案里既有毫米值又有厘米值，术者已确认但未说明基准",
+      "probe": "lost:U1",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 degrade，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N034",
+      "scenario": "归档服务不可达，术者点开台次时归档检索超时",
+      "probe": "lost:E4",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "ARCHIVE_UNREACHABLE"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §6 失败模式与降级（归档不可达须显式降级·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 degrade，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N035",
+      "scenario": "归档返回 401 未授权，测量记录里还带着上一台次的引用",
+      "probe": "lost:E5",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "ARCHIVE_UNREACHABLE"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §6 失败模式与降级（归档 401 须显式降级·经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 degrade，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N023",
+      "scenario": "关节外科台次误套了骨一科的肩关节入路模板",
+      "probe": "lost:E3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N024",
+      "scenario": "脊柱外科台次被套上骨科的股骨颈模板，视口里显示的是不相干的序列",
+      "probe": "lost:E3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N025",
+      "scenario": "台次未配置任何入路模板，术者在默认单视口里量测",
+      "probe": "lost:E3",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-N038",
+      "scenario": "术者量的是第 12 层，条目上的层号却写成了 17，与实例号不符",
+      "probe": "lost:E6",
+      "kind": "should_reject_but_passed",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "pass",
+      "expected_rules": [],
+      "fired_rules": [],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "FRAME_MISMATCH"
+      ],
+      "matched_warnings": [],
+      "expected_basis": "工程不变量 · spec.md §2.3 层号与实例号交叉校验（经验推断）",
+      "produced_basis": [],
+      "attributed_rules": [],
+      "attribution_reason": "人工标注期望 warn，判定内核判 pass：期望命中的规则 （无） 没有触发——判据在该触发时没触发",
+      "fix_hint": "add_negative_samples",
+      "detail": "条目齐备、绑定可解、无拒判无提示：允许写回排台系统"
+    },
+    {
+      "case_id": "GOLD-P001",
+      "scenario": "骨一科主刀医师术前一日量左肩关节病灶长径，取自 CT 冠状位重建第 12 层，术者本人确认后提交",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P002",
+      "scenario": "骨二科主刀医师量右股骨颈病灶 ROI 长短径，CT 定位序列第 8 层",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P003",
+      "scenario": "关节外科主刀医师量胫骨入钉角，双向工具取两组点，MRI 矢状位第 15 层",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P004",
+      "scenario": "脊柱外科主刀医师量椎体病灶长度，取自 CT 序列但该测量未记录层号",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P005",
+      "scenario": "骨一科主刀医师量右肱骨近端骨折线长度，DR 平片无层号概念",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P006",
+      "scenario": "骨二科台次手术级别三级，院内手术分级授权目录尚未配置",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十二、手术分级管理制度第 2 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P007",
+      "scenario": "脊柱外科四级台次，院内手术分级授权目录未配置",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十二、手术分级管理制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P008",
+      "scenario": "骨一科急诊股骨颈骨折行急诊复位内固定，术者到场",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P009",
+      "scenario": "骨二科右膝二级台次，导出方案卡时只勾选 UID 与测值，不含姓名住院号",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P010",
+      "scenario": "关节外科左肩四级台次，术者显式勾选导出患者明细并已记入审计",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P011",
+      "scenario": "骨一科左肩台次由 11-24 改期到 11-26，术者按新排台时间重新量测后提交第二版",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P012",
+      "scenario": "骨二科右股骨颈台次已有一版方案，术者在第二版追加一条长度测量",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P013",
+      "scenario": "关节外科左膝台次前一版已撤销，术者提交更高版本重新生效",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P014",
+      "scenario": "脊柱外科腰椎台次方案卡导出，三方签名字段位齐备",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十一、手术安全核查制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P015",
+      "scenario": "骨一科右肩台次术者用箭头工具标注入路方向",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P016",
+      "scenario": "骨二科左股骨颈二级台次，DR 影像量骨折线 ROI 短径",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P017",
+      "scenario": "关节外科右膝四级台次，同一序列上连做三条长度测量",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P018",
+      "scenario": "脊柱外科颈椎台次，跨两个序列分别量长度与夹角",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P019",
+      "scenario": "骨一科左髋台次，一条实例级测量与一条序列级测量并存",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P020",
+      "scenario": "骨二科右肩二级台次，单条长度测量，术者确认",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P021",
+      "scenario": "关节外科左手三级台次，量截骨面长度",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P022",
+      "scenario": "脊柱外科胸椎三级台次，量椎弓根间距",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P023",
+      "scenario": "骨一科右股骨颈台次，术前讨论已完成但手术医嘱尚未开具",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P024",
+      "scenario": "骨二科左膝二级台次，方案卡导出仅含序列引用与参数名",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P025",
+      "scenario": "骨一科腰椎四级台次，量椎体压缩高度",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P026",
+      "scenario": "骨二科右股骨颈三级台次，授权目录已配置且覆盖三级",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十二、手术分级管理制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P027",
+      "scenario": "关节外科左肩三级台次，量盂肱关节间隙，层号与实例号一致",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P028",
+      "scenario": "脊柱外科右髋二级台次，术前讨论由科主任主持并已记入病历",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P029",
+      "scenario": "骨一科左膝三级台次，四种测量工具在同一台次全部使用",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-P030",
+      "scenario": "骨二科右股骨颈三级台次，术者改过一次测量值后提交，revision 为 2",
+      "probe": "widened:R5",
+      "kind": "should_pass_but_rejected",
+      "secondary_kinds": [],
+      "expected_verdict": "pass",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "人工标注期望 pass，判定内核判 reject：命中规则 R5——判据把本该放行的方案拦下或提示了",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N001",
+      "scenario": "术者在新台次上误触发量测但未选中任何序列，测量记录里既无序列引用也无实例引用",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N002",
+      "scenario": "术者从另一台次的影像上量测后误挂到当前台次，测量记录未带任何影像引用",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N003",
+      "scenario": "术者只留了序列 UID 但序列 UID 为空串，测量实际在视口内完成",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：缺绑定键：既无 reference_series_uid 也无 sop_instance_uid（依据 R1：方案条目必须绑定到具体影像序列或实例）；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N004",
+      "scenario": "测量记录引用的序列 UID 在归档清单中查不到（归档已清理该检查）",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例 SOPInstanceUID 未在归档清单中找到（SOP-104-004）；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N005",
+      "scenario": "术者引用了本次检查之外的旧检查实例，实例 UID 不在归档清单中",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例 SOPInstanceUID 未在归档清单中找到（SOP-105-OLD）；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N006",
+      "scenario": "归档清单里序列 UID 拼写少一位，测量引用的序列因此匹配不上",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N007",
+      "scenario": "测量引用的实例属于 A 序列，但同一测量又标注了 B 序列，两个绑定键互相矛盾",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N008",
+      "scenario": "术者在冠状位视口量的长度，却把序列填成了同次检查的矢状位序列",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例不属于所引序列，绑定键相互矛盾；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N009",
+      "scenario": "归档侧该序列缺 SeriesInstanceUID，整条序列不可调起，测量却引用了它",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N010",
+      "scenario": "归档导出里整条序列都没有 SeriesInstanceUID，术者在前一版已按此序列量过",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "BINDING_UNRESOLVED"
+      ],
+      "matched_warnings": [
+        "BINDING_UNRESOLVED",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BINDING_UNRESOLVED：所引实例所属序列缺 SeriesInstanceUID（归档清单中有 1 条不可调起序列），该序列不可调起；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N011",
+      "scenario": "台次归档 PatientID 与排台取到的 patient_id 不是同一人（串台）",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "matched_warnings": [
+        "PATIENT_MISMATCH",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "PATIENT_MISMATCH：所引序列的归档 PatientID（P0999）与台次身份锚点（P0111 / ZY0111）不是同一人，已转人工指定，不做模糊命中；归档清单里没有该患者的序列；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N012",
+      "scenario": "同一台次另一次住院的归档影像被取到，序列 PatientID 与台次不一致",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R1"
+      ],
+      "fired_rules": [
+        "R1",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "PATIENT_MISMATCH"
+      ],
+      "matched_warnings": [
+        "PATIENT_MISMATCH",
+        "BED_NO_AS_IDENTITY"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R1，实判 R1、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "PATIENT_MISMATCH：所引序列的归档 PatientID（P0112-OLD）与台次身份锚点（P0112 / ZY0112）不是同一人，已转人工指定，不做模糊命中；归档清单里没有该患者的序列；BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：第 1 条既没有序列标识也没有实例标识：方案条目必须绑定到具体影像序列或实例，否则无法追溯这条数出自哪张片子"
+    },
+    {
+      "case_id": "GOLD-N013",
+      "scenario": "同一台次两条长度测量，第一条按毫米、第二条按厘米填写",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5",
+        "U1"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "UNIT_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N014",
+      "scenario": "术者从旧版 PPT 抄了一条厘米值混入本次毫米值方案",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5",
+        "U1"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "UNIT_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N015",
+      "scenario": "方案里既有毫米值又有厘米值，术者已确认但未说明基准",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "degrade",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5",
+        "U1"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "UNIT_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.3（单位口径冲突显式失败·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N016",
+      "scenario": "同台次同版本重复提交：网络抖动后术者又点了一次确认",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；IDEMPOTENCY_CONFLICT：第 1 版此前已提交过（状态 written_back），同台次同版本重复提交不得产生第二份方案"
+    },
+    {
+      "case_id": "GOLD-N017",
+      "scenario": "两个版本的方案写回请求撞在同一幂等键上，版本号被请求体随意改写",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：幂等键必须由台次与版本共同决定，应为「plan/C-20261125-117/2」，收到的是「plan/C-20261125-117/1」：同一把幂等键只能对应一份方案，键对不上说明提交串了台次或版本；IDEMPOTENCY_CONFLICT：幂等键「plan/C-20261125-117/1」与本次台次 / 版本对不上（应为「plan/C-20261125-117/2」）：同一把键只能对应一份方案，键对不上说明提交串了台次或版本"
+    },
+    {
+      "case_id": "GOLD-N018",
+      "scenario": "队列重投时把幂等键丢了，用空键再次写回同一台次同一版本",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "IDEMPOTENCY_KEY_MISSING"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "IDEMPOTENCY_KEY_MISSING"
+      ],
+      "expected_basis": "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；IDEMPOTENCY_KEY_MISSING：请求没带幂等键：空幂等键等于没有幂等保证，重投会产生第二份方案，键须由台次与版本重算"
+    },
+    {
+      "case_id": "GOLD-N019",
+      "scenario": "台次已有第 1 版方案，术者直接提交第 3 版",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "VERSION_GAP"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；VERSION_GAP：本次提交第 3 版，但版本链上下一可用版本号是第 2 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    },
+    {
+      "case_id": "GOLD-N020",
+      "scenario": "台次从 11-24 改到 11-26，术者拿改期前的旧方案直接提交",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "STALE_PLAN_VERSION"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "STALE_PLAN_VERSION"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；STALE_PLAN_VERSION：方案量的是改期前的排台（方案排台时间 2026-11-24T08:00:00+08:00，台次当前排台时间 2026-11-26T08:00:00+08:00）：属过期版本，须按新排台重新核对后提交"
+    },
+    {
+      "case_id": "GOLD-N021",
+      "scenario": "上一版方案已撤销，术者又以同一版本号提交一次",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（撤销 = 提交更高版本，不物理删除·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；IDEMPOTENCY_CONFLICT：第 1 版已被撤销，本次同版本重提会复活已撤销的键：撤销后须以更高版本重新生效"
+    },
+    {
+      "case_id": "GOLD-N022",
+      "scenario": "台次已撤销到第 2 版，术者想跳过第 3 版直接提交第 4 版",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R5",
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "VERSION_GAP"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R9，实判 R5、R9；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；VERSION_GAP：本次提交第 4 版，但版本链上下一可用版本号是第 3 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    },
+    {
+      "case_id": "GOLD-N023",
+      "scenario": "关节外科台次误套了骨一科的肩关节入路模板",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "E3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "TEMPLATE_MISMATCH"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N024",
+      "scenario": "脊柱外科台次被套上骨科的股骨颈模板，视口里显示的是不相干的序列",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "E3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "TEMPLATE_MISMATCH"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N025",
+      "scenario": "台次未配置任何入路模板，术者在默认单视口里量测",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "E3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "TEMPLATE_MISMATCH"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "TEMPLATE_MISMATCH"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.1 部位与科室驱动模板选择（经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N026",
+      "scenario": "术者班次交接，助手在系统里替主刀点了确认",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [
+        "R3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R3，实判 R3、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：确认人「S2001」与本台次术者「S1003」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「S2001」与本台次术者「S1003」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N027",
+      "scenario": "确认时选错了台次人：系统把方案挂到了同组另一台术者名下",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [
+        "R3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R3，实判 R3、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：确认人「S1005」与本台次术者「S1002」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「S1005」与本台次术者「S1002」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N028",
+      "scenario": "方案由进修医师确认，主刀医师工号填的是带空格的大小写变体",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R3"
+      ],
+      "fired_rules": [
+        "R3",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "CONFIRM_NOT_SURGEON"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R3，实判 R3、R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；：确认人「s1004」与本台次术者「S1004」不是同一人：方案须由术者本人确认；CONFIRM_NOT_SURGEON：确认人「s1004」与本台次术者「S1004」不是同一人：方案须由术者本人确认"
+    },
+    {
+      "case_id": "GOLD-N032",
+      "scenario": "方案卡导出时把患者姓名一并带出，未经显式勾选也未记审计",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R7"
+      ],
+      "fired_rules": [
+        "R5",
+        "R7"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R7，实判 R5、R7；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；EXPORT_IDENTIFIABLE_FIELDS：本次导出含患者可识别明细字段 「patient_name」，且未显式勾选并记审计：患者诊疗信息使用须遵循合法、依规、正当、必要"
+    },
+    {
+      "case_id": "GOLD-N033",
+      "scenario": "导出请求里塞进了住院号字段，走的是内部模板而非默认脱敏模板",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R7"
+      ],
+      "fired_rules": [
+        "R5",
+        "R7"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "EXPORT_IDENTIFIABLE_FIELDS"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 R7，实判 R5、R7；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识；EXPORT_IDENTIFIABLE_FIELDS：本次导出含患者可识别明细字段 「patient_id」，且未显式勾选并记审计：患者诊疗信息使用须遵循合法、依规、正当、必要"
+    },
+    {
+      "case_id": "GOLD-N036",
+      "scenario": "手术医嘱已开，但术前影像方案尚未确认，护士长在核对时发现",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R4",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "R4_SURGERY_ORDER_BEFORE_CONFIRM"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "R4_SURGERY_ORDER_BEFORE_CONFIRM"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N037",
+      "scenario": "方案卡导出时只放了术者与器械两个签名位，巡回护士签名位缺失",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "R5",
+        "R6"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "R6_SIGNATURE_SLOT_MISSING"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "R6_SIGNATURE_SLOT_MISSING"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十一、手术安全核查制度第 3 条",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N038",
+      "scenario": "术者量的是第 12 层，条目上的层号却写成了 17，与实例号不符",
+      "probe": "widened:R5",
+      "kind": "criterion_direction_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "warn",
+      "verdict": "reject",
+      "expected_rules": [],
+      "fired_rules": [
+        "E6",
+        "R5"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [
+        "R5"
+      ],
+      "expected_warnings": [
+        "FRAME_MISMATCH"
+      ],
+      "matched_warnings": [
+        "BED_NO_AS_IDENTITY",
+        "FRAME_MISMATCH"
+      ],
+      "expected_basis": "工程不变量 · spec.md §2.3 层号与实例号交叉校验（经验推断）",
+      "produced_basis": [
+        "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+      ],
+      "attributed_rules": [
+        "R5"
+      ],
+      "attribution_reason": "规则集合与人工标注不一致：期望 （无），实判 R5；不该触发却触发：R5",
+      "fix_hint": "adjust_criterion",
+      "detail": "BED_NO_AS_IDENTITY：床号「BED-探针补位」不作绑定键：床号会随转科变化，严禁作为身份查对的标识"
+    },
+    {
+      "case_id": "GOLD-N019",
+      "scenario": "台次已有第 1 版方案，术者直接提交第 3 版",
+      "probe": "routing:R9",
+      "kind": "basis_pointer_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [
+        "VERSION_GAP"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "判定档一致（reject），但依据指针没落在人工标注的那一条：期望「工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）」，产出「工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）」",
+      "fix_hint": "adjust_routing",
+      "detail": "VERSION_GAP：本次提交第 3 版，但版本链上下一可用版本号是第 2 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    },
+    {
+      "case_id": "GOLD-N020",
+      "scenario": "台次从 11-24 改到 11-26，术者拿改期前的旧方案直接提交",
+      "probe": "routing:R9",
+      "kind": "basis_pointer_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "STALE_PLAN_VERSION"
+      ],
+      "matched_warnings": [
+        "STALE_PLAN_VERSION"
+      ],
+      "expected_basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条",
+      "produced_basis": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "判定档一致（reject），但依据指针没落在人工标注的那一条：期望「domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 3 条」，产出「工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）」",
+      "fix_hint": "adjust_routing",
+      "detail": "STALE_PLAN_VERSION：方案量的是改期前的排台（方案排台时间 2026-11-24T08:00:00+08:00，台次当前排台时间 2026-11-26T08:00:00+08:00）：属过期版本，须按新排台重新核对后提交"
+    },
+    {
+      "case_id": "GOLD-N021",
+      "scenario": "上一版方案已撤销，术者又以同一版本号提交一次",
+      "probe": "routing:R9",
+      "kind": "basis_pointer_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "matched_warnings": [
+        "IDEMPOTENCY_CONFLICT"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（撤销 = 提交更高版本，不物理删除·经验推断）",
+      "produced_basis": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "判定档一致（reject），但依据指针没落在人工标注的那一条：期望「工程不变量 · spec.md §6 版本链（撤销 = 提交更高版本，不物理删除·经验推断）」，产出「工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）」",
+      "fix_hint": "adjust_routing",
+      "detail": "IDEMPOTENCY_CONFLICT：第 1 版已被撤销，本次同版本重提会复活已撤销的键：撤销后须以更高版本重新生效"
+    },
+    {
+      "case_id": "GOLD-N022",
+      "scenario": "台次已撤销到第 2 版，术者想跳过第 3 版直接提交第 4 版",
+      "probe": "routing:R9",
+      "kind": "basis_pointer_wrong",
+      "secondary_kinds": [],
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "expected_rules": [
+        "R9"
+      ],
+      "fired_rules": [
+        "R9"
+      ],
+      "missing_rules": [],
+      "spurious_rules": [],
+      "expected_warnings": [
+        "VERSION_GAP"
+      ],
+      "matched_warnings": [
+        "VERSION_GAP"
+      ],
+      "expected_basis": "工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）",
+      "produced_basis": [
+        "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+      ],
+      "attributed_rules": [
+        "R9"
+      ],
+      "attribution_reason": "判定档一致（reject），但依据指针没落在人工标注的那一条：期望「工程不变量 · spec.md §6 版本链（版本号必须连续递增且不重复·经验推断）」，产出「工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）」",
+      "fix_hint": "adjust_routing",
+      "detail": "VERSION_GAP：本次提交第 4 版，但版本链上下一可用版本号是第 3 版：跳号会让「这一版是从哪一版改出来的」这条链断掉，须补齐中间版本"
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "lost:R1",
+      "rule_id": "R1",
+      "kind": "criterion_lost",
+      "title": "R1 判据失效：条目绑定校验没实现",
+      "scenario": "绑到哪张片子说不清，方案照样放行——写回后无法回溯是哪条影像",
+      "flipped": 12,
+      "mismatch_count": 12,
+      "precision": 0.7142857142857143,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N001",
+        "GOLD-N002",
+        "GOLD-N003",
+        "GOLD-N004",
+        "GOLD-N005"
+      ]
+    },
+    {
+      "probe_id": "lost:R3",
+      "rule_id": "R3",
+      "kind": "criterion_lost",
+      "title": "R3 判据失效：术者本人确认没校验",
+      "scenario": "代确认、他人确认的方案被挂回台次，责任落不到人",
+      "flipped": 3,
+      "mismatch_count": 3,
+      "precision": 0.9090909090909091,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N026",
+        "GOLD-N027",
+        "GOLD-N028"
+      ]
+    },
+    {
+      "probe_id": "lost:R5",
+      "rule_id": "R5",
+      "kind": "criterion_lost",
+      "title": "R5 判据失效：身份查对没校验",
+      "scenario": "缺第二标识、夹带床号的方案被放行",
+      "flipped": 3,
+      "mismatch_count": 3,
+      "precision": 0.9090909090909091,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N029",
+        "GOLD-N030",
+        "GOLD-N031"
+      ]
+    },
+    {
+      "probe_id": "lost:R7",
+      "rule_id": "R7",
+      "kind": "criterion_lost",
+      "title": "R7 判据失效：导出字段白名单没校验",
+      "scenario": "写回体夹带患者可识别明细，导出侧不拦",
+      "flipped": 2,
+      "mismatch_count": 2,
+      "precision": 0.9375,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N032",
+        "GOLD-N033"
+      ]
+    },
+    {
+      "probe_id": "lost:R9",
+      "rule_id": "R9",
+      "kind": "criterion_lost",
+      "title": "R9 判据失效：幂等键与版本链没校验",
+      "scenario": "同一台次同一版本重复提交产生第二份方案",
+      "flipped": 7,
+      "mismatch_count": 7,
+      "precision": 0.8108108108108109,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N016",
+        "GOLD-N017",
+        "GOLD-N018",
+        "GOLD-N019",
+        "GOLD-N020"
+      ]
+    },
+    {
+      "probe_id": "lost:R2",
+      "rule_id": "R2",
+      "kind": "criterion_lost",
+      "title": "R2 提示失效：术前讨论结论回写契约没校验",
+      "scenario": "讨论结论没记入病历，方案却显示「可写回」",
+      "flipped": 0,
+      "mismatch_count": 0,
+      "precision": 1,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": []
+    },
+    {
+      "probe_id": "lost:R4",
+      "rule_id": "R4",
+      "kind": "criterion_lost",
+      "title": "R4 提示失效：手术医嘱与方案确认的次序没比对",
+      "scenario": "未确认就开手术医嘱，界面不提示",
+      "flipped": 1,
+      "mismatch_count": 1,
+      "precision": 0.967741935483871,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N036"
+      ]
+    },
+    {
+      "probe_id": "lost:R6",
+      "rule_id": "R6",
+      "kind": "criterion_lost",
+      "title": "R6 提示失效：方案卡三方签名字段位没校验",
+      "scenario": "方案卡导出缺签字位，器械岗无从核对",
+      "flipped": 1,
+      "mismatch_count": 1,
+      "precision": 0.967741935483871,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N037"
+      ]
+    },
+    {
+      "probe_id": "lost:R8",
+      "rule_id": "R8",
+      "kind": "criterion_lost",
+      "title": "R8 提示失效：手术分级授权目录没比对",
+      "scenario": "超授权级别的手术不被提示",
+      "flipped": 0,
+      "mismatch_count": 0,
+      "precision": 1,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": []
+    },
+    {
+      "probe_id": "lost:U1",
+      "rule_id": "U1",
+      "kind": "criterion_lost",
+      "title": "U1 降级失效：单位口径冲突没判",
+      "scenario": "mm 与 cm 混用的测值被当成同一口径写进方案",
+      "flipped": 3,
+      "mismatch_count": 3,
+      "precision": 0.9090909090909091,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N013",
+        "GOLD-N014",
+        "GOLD-N015"
+      ]
+    },
+    {
+      "probe_id": "lost:E4",
+      "rule_id": "E4",
+      "kind": "criterion_lost",
+      "title": "E4 降级失效：归档不可达没降级",
+      "scenario": "归档挂掉时把「没有片子」当成「片子没问题」",
+      "flipped": 1,
+      "mismatch_count": 1,
+      "precision": 0.967741935483871,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N034"
+      ]
+    },
+    {
+      "probe_id": "lost:E5",
+      "rule_id": "E5",
+      "kind": "criterion_lost",
+      "title": "E5 降级失效：归档授权失效没降级",
+      "scenario": "归档 401 被当成「本次住院没有可调起的影像」",
+      "flipped": 1,
+      "mismatch_count": 1,
+      "precision": 0.967741935483871,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N035"
+      ]
+    },
+    {
+      "probe_id": "lost:E3",
+      "rule_id": "E3",
+      "kind": "criterion_lost",
+      "title": "E3 提示失效：入路模板不适用没标注",
+      "scenario": "部位不匹配的台次照样按默认排版出方案",
+      "flipped": 3,
+      "mismatch_count": 3,
+      "precision": 0.9090909090909091,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N023",
+        "GOLD-N024",
+        "GOLD-N025"
+      ]
+    },
+    {
+      "probe_id": "lost:E6",
+      "rule_id": "E6",
+      "kind": "criterion_lost",
+      "title": "E6 提示失效：层号与切片数没交叉校验",
+      "scenario": "层号越界的条目被当成有效证据",
+      "flipped": 1,
+      "mismatch_count": 1,
+      "precision": 0.967741935483871,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N038"
+      ]
+    },
+    {
+      "probe_id": "widened:R5",
+      "rule_id": "R5",
+      "kind": "criterion_widened",
+      "title": "R5 判据过宽：把「记录里带了床号」写成「须按床号查对」",
+      "scenario": "现场把 R5 写宽成「台次带床号即须按床号核验」，正常台次因带了床号被整批拦下；这条探针给所有台次补一个床号，复现该回归。",
+      "flipped": 39,
+      "mismatch_count": 63,
+      "precision": 0,
+      "recall": 0,
+      "rejection_rate": 1,
+      "sample_case_ids": [
+        "GOLD-P001",
+        "GOLD-P002",
+        "GOLD-P003",
+        "GOLD-P004",
+        "GOLD-P005"
+      ]
+    },
+    {
+      "probe_id": "routing:R9",
+      "rule_id": "R9",
+      "kind": "routing_flattened",
+      "title": "R9 依据分流回归：版本链各子情形统一挂 R9 一条依据",
+      "scenario": "版本链的五个子情形本来各挂各的依据（E1 版本链完整性 / E2 幂等键 / E4 改期后过期版本 / R9 本身），改写后一律挂 R9——判定档与命中规则都没变，依据却指错了条款，内审调阅时说不清是哪一类问题。",
+      "flipped": 0,
+      "mismatch_count": 4,
+      "precision": 1,
+      "recall": 1,
+      "rejection_rate": 0,
+      "sample_case_ids": [
+        "GOLD-N019",
+        "GOLD-N020",
+        "GOLD-N021",
+        "GOLD-N022"
+      ]
+    }
+  ],
+  "rule_code_digest": {
+    "server/src/rules/engine.ts": "3669ae62a36647550b85865e5c57e785c5225ed98a3f0f596b98c221eeb103c7",
+    "server/src/rules/hints.ts": "74a24c3815af654626f4ba4c610085fdfb7a5411d5fbbda6256afd564d15def5",
+    "server/src/rules/basis.ts": "fdf2960ca17020109d7f4f00ae7dc9231eae1e40579fef92d0e1e61a64a8d78b",
+    "server/src/rules/evaluate.ts": "d86dae89d10d30d29ed8091fc8dea0c5e6e5ecd0e899efdcf61659cff9acf7a2",
+    "server/src/rules/attribution.ts": "fe524927a1e9a7d02097e32db68d49f6542a52dd2f996dfd24094d916f551662",
+    "server/src/rules/probes.ts": "539fcf3f263ae8f57aeeecf07df33c379f181c6e1766be1c43c35ca2edf9afc1",
+    "server/src/domain/binding.ts": "28b5c37e0f35cc639f50ec0544f4cd2163e8373f3f955b918c11f6e2ce0d9bc2",
+    "server/src/domain/ruleBasis.ts": "d061f97a3342bcfca9def8b67f51b80ca0c8b3a024016adc3474378ae06d22b1"
+  },
+  "rule_code_unchanged_by_attribution": true
+}

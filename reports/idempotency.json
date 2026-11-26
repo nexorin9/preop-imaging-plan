@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-11-24T21:40:06.022Z",
+  "database": "./data/idempotency-demo.db",
+  "case_id": "TK20261124001",
+  "first_attempt": {
+    "duplicate": false,
+    "plan_version": 1,
+    "idempotency_key": "plan/TK20261124001/1",
+    "status": "draft",
+    "status_label": "草稿",
+    "entry_count": 7,
+    "created_by": "D0017",
+    "created_at": "2026-11-24T09:00:00+08:00"
+  },
+  "replay_attempt": {
+    "duplicate": true,
+    "plan_version": 1,
+    "idempotency_key": "plan/TK20261124001/1",
+    "first_result": {
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "idempotency_key": "plan/TK20261124001/1",
+      "status": "draft",
+      "status_label": "草稿",
+      "receipt_code": null,
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "created_by": "D0017",
+      "created_at": "2026-11-24T09:00:00+08:00",
+      "entry_count": 7
+    }
+  },
+  "ledger": [
+    {
+      "idempotency_key": "plan/TK20261124001/1",
+      "plan_version": 1,
+      "claim_state": "completed",
+      "submission_count": 2,
+      "first_seen_at": "2026-11-24T09:00:00+08:00",
+      "last_seen_at": "2026-11-24T09:05:00+08:00",
+      "receipt_code": null,
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "first_result": {
+        "case_id": "TK20261124001",
+        "plan_version": 1,
+        "idempotency_key": "plan/TK20261124001/1",
+        "status": "draft",
+        "status_label": "草稿",
+        "receipt_code": null,
+        "confirmed_by": null,
+        "confirmed_at": null,
+        "created_by": "D0017",
+        "created_at": "2026-11-24T09:00:00+08:00",
+        "entry_count": 7
+      }
+    }
+  ],
+  "checks": {
+    "plan_versions_on_case": 1,
+    "plan_entries_on_case": 7,
+    "ledger_rows_on_case": 1,
+    "replay_is_duplicate": true,
+    "only_one_plan": true
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-11-26T07:29:40.195Z",
+  "scope": "取数适配层 · 只读 SQL 视图（HIS / 手麻 v_or_case）",
+  "range": {
+    "from": "2026-11-25T00:00:00+08:00",
+    "to": "2026-11-25T23:59:59+08:00"
+  },
+  "source": "his_sql_view",
+  "source_label": "HIS / 手麻只读视图",
+  "source_restricted": false,
+  "restriction": null,
+  "diagnostics": {
+    "view": "v_or_case",
+    "view_columns": [
+      "台次号",
+      "住院号",
+      "患者标识",
+      "手术科室",
+      "手术级别",
+      "手术部位",
+      "排台时间",
+      "术者代码",
+      "术者姓名",
+      "台次状态"
+    ],
+    "column_mapping": [
+      {
+        "column": "台次号",
+        "field": "case_id"
+      },
+      {
+        "column": "住院号",
+        "field": "encounter_no"
+      },
+      {
+        "column": "患者标识",
+        "field": "patient_id"
+      },
+      {
+        "column": "手术科室",
+        "field": "dept_code"
+      },
+      {
+        "column": "手术级别",
+        "field": "operation_level"
+      },
+      {
+        "column": "手术部位",
+        "field": "body_part"
+      },
+      {
+        "column": "排台时间",
+        "field": "scheduled_at"
+      },
+      {
+        "column": "术者代码",
+        "field": "surgeon_code"
+      },
+      {
+        "column": "术者姓名",
+        "field": "surgeon_name"
+      },
+      {
+        "column": "台次状态",
+        "field": "status"
+      }
+    ],
+    "unmapped_columns": [],
+    "missing_fields": [
+      "patient_name"
+    ],
+    "unknown_dimensions": [],
+    "statement": "SELECT `台次号`, `住院号`, `患者标识`, `手术科室`, `手术级别`, `手术部位`, `排台时间`, `术者代码`, `术者姓名`, `台次状态` FROM `v_or_case` WHERE `排台时间` >= '2026-11-25 00:00:00' AND `排台时间` < '2026-11-25 23:59:59'",
+    "filter_mode": "sql_window",
+    "charset": "utf8mb4",
+    "server_version": null,
+    "raw_row_count": 1,
+    "case_count": 1,
+    "degraded_count": 0
+  },
+  "cases": [
+    {
+      "case_id": "TK20261125001",
+      "encounter_no": "ZY20261125001",
+      "patient_id": "P000123",
+      "dept_code": "ORTHO",
+      "operation_level": "3",
+      "body_part": "FEMUR_NECK",
+      "scheduled_at": "2026-11-25T08:30:00+08:00",
+      "surgeon_code": "D0017",
+      "surgeon_name": "张一鸣",
+      "status": "scheduled"
+    }
+  ],
+  "degraded": [],
+  "missing_columns": [
+    "patient_name"
+  ],
+  "source_columns": [
+    "台次号",
+    "住院号",
+    "患者标识",
+    "手术科室",
+    "手术级别",
+    "手术部位",
+    "排台时间",
+    "术者代码",
+    "术者姓名",
+    "台次状态"
+  ]
+}

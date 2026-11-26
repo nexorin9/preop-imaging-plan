@@ -1,0 +1,299 @@
+{
+  "generated_at": "2026-11-25T08:54:08.467Z",
+  "scope": "取数适配层 · 别名表与统一归一化管线（三个具体适配器共用）",
+  "alias_table": [
+    {
+      "field": "case_id",
+      "aliases": [
+        "case_id",
+        "caseId",
+        "caseID",
+        "台次号",
+        "手术台次号",
+        "排台号",
+        "排台台次号",
+        "手术台次"
+      ]
+    },
+    {
+      "field": "encounter_no",
+      "aliases": [
+        "encounter_no",
+        "encounterNo",
+        "encounter_id",
+        "住院号",
+        "就诊号",
+        "住院流水号",
+        "病例号"
+      ]
+    },
+    {
+      "field": "patient_id",
+      "aliases": [
+        "patient_id",
+        "patientId",
+        "患者标识",
+        "患者ID",
+        "患者标识号",
+        "住院标识"
+      ]
+    },
+    {
+      "field": "dept_code",
+      "aliases": [
+        "dept_code",
+        "deptCode",
+        "科室编码",
+        "科室代码",
+        "手术科室",
+        "科室"
+      ]
+    },
+    {
+      "field": "operation_level",
+      "aliases": [
+        "operation_level",
+        "operationLevel",
+        "手术级别",
+        "手术等级",
+        "台级别",
+        "级别"
+      ]
+    },
+    {
+      "field": "body_part",
+      "aliases": [
+        "body_part",
+        "bodyPart",
+        "operative_site",
+        "手术部位",
+        "部位编码",
+        "手术部位编码",
+        "部位"
+      ]
+    },
+    {
+      "field": "scheduled_at",
+      "aliases": [
+        "scheduled_at",
+        "scheduledAt",
+        "operation_time",
+        "排台时间",
+        "计划手术时间",
+        "手术时间",
+        "台次时间"
+      ]
+    },
+    {
+      "field": "surgeon_code",
+      "aliases": [
+        "surgeon_code",
+        "surgeonCode",
+        "术者代码",
+        "术者工号",
+        "主刀医师工号",
+        "主刀代码",
+        "术者编码"
+      ]
+    },
+    {
+      "field": "surgeon_name",
+      "aliases": [
+        "surgeon_name",
+        "surgeonName",
+        "术者姓名",
+        "主刀医师",
+        "术者",
+        "手术医师"
+      ]
+    },
+    {
+      "field": "patient_name",
+      "aliases": [
+        "patient_name",
+        "patientName",
+        "患者姓名",
+        "患者名称",
+        "姓名"
+      ]
+    },
+    {
+      "field": "status",
+      "aliases": [
+        "status",
+        "case_status",
+        "caseStatus",
+        "台次状态",
+        "排台状态",
+        "手术状态",
+        "状态"
+      ]
+    }
+  ],
+  "field_policy": {
+    "critical": [
+      "case_id",
+      "encounter_no",
+      "scheduled_at",
+      "status"
+    ],
+    "required": [
+      "case_id",
+      "encounter_no",
+      "patient_id",
+      "dept_code",
+      "operation_level",
+      "body_part",
+      "scheduled_at",
+      "surgeon_code",
+      "surgeon_name",
+      "status"
+    ],
+    "optional": [
+      "patient_name"
+    ]
+  },
+  "normalized": {
+    "source_columns": [
+      "台次号",
+      "住院号",
+      "患者标识",
+      "手术科室",
+      "手术级别",
+      "手术部位",
+      "排台时间",
+      "术者代码",
+      "术者姓名",
+      "患者姓名",
+      "台次状态"
+    ],
+    "missing_columns": [],
+    "cases": [
+      {
+        "case_id": "TK-DEMO-001",
+        "encounter_no": "ZY-DEMO-001",
+        "patient_id": "P-DEMO-001",
+        "dept_code": "ORTHO",
+        "operation_level": "IV",
+        "body_part": "L_FEMUR_NECK",
+        "scheduled_at": "2026-11-25T08:30:00+08:00",
+        "surgeon_code": "D-DEMO-01",
+        "surgeon_name": "示例术者甲",
+        "patient_name": "示例患者甲",
+        "status": "scheduled"
+      },
+      {
+        "case_id": "TK-DEMO-002",
+        "encounter_no": "ZY-DEMO-002",
+        "patient_id": "P-DEMO-002",
+        "dept_code": "ORTHO",
+        "operation_level": "III",
+        "body_part": "L_TIBIA_PLATE",
+        "scheduled_at": "2026-11-25T10:00:00+08:00",
+        "surgeon_code": "D-DEMO-02",
+        "surgeon_name": "示例术者乙",
+        "status": "scheduled"
+      },
+      {
+        "case_id": "TK-DEMO-003",
+        "encounter_no": "ZY-DEMO-003",
+        "patient_id": "P-DEMO-003",
+        "dept_code": "SPINE",
+        "operation_level": "III",
+        "body_part": "SPINE_LUMBAR",
+        "scheduled_at": "2026-11-25T13:45:00+08:00",
+        "surgeon_code": "D-DEMO-01",
+        "surgeon_name": "示例术者甲",
+        "patient_name": "示例患者丙",
+        "status": "in_progress"
+      }
+    ],
+    "degraded": [
+      {
+        "row_number": 4,
+        "code": "CASE_ROW_MISSING_FIELD",
+        "reason": "第 4 行缺必填字段：body_part，该行已降级（其余台次照常读入）。",
+        "issues": [
+          {
+            "code": "CASE_ROW_MISSING_FIELD",
+            "field": "body_part",
+            "message": "第 4 行缺必填字段：body_part，该行已降级（其余台次照常读入）。"
+          }
+        ],
+        "values": {
+          "case_id": "TK-DEMO-004",
+          "encounter_no": "ZY-DEMO-004",
+          "patient_id": "P-DEMO-004",
+          "dept_code": "ORTHO",
+          "operation_level": "II",
+          "body_part": null,
+          "scheduled_at": "2026-11-25T14:00:00+08:00",
+          "surgeon_code": "D-DEMO-02",
+          "surgeon_name": "示例术者乙",
+          "patient_name": "示例患者丁",
+          "status": "scheduled"
+        }
+      },
+      {
+        "row_number": 5,
+        "code": "CASE_ROW_BAD_TIME",
+        "reason": "第 5 行的排台时间「下周二上午」解析不出时刻，该行已降级。",
+        "issues": [
+          {
+            "code": "CASE_ROW_BAD_TIME",
+            "field": "scheduled_at",
+            "message": "第 5 行的排台时间「下周二上午」解析不出时刻，该行已降级。"
+          },
+          {
+            "code": "CASE_ROW_MISSING_FIELD",
+            "field": "scheduled_at",
+            "message": "第 5 行缺必填字段：scheduled_at，该行已降级（其余台次照常读入）。"
+          }
+        ],
+        "values": {
+          "case_id": "TK-DEMO-005",
+          "encounter_no": "ZY-DEMO-005",
+          "patient_id": "P-DEMO-005",
+          "dept_code": "ORTHO",
+          "operation_level": "III",
+          "body_part": "R_HUMERUS_SHAFT",
+          "scheduled_at": null,
+          "surgeon_code": "D-DEMO-01",
+          "surgeon_name": "示例术者甲",
+          "patient_name": "示例患者戊",
+          "status": "scheduled"
+        }
+      }
+    ]
+  },
+  "conformance": {
+    "cn_source": "case-rows-cn.json",
+    "en_source": "case-rows-en.json",
+    "compared_fields": [
+      "case_id",
+      "encounter_no",
+      "patient_id",
+      "dept_code",
+      "operation_level",
+      "body_part",
+      "scheduled_at",
+      "surgeon_code",
+      "surgeon_name",
+      "status"
+    ],
+    "cases_compared": 3,
+    "equal": true,
+    "differences": [],
+    "degraded_equal": true
+  },
+  "batch_rejection": {
+    "rejected": true,
+    "code": "CASE_BATCH_REJECTED",
+    "source_name": "case-rows-missing-critical.json",
+    "missing_columns": [
+      "case_id",
+      "scheduled_at"
+    ],
+    "message": "来源「case-rows-missing-critical.json」缺关键列：case_id、scheduled_at，整批拒收（本次读到 0 条台次）。"
+  }
+}

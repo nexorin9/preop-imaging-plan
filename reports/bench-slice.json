@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-11-26T07:24:43.605Z",
+  "case_file": "./tests/samples/case-sample.json",
+  "iterations": 50,
+  "entries_per_run": 7,
+  "median_ms": 0.137,
+  "min_ms": 0.101,
+  "max_ms": 7.157,
+  "node_version": "v26.4.0",
+  "note": "竖切链路（读样例 → 解析归档元数据 → 几何测量 → 方案条目 → CSV 序列化）的人工基线口径待 T52 采集实测"
+}

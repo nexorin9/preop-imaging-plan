@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-11-24T16:49:36.992Z",
+  "generator": "scripts/gen-dataset.ts",
+  "scope": "规模压测集（归档实例元数据 + 测量记录）",
+  "seed": 20261124,
+  "params": {
+    "instances": 2000,
+    "measurements": 5000,
+    "series": 80,
+    "dirty_ratio": 0.15,
+    "out": "tests/stress"
+  },
+  "counts": {
+    "series": 80,
+    "cases": 40,
+    "instances": 2000,
+    "measurements": 5000
+  },
+  "instance_shape_distribution": {
+    "flat": 992,
+    "tag": 1008
+  },
+  "instance_dirty_distribution": {
+    "clean": 1687,
+    "empty_value_array": 32,
+    "missing_patient_id": 38,
+    "missing_series_instance_uid": 41,
+    "missing_sop_instance_uid": 33,
+    "multi_value_backslash": 30,
+    "non_numeric_instance_number": 32,
+    "orphan_series_ref": 41,
+    "oversized_description": 30,
+    "rare_char_gb18030": 36
+  },
+  "series_dirty_distribution": {
+    "clean": 69,
+    "rare_char_gb18030": 11
+  },
+  "measurement_dirty_distribution": {
+    "clean": 4226,
+    "duplicate_measurement_id": 68,
+    "empty_unit": 81,
+    "frame_number_out_of_range": 61,
+    "insufficient_points": 63,
+    "missing_binding_key": 63,
+    "missing_frame_number": 100,
+    "null_point": 63,
+    "orphan_sop_uid": 66,
+    "out_of_range_point": 79,
+    "oversized_points": 70,
+    "unit_conflict": 60
+  },
+  "files": [
+    {
+      "path": "dicom/instances.jsonl",
+      "records": 2000,
+      "bytes": 1569017,
+      "sha256": "b93916c021d1e33e5b5a7543215f519b676be1ee85815553982fc72a5ac5cb63"
+    },
+    {
+      "path": "dicom/series.jsonl",
+      "records": 80,
+      "bytes": 1607203,
+      "sha256": "cf43481e5fdaf3b52cd5513f8c177b7d4596ac7a50f4761ff19dc26e1834a7e6"
+    },
+    {
+      "path": "dicom/dataset-manifest.json",
+      "records": 0,
+      "bytes": 1109,
+      "sha256": "b2384dca0017d83e53bb78c3003b5c0f6f2a6c0b8623a35b40d9532a6f450c78"
+    },
+    {
+      "path": "measurements/measurements.jsonl",
+      "records": 5000,
+      "bytes": 2452927,
+      "sha256": "3f7274ba17d98ecf64479ff2c919060e5bd074e50e9ddd3c165ae2703c0f39a9"
+    },
+    {
+      "path": "measurements/dataset-manifest.json",
+      "records": 0,
+      "bytes": 888,
+      "sha256": "6ddc4f65103a4dc3e527a186aaaf7b817c3627a62fab212e2398ee673796e0b4"
+    }
+  ],
+  "dataset_fingerprint": "7ad9d2bf35d9c26a3c60447495f2bd9beec966696e6dc9efca72b13471319cf8",
+  "elapsed_ms": 62.181,
+  "offline": {
+    "requested": true,
+    "guard_installed": true,
+    "probe_blocked": true,
+    "network_attempts": 0
+  },
+  "node_version": "v26.4.0",
+  "note": "dataset_fingerprint 相同即数据集逐字节可复现（同种子两次运行 sha256 一致）；elapsed_ms 为本次测量值，会有抖动；本目录只用于性能与鲁棒性，结论不得计入 precision / recall"
+}

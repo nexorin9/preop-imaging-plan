@@ -1,0 +1,136 @@
+{
+  "mode": "live",
+  "source_file": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_082_20261124_211606/preop-imaging-plan/tests/samples/plan-sample.json",
+  "case_id": "TK20261124001",
+  "encounter_no_masked": "Z****01",
+  "plan_version": 1,
+  "status": "pending_confirm",
+  "idempotency_key": "plan/TK20261124001/1",
+  "contract": {
+    "body_fields": [
+      "case_id",
+      "encounter_no",
+      "plan_version",
+      "status",
+      "entries",
+      "confirmed_by",
+      "confirmed_at"
+    ],
+    "entry_fields": [
+      "param_name",
+      "value",
+      "unit",
+      "series_instance_uid",
+      "sop_instance_uid",
+      "frame_number",
+      "granularity"
+    ],
+    "entry_count": 3
+  },
+  "rules": {
+    "writable": true,
+    "message": "五条硬拒判全过（方案条目必须绑定到具体影像序列或实例——否则这条数出自哪张片子说不清 · 方案须由术者本人确认——代确认的方案不挂回排台 · 至少两种身份查对方式，且不得以床号作标识 · 患者诊疗信息使用遵循合法依规正当必要——写回体不夹带患者可识别明细 · 同台次同版本重复提交不得产生第二份方案（工程不变量 · 经验推断）），本次可以写回排台系统",
+    "findings": [
+      {
+        "rule_id": "R1",
+        "title": "方案条目必须绑定到具体影像序列或实例",
+        "verdict": "satisfied",
+        "detail": "本版 3 条条目都绑到了序列或实例，可点回归档（本次未提供归档清单，未做 UID 存在性校验）",
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十五、病历管理制度第 4 条"
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "title": "方案须由术者本人确认",
+        "verdict": "satisfied",
+        "detail": "确认人「D0017」与本台次术者一致",
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 八、术前讨论制度第 1 条"
+        ]
+      },
+      {
+        "rule_id": "R5",
+        "title": "至少两种身份查对方式，禁以床号标识",
+        "verdict": "satisfied",
+        "detail": "身份查对齐备：住院号 ZY20261124001 + 患者标识 P0001，未用床号作标识",
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十、查对制度第 2 条"
+        ]
+      },
+      {
+        "rule_id": "R7",
+        "title": "患者诊疗信息使用遵循合法依规正当必要",
+        "verdict": "satisfied",
+        "detail": "写回体字段在排台契约白名单内，未夹带患者可识别明细",
+        "basis": [
+          "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8号 · 十八、信息安全管理制度第 5 条"
+        ]
+      },
+      {
+        "rule_id": "R9",
+        "title": "同台次同版本重复提交不得产生第二份方案",
+        "verdict": "satisfied",
+        "detail": "幂等键「plan/TK20261124001/1」由台次与版本共同决定，本次未提供幂等台账视图，未做重复提交核对",
+        "basis": [
+          "工程不变量 · spec.md §5 R9（无官方条款覆盖·经验推断）"
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:56509/api/v1/surgery-plans",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": "Bearer ****（令牌只从环境变量读，不打印）",
+      "Idempotency-Key": "plan/TK20261124001/1"
+    },
+    "body": {
+      "case_id": "TK20261124001",
+      "encounter_no": "ZY20261124001",
+      "plan_version": 1,
+      "status": "pending_confirm",
+      "entries": [
+        {
+          "param_name": "病灶长径",
+          "value": 88,
+          "unit": "mm",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+          "frame_number": 12,
+          "granularity": "instance"
+        },
+        {
+          "param_name": "病灶短径",
+          "value": 60,
+          "unit": "mm",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": null,
+          "frame_number": null,
+          "granularity": "series"
+        },
+        {
+          "param_name": "入钉角",
+          "value": 65.2,
+          "unit": "°",
+          "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+          "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.18",
+          "frame_number": 18,
+          "granularity": "instance"
+        }
+      ],
+      "confirmed_by": "D0017",
+      "confirmed_at": "2026-11-24T09:00:00+08:00"
+    }
+  },
+  "result": {
+    "ok": true,
+    "http_status": 200,
+    "duplicate": false,
+    "receipt_code": "RC-LIVE-0001",
+    "accepted_at": "2026-11-25T11:00:00+08:00",
+    "idempotency_key": "plan/TK20261124001/1"
+  }
+}

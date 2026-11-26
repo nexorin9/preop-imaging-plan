@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-11-25T02:07:38.452Z",
+  "database": "./data/writeback-replay-demo.db",
+  "case_id": null,
+  "dead_letter_count": 1,
+  "dead_letters": [
+    {
+      "case_id": "TK20261124001",
+      "plan_version": 1,
+      "idempotency_key": "plan/TK20261124001/1",
+      "entry_count": 3,
+      "last_error_code": "WRITEBACK_UPSTREAM",
+      "last_http_status": 503,
+      "retry_count": 3,
+      "max_retries": 3,
+      "attempt_count": 4,
+      "dead_at": "2026-11-25T02:07:38.286Z",
+      "dead_reason": "写回重试 3 次仍未拿到真回执（最后错误 WRITEBACK_UPSTREAM），本版进死信待人工处理",
+      "confirmed_by": "D0017",
+      "entries_disposition": "方案条目原样保留在队列行里，未推送；人工重放时按同一把幂等键原样送出，不会丢条目。",
+      "action": "请信息科按同一把幂等键人工重放（npm run replay-writeback -- --case <台次号>）；重放前会按 R1/R3/R5/R7 复检。"
+    }
+  ],
+  "mode": "list"
+}

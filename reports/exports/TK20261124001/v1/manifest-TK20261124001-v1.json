@@ -1,0 +1,115 @@
+{
+  "schema": "preop-artifact-archive/v1",
+  "generated_at": "2026-11-26T11:05:43+08:00",
+  "case_id": "TK20261124001",
+  "plan_version": 1,
+  "directory": "TK20261124001/v1",
+  "artifacts": [
+    {
+      "kind": "plan_card",
+      "file_name": "plan-card-TK20261124001-v1.html",
+      "relative_path": "TK20261124001/v1/plan-card-TK20261124001-v1.html",
+      "bytes": 13445,
+      "sha256": "e42b8ca8c9a39beaeb237faa3a786599fa4d89ae183fc1961e3ccdf5da6790d9",
+      "generated_at": "2026-11-26T11:05:43+08:00"
+    },
+    {
+      "kind": "plan_entries_csv",
+      "file_name": "plan-entries-TK20261124001-v1.csv",
+      "relative_path": "TK20261124001/v1/plan-entries-TK20261124001-v1.csv",
+      "bytes": 3223,
+      "sha256": "05d079607241b24292fa387971663641a73a444a5f545f942713b909f96a1080",
+      "generated_at": "2026-11-26T11:05:43+08:00"
+    },
+    {
+      "kind": "audit_package",
+      "file_name": "audit-package-TK20261124001-v1.json",
+      "relative_path": "TK20261124001/v1/audit-package-TK20261124001-v1.json",
+      "bytes": 9124,
+      "sha256": "9b6c0b26a3ee0fb480d30dc88cc65df29ec89484de6a60353ba1da870a518344",
+      "generated_at": "2026-11-26T11:05:43+08:00"
+    }
+  ],
+  "deidentification": {
+    "mode": "default",
+    "included_identifiable_fields": [],
+    "excluded_identifiable_fields": [
+      "surgeon_name",
+      "encounter_no"
+    ],
+    "audit_required": false,
+    "note": "默认脱敏：只含 UID、测值与参数名。术者姓名与住院号未包含；需要时在页面上显式勾选并留审计。"
+  },
+  "rows": [
+    {
+      "measurement_id": "M001",
+      "param_name": "病灶长径",
+      "value": 88,
+      "unit": "mm",
+      "granularity": "实例级",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "frame_number": 12
+    },
+    {
+      "measurement_id": "M002",
+      "param_name": "病灶短径",
+      "value": 28,
+      "unit": "mm",
+      "granularity": "实例级",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "frame_number": 12
+    },
+    {
+      "measurement_id": "M003",
+      "param_name": "入钉角",
+      "value": 65.2,
+      "unit": "°",
+      "granularity": "实例级",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "frame_number": 18
+    },
+    {
+      "measurement_id": "M004",
+      "param_name": "病灶 ROI长径",
+      "value": 100,
+      "unit": "mm",
+      "granularity": "序列级",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "frame_number": null
+    },
+    {
+      "measurement_id": "M004",
+      "param_name": "病灶 ROI短径",
+      "value": 60,
+      "unit": "mm",
+      "granularity": "序列级",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010002",
+      "frame_number": null
+    },
+    {
+      "measurement_id": "M005",
+      "param_name": "入钉方向",
+      "value": null,
+      "unit": "mm",
+      "granularity": "待补",
+      "series_instance_uid": "",
+      "frame_number": null
+    },
+    {
+      "measurement_id": "M006",
+      "param_name": "病灶长径（厘米记）",
+      "value": null,
+      "unit": "cm",
+      "granularity": "待补",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "frame_number": 12
+    }
+  ],
+  "consistency": {
+    "card_rows": 7,
+    "csv_rows": 7,
+    "matched_rows": 7,
+    "mismatched_rows": 0,
+    "note": "方案卡 7 行与 CSV 7 行逐行对上（参数 / 测值 / 单位 / 粒度 / 序列引用 / 层号全部一致）"
+  }
+}

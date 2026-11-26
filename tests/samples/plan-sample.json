@@ -1,0 +1,52 @@
+{
+  "case_id": "TK20261124001",
+  "encounter_no": "ZY20261124001",
+  "plan_version": 1,
+  "status": "pending_confirm",
+  "confirmed_by": "D0017",
+  "confirmed_at": "2026-11-24T09:00:00+08:00",
+  "entries": [
+    {
+      "param_name": "病灶长径",
+      "value": 88,
+      "unit": "mm",
+      "tool_name": "length",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.12",
+      "frame_number": 12,
+      "granularity": "instance",
+      "note": "",
+      "measurement_id": "M001",
+      "revision": 1
+    },
+    {
+      "param_name": "病灶短径",
+      "value": 60,
+      "unit": "mm",
+      "tool_name": "elliptical_roi",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": null,
+      "frame_number": null,
+      "granularity": "series",
+      "note": "缺层号，定位精度降为序列级",
+      "measurement_id": "M004",
+      "revision": 1
+    },
+    {
+      "param_name": "入钉角",
+      "value": 65.2,
+      "unit": "°",
+      "tool_name": "bidirectional",
+      "study_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750000001",
+      "series_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001",
+      "sop_instance_uid": "1.2.840.113619.2.55.3.604688435.782.1750010001.18",
+      "frame_number": 18,
+      "granularity": "instance",
+      "note": "",
+      "measurement_id": "M003",
+      "revision": 1
+    }
+  ]
+}

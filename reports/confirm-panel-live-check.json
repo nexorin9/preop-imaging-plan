@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-25T17:08:32.713Z",
+  "database": "/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-confirm-live-npKX6p/confirm-live.db",
+  "scheduling_base_url": "http://127.0.0.1:64504",
+  "receipt_code": "RC-20261126-0001",
+  "steps": [
+    {
+      "step": "台次板取数（文件投递）",
+      "expect": "ok=true 且读到本台次",
+      "actual": "来源 文件投递｜台次 1 条",
+      "passed": true
+    },
+    {
+      "step": "术者本人看确认层",
+      "expect": "can_confirm=true 且无拒判",
+      "actual": "can_confirm=true 拒判 0 条",
+      "passed": true
+    },
+    {
+      "step": "提示不阻断确认",
+      "expect": "黄底提示在、按钮仍可点",
+      "actual": "提示 R6（blocking=false）",
+      "passed": true
+    },
+    {
+      "step": "绑定序列清单",
+      "expect": "按序列归并且带条目数",
+      "actual": "序列 2 条 / 条目 5 条",
+      "passed": true
+    },
+    {
+      "step": "非术者看确认层",
+      "expect": "can_confirm=false 且出现 R3 拒判卡",
+      "actual": "can_confirm=false 拒判 R3",
+      "passed": true
+    },
+    {
+      "step": "R3 依据可展开",
+      "expect": "依据指针带文号",
+      "actual": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html",
+      "passed": true
+    },
+    {
+      "step": "没带第二种身份标识",
+      "expect": "confirm_entry_visible=false 且写清缺哪一种标识",
+      "actual": "visible=false 说明 确认动作需要携带第二种身份标识（患者标识 patient_id）：条款要求至少使…",
+      "passed": true
+    },
+    {
+      "step": "非术者确认",
+      "expect": "403 CONFIRM_NOT_SURGEON 且排台侧请求数不变",
+      "actual": "HTTP 403 CONFIRM_NOT_SURGEON｜写回请求 0 次",
+      "passed": true
+    },
+    {
+      "step": "没带身份标识确认",
+      "expect": "400 CONFIRM_SECOND_IDENTITY_MISSING 且排台侧请求数不变",
+      "actual": "HTTP 400 CONFIRM_SECOND_IDENTITY_MISSING｜写回请求 0 次",
+      "passed": true
+    },
+    {
+      "step": "条款拒判时确认",
+      "expect": "409 CONFIRM_REJECTED_BY_RULES 且排台侧请求数不变",
+      "actual": "HTTP 409 CONFIRM_REJECTED_BY_RULES｜拒判 R1｜写回请求 0 次",
+      "passed": true
+    },
+    {
+      "step": "术者本人确认",
+      "expect": "HTTP 200 且写回态=已写回（带真实回执码）",
+      "actual": "HTTP 200 写回态 written_back 回执 RC-20261126-0001",
+      "passed": true
+    },
+    {
+      "step": "排台侧收到的写回请求数",
+      "expect": "恰好 1 次 POST",
+      "actual": "1 次（总请求 2 次，含台次板取数）",
+      "passed": true
+    },
+    {
+      "step": "出站请求带凭据与幂等键",
+      "expect": "Authorization: Bearer + Idempotency-Key: plan/{case}/{version}",
+      "actual": "authorization=Bearer demo-scheduling-token idempotency-key=plan/TK20261124001/2",
+      "passed": true
+    },
+    {
+      "step": "确认后确认层写回态",
+      "expect": "已写回且带回执码",
+      "actual": "written_back / RC-20261126-0001",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "server_log_tail": "  测量写入：http://127.0.0.1:8957/api/v1/measurements（POST 新建 / PUT 重画）\n  方案条目：http://127.0.0.1:8957/api/v1/plan-entries?case_id=<台次号>&series_uid=<序列>&tool=<工具>\n  确认层：http://127.0.0.1:8957/api/v1/cases/<台次号>/plans/<版本>/confirm?actor=<工号>&patient_id=<患者标识>\n  实时推送：http://127.0.0.1:8957/api/v1/events/stream（SSE，事件到达即刷新）\n  入站模式：排台回调（入站模式由 PREOP_INBOUND_MODE 切换，两者不同时生效）\n{\"time\":\"2026-11-25T17:08:32.674Z\",\"level\":\"warn\",\"event\":\"scheduling_api.bad_response\",\"status\":200,\"page\":1}\n{\"time\":\"2026-11-25T17:08:32.674Z\",\"level\":\"warn\",\"event\":\"case_source_fallback\",\"source\":\"scheduling_api\",\"restricted\":true,\"missing_columns\":[]}\n{\"time\":\"2026-11-25T17:08:32.674Z\",\"level\":\"warn\",\"event\":\"case_source_fallback\",\"source\":\"his_sql_view\",\"restricted\":true,\"missing_columns\":[]}\n{\"time\":\"2026-11-25T17:08:32.680Z\",\"level\":\"info\",\"event\":\"scheduling_file.fetched\",\"dir\":\"/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-confirm-live-npKX6p/inbox\",\"files\":1,\"cases\":1,\"degraded\":0}\n{\"time\":\"2026-11-25T17:08:32.703Z\",\"level\":\"info\",\"event\":\"writeback_queue_enqueued\",\"idempotency_key\":\"plan/TK20261124001/2\",\"case_id\":\"TK20261124001\",\"plan_version\":2,\"entry_count\":5,\"actor\":\"D0017\"}\n{\"time\":\"2026-11-25T17:08:32.707Z\",\"level\":\"info\",\"event\":\"writeback_queue_attempt\",\"idempotency_key\":\"plan/TK20261124001/2\",\"receipt_class\":\"accepted\",\"http_status\":200,\"attempt\":1}\n"
+}

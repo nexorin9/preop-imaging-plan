@@ -1,0 +1,65 @@
+{
+  "concurrent": {
+    "worker_outcomes": [
+      {
+        "outcome": "refused",
+        "idempotency_key": "plan/TK20261124001/1",
+        "code": "WRITEBACK_QUEUE_INVALID_TRANSITION",
+        "message": "队列行「plan/TK20261124001/1」当前处于「retrying」，不能开始投递"
+      },
+      {
+        "outcome": "delivered",
+        "idempotency_key": "plan/TK20261124001/1",
+        "written_back": true,
+        "receipt_class": "accepted",
+        "receipt_code": "RC-20261124-0001",
+        "http_status": 201,
+        "queue_state": "succeeded",
+        "plan_status": "written_back"
+      }
+    ],
+    "exit_codes": [
+      1,
+      0
+    ],
+    "requests": 1,
+    "idempotency_keys": [
+      "plan/TK20261124001/1"
+    ],
+    "plans_at_scheduling": 1,
+    "queue_rows": 1,
+    "plan_status": "written_back",
+    "written_back_transitions": 1
+  },
+  "crash_resume": {
+    "killed": true,
+    "queue_state_after_crash": "retrying",
+    "attempt_count_after_crash": 1,
+    "entry_count_after_crash": 3,
+    "payload_kept": true,
+    "restart_exit_code": 0,
+    "restart_requests": 2,
+    "idempotency_keys": [
+      "plan/TK20261124001/1",
+      "plan/TK20261124001/1"
+    ],
+    "plans_at_scheduling": 1,
+    "queue_state_after_restart": "succeeded",
+    "plan_status_after_restart": "written_back",
+    "recovery_audit_rows": 1,
+    "restart_stdout": "术前影像测量方案系统 · 写回重投队列\n  退避口径：第 1 次 1000 毫秒、第 2 次 4000 毫秒、第 3 次 16000 毫秒；最多重试 3 次\n  入队：TK20261124001 第 1 版 · 幂等键 plan/TK20261124001/1 · 3 条条目 · 此前已入队（未新建）\n  本轮投递：取出 1 条\n  队列现状：待投递 0 · 投递中 0 · 已挂回 1 · 死信 0\n  报告：/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-writeback-safety-live-txE1Ou/crash-restart.json\n"
+  },
+  "duplicate_delivery": {
+    "first_exit_code": 0,
+    "second_exit_code": 0,
+    "second_first_enqueue": false,
+    "requests": 1,
+    "idempotency_keys": [
+      "plan/TK20261124001/1"
+    ],
+    "plans_at_scheduling": 1,
+    "queue_rows": 1,
+    "second_stdout": "术前影像测量方案系统 · 写回重投队列\n  退避口径：第 1 次 1000 毫秒、第 2 次 4000 毫秒、第 3 次 16000 毫秒；最多重试 3 次\n  重复投递：TK20261124001 第 1 版此前已挂回台次 · 幂等键 plan/TK20261124001/1 · 本次未新建队列行、未再次发出请求\n  本轮投递：取出 0 条\n  队列现状：待投递 0 · 投递中 0 · 已挂回 1 · 死信 0\n  报告：/var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/preop-writeback-safety-live-txE1Ou/dup-second.json\n"
+  },
+  "report_path": "./reports/writeback-safety-live.json"
+}

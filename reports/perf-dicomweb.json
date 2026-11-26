@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-11-25T12:15:57.050Z",
+  "scope": "归档元数据解析（两种 JSON 形状并存 + 生僻字 + 缺 UID 脏点）",
+  "dataset": {
+    "instance_records": 2000,
+    "series_records": 80,
+    "series_embedded_instances": 2000,
+    "dataset_sha256": "49664daf7c1694e633fc11272b4e22b6f7a1bdfc987d78685a6d040001377e4d",
+    "source": "tests/stress/（T17 生成器，种子固定，可重跑；离线可跑）"
+  },
+  "node_version": "v26.4.0",
+  "machine": {
+    "cpu_model": "Apple M4",
+    "cpu_count": 10,
+    "total_memory_bytes": 17179869184,
+    "platform": "darwin arm64"
+  },
+  "instance_parse": {
+    "records": 2000,
+    "median_ms": 0.9369,
+    "min_ms": 0.2833,
+    "max_ms": 4.3087,
+    "per_record_us": 0.468,
+    "samples_ms": [
+      0.9369,
+      4.3087,
+      0.2833
+    ],
+    "fully_bound": 1907,
+    "records_missing_sop_instance_uid": 52,
+    "records_missing_series_instance_uid": 41
+  },
+  "series_parse": {
+    "series": 80,
+    "embedded_instances": 2000,
+    "median_ms": 0.388,
+    "min_ms": 0.3876,
+    "max_ms": 0.8533,
+    "per_series_us": 4.85,
+    "samples_ms": [
+      0.8533,
+      0.388,
+      0.3876
+    ]
+  },
+  "memory": {
+    "heap_used_before_bytes": 32095040,
+    "heap_used_after_bytes": 32006976,
+    "heap_delta_bytes": -88064,
+    "rss_after_bytes": 154189824
+  },
+  "thresholds": {
+    "archive_instance_parse_ms": 100,
+    "archive_series_parse_ms": 100,
+    "measurement_bulk_write_ms": 1500,
+    "measurement_single_write_ms": 20000,
+    "series_filter_ms": 5,
+    "series_filter_growth_ratio": 2,
+    "series_filter_scan_advantage_ratio": 0.25,
+    "plan_serialization_ms": 200
+  },
+  "checks": [
+    {
+      "id": "archive_instance_parse",
+      "metric": "2000 条实例元数据批量解析",
+      "value": 0.9369,
+      "threshold": 100,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "每条 0.47 µs"
+    },
+    {
+      "id": "archive_series_parse",
+      "metric": "80 条序列（内嵌实例清单）解析",
+      "value": 0.388,
+      "threshold": 100,
+      "unit": "ms",
+      "comparison": "lte",
+      "passed": true,
+      "note": "合计 2000 个实例"
+    }
+  ],
+  "all_passed": true,
+  "note": "压测集只用于性能与鲁棒性，结论不得计入 precision / recall；dataset_sha256 相同即数据集可复现，耗时与内存为测量值，每次运行会有抖动"
+}
